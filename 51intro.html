@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Khởi Động Dẫn Nhập Bài Mới – Leo Núi Cá Nhân | SPARKLE Toán 6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,600;0,700;0,800;1,600&family=STIX+Two+Text:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+     * SPARKLE WARM-UP V2 – INTRO BRIDGE TO NEW LESSON (SOLO MOUNTAIN CLIMB)
+     * Botanical Fern BG + Original Dark Glass Banner + Milky White Content
+     * ===================================================================== */
+    :root {
+      --bg-dark: #08140C;
+      --banner-glass-dark: linear-gradient(155deg, rgba(18, 34, 21, 0.82) 0%, rgba(10, 22, 13, 0.92) 100%);
+      --banner-text-muted: #D5E2CF;
+      --accent-lemon: #E3DE62;
+
+      --text-main: #0B1215;
+      --text-secondary: #334155;
+      --accent-green: #1B5E20;
+      --accent-green-dark: #134618;
+      --accent-soft: #E8F5E9;
+      --accent-gold-bg: #FEF3C7;
+      --accent-gold-border: #D97706;
+
+      --milky-outer: rgba(255, 255, 255, 0.88);
+      --milky-card: rgba(255, 255, 255, 0.97);
+      --milky-border: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(15, 35, 20, 0.15);
+
+      --olive-grad: linear-gradient(135deg, #2E6F30 0%, #1F5123 100%);
+      --olive-grad-hover: linear-gradient(135deg, #368038 0%, #246029 100%);
+
+      --ok-color: #15803D;
+      --ok-bg: #DCFCE7;
+      --err-color: #BE123C;
+      --err-bg: #FFE4E6;
+
+      --fern-bg-img: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bgG%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2272%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231D3822%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%230E2013%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23061009%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh1%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220.28%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh2%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220.22%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafL%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234A7A3A%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23284A24%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23142914%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafBright%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2376A84C%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%233B642D%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231B3418%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3Cg%20id%3D%22frond%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-12%20420%2C-4%22%20stroke%3D%22%235A8A40%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafL%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%22-22%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2045%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2045%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%22%20cy%3D%22-26%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%28-36%2095%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%22%20cy%3D%2224%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%2836%2095%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%22-28%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-34%20150%20-28%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%2225%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2834%20150%2025%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%22-26%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%28-32%20205%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%2224%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%2832%20205%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%22-23%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%28-30%20258%20-23%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%2830%20258%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%22-19%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%28-28%20308%20-19%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%2216%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%2828%20308%2016%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%22-14%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-25%20352%20-14%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%2211%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%2825%20352%2011%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%22-8%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20390%20-8%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%226%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20390%206%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cg%20id%3D%22frondBright%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-10%20410%2C-2%22%20stroke%3D%22%2389BA5A%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafBright%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%22-22%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2050%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%2220%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2050%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%22-26%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-35%20105%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2835%20105%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%22-27%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-33%20165%20-27%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2833%20165%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%22-24%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-30%20222%20-24%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%2221%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2830%20222%2021%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%22-20%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%28-28%20275%20-20%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%2217%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%2828%20275%2017%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%22-15%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-24%20325%20-15%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%2212%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%2824%20325%2012%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%22-10%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20368%20-10%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%228%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20368%208%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cfilter%20id%3D%22softBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22/%3E%3C/filter%3E%0A%20%20%20%20%3Cfilter%20id%3D%22midBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%222.5%22/%3E%3C/filter%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22url%28%23bgG%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22220%22%20r%3D%22240%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%221260%22%20cy%3D%22760%22%20r%3D%22300%22%20fill%3D%22url%28%23bokeh2%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22880%22%20cy%3D%22340%22%20r%3D%22260%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Cg%20filter%3D%22url%28%23softBlur%29%22%20opacity%3D%220.65%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-40%2C140%29%20rotate%2822%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281640%2C80%29%20rotate%28148%29%20scale%281.75%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281620%2C880%29%20rotate%28205%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-60%2C860%29%20rotate%28-28%29%20scale%281.7%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28560%2C-30%29%20rotate%2868%29%20scale%281.45%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28980%2C1040%29%20rotate%28-112%29%20scale%281.55%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20filter%3D%22url%28%23midBlur%29%22%20opacity%3D%220.82%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C360%29%20rotate%28-14%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281630%2C380%29%20rotate%28196%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28180%2C980%29%20rotate%28-52%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281320%2C960%29%20rotate%28-132%29%20scale%281.35%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20opacity%3D%220.92%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-20%2C-20%29%20rotate%2836%29%20scale%281.25%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C-10%29%20rotate%28142%29%20scale%281.22%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C1010%29%20rotate%28-38%29%20scale%281.28%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C1010%29%20rotate%28-146%29%20scale%281.25%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22rgba%286%2C16%2C9%2C0.28%29%22/%3E%0A%3C/svg%3E");
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--bg-dark);
+      background-image: var(--fern-bg-img);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: translateZ(0);
+    }
+
+    button {
+      touch-action: manipulation;
+      font-family: inherit;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =====================================================================
+     * TOP HEADER BANNER (KÍNH XANH TỐI GỐC)
+     * ===================================================================== */
+    .banner-dark {
+      background: var(--banner-glass-dark);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
+      border: 1.25px solid rgba(255, 255, 255, 0.28);
+      border-radius: 24px;
+      box-shadow: 0 18px 40px -14px rgba(3, 12, 6, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+
+    .topbar {
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill-room {
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--accent-lemon);
+      color: #142618;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .room-title {
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 7px 14px;
+      border-radius: 14px;
+      background: rgba(10, 22, 13, 0.65);
+      border: 1.25px solid rgba(227, 222, 98, 0.55);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--banner-text-muted);
+    }
+
+    .hud-pill strong {
+      color: var(--accent-lemon);
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .btn-icon {
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .btn-icon:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    /* =====================================================================
+     * KHUNG TRẮNG ĐỤC (MILKY WHITE)
+     * ===================================================================== */
+    .milky-wrapper {
+      background: var(--milky-outer);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1.5px solid var(--milky-border);
+      border-radius: 26px;
+      box-shadow: 0 20px 44px -14px rgba(3, 14, 6, 0.52);
+    }
+
+    /* Streamlined Intro Screen */
+    .intro-card {
+      padding: 56px 28px;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 28px;
+    }
+
+    .intro-title {
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.28;
+      max-width: 780px;
+    }
+
+    /* Main Workspace Grid */
+    .workspace-grid {
+      display: none;
+      grid-template-columns: 0.96fr 1.04fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .workspace-grid.is-active {
+      display: grid;
+    }
+
+    /* =====================================================================
+     * LEFT: BẢN ĐỒ LEO NÚI CÁ NHÂN (SVG INTERACTIVE MOUNTAIN)
+     * ===================================================================== */
+    .mountain-card {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mountain-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .mountain-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .altitude-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-green);
+      color: var(--accent-green-dark);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .mountain-stage {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 410px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1.5px solid var(--card-border);
+      background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 48%, #DCFCE7 100%);
+      box-shadow: inset 0 2px 12px rgba(15, 35, 20, 0.08);
+    }
+
+    .mountain-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    #climber-group {
+      transition: transform 750ms cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    .climber-bob {
+      animation: bobbing 2.2s ease-in-out infinite;
+    }
+
+    @keyframes bobbing {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .cloud-drift-1 { animation: drift1 18s linear infinite; }
+    .cloud-drift-2 { animation: drift2 24s linear infinite; }
+
+    @keyframes drift1 {
+      0% { transform: translateX(-20px); }
+      50% { transform: translateX(25px); }
+      100% { transform: translateX(-20px); }
+    }
+
+    @keyframes drift2 {
+      0% { transform: translateX(20px); }
+      50% { transform: translateX(-25px); }
+      100% { transform: translateX(20px); }
+    }
+
+    .station-legend {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--milky-card);
+      border: 1.5px solid var(--card-border);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #B45309;
+      background: var(--accent-gold-bg);
+      border: 1px solid var(--accent-gold-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    /* =====================================================================
+     * RIGHT: KHUNG CÂU HỎI KHỞI ĐỘNG (KIẾN THỨC NỀN -> DẪN VÀO BÀI MỚI)
+     * ===================================================================== */
+    .quiz-card {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-qnum {
+      padding: 7px 15px;
+      border-radius: 12px;
+      background: var(--accent-green);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .badge-topic {
+      padding: 6px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #FFFFFF;
+      border: 1.5px solid var(--card-border);
+      color: var(--text-main);
+    }
+
+    .badge-topic.is-challenge {
+      background: var(--accent-gold-bg);
+      border-color: var(--accent-gold-border);
+      color: #92400E;
+    }
+
+    .attempt-info {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .equation-box {
+      padding: 22px 18px;
+      border-radius: 22px;
+      background: var(--milky-card);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 10px 24px -10px rgba(10, 25, 14, 0.12);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .station-banner {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+      background: var(--accent-soft);
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .equation-prompt {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .math-expr {
+      font-family: 'STIX Two Text', 'Cambria Math', Georgia, 'Times New Roman', serif;
+      font-size: clamp(26px, 3.1vw, 36px);
+      font-weight: 700;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      line-height: 1.28;
+    }
+
+    .math-var { font-style: italic; padding: 0 2px; }
+    .math-op { padding: 0 3px; }
+    .math-paren { font-size: 1.42em; font-weight: 400; line-height: 1; transform: translateY(-1px); }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.80em;
+      line-height: 1.12;
+    }
+
+    .frac .num {
+      padding: 0 5px 2px;
+      border-bottom: 2px solid currentColor;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .frac .den {
+      padding: 2px 5px 0;
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .mixed {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* 4 Phương án trắc nghiệm cảm ứng lớn */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+    }
+
+    .options-grid.is-single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .opt-btn {
+      min-height: 64px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: all 150ms ease;
+      text-align: left;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-green);
+      background: #F8FAFC;
+      transform: translateY(-2px);
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .opt-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent-green-dark);
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .opt-content {
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-size: clamp(19px, 2vw, 23px);
+      font-weight: 700;
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      line-height: 1.25;
+    }
+
+    .opt-content.is-prose {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+
+    .opt-btn.is-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-color);
+      color: #14532D;
+    }
+
+    .opt-btn.is-correct .opt-letter {
+      background: var(--ok-color);
+      color: #FFFFFF;
+    }
+
+    .opt-btn.is-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-color);
+      color: #881337;
+      opacity: 0.78;
+      animation: shake 320ms ease;
+    }
+
+    .opt-btn.is-wrong .opt-letter {
+      background: var(--err-color);
+      color: #FFFFFF;
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      display: none;
+      padding: 14px 16px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .feedback-box.is-ok {
+      display: flex;
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok-color);
+      color: #14532D;
+    }
+
+    .feedback-box.is-err {
+      display: flex;
+      background: var(--err-bg);
+      border: 1.5px solid var(--err-color);
+      color: #881337;
+      animation: shake 320ms ease;
+    }
+
+    .bridge-note {
+      display: block;
+      margin-top: 4px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #166534;
+    }
+
+    /* Action Buttons */
+    .btn-primary {
+      min-width: 240px;
+      min-height: 56px;
+      padding: 15px 28px;
+      border-radius: 16px;
+      background: var(--olive-grad);
+      border: 1.5px solid var(--accent-green-dark);
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -8px rgba(18, 48, 16, 0.45);
+      transition: all 160ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--olive-grad-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-next {
+      width: 100%;
+      min-height: 54px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      background: var(--accent-lemon);
+      border: 2px solid var(--accent-green-dark);
+      color: #0B1215;
+      font-size: 16.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 22px -8px rgba(15, 45, 18, 0.30);
+      transition: all 160ms ease;
+      display: none;
+    }
+
+    .btn-next.is-visible {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      animation: popIn 240ms ease forwards;
+    }
+
+    .btn-next:hover {
+      background: #EFEA76;
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+     * SUMMARY SCREEN (SẴN SÀNG VÀO BÀI HỌC MỚI!)
+     * ===================================================================== */
+    .summary-card {
+      display: none;
+      padding: 30px 26px;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .summary-card.is-visible {
+      display: flex;
+      animation: popIn 280ms ease forwards;
+    }
+
+    .summary-title {
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .lesson-hook-banner {
+      max-width: 780px;
+      padding: 14px 20px;
+      border-radius: 18px;
+      background: var(--accent-gold-bg);
+      border: 1.5px solid var(--accent-gold-border);
+      color: #78350F;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .summary-metrics {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .summary-score-circle {
+      width: 158px;
+      height: 158px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 4px solid var(--accent-green);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(27, 94, 32, 0.18);
+    }
+
+    .summary-score-num {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+      line-height: 1;
+    }
+
+    .summary-score-max {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .summary-side-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .side-stat {
+      background: var(--milky-card);
+      border: 1.5px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .side-stat strong {
+      color: var(--accent-green-dark);
+    }
+
+    .summary-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1.5px solid var(--card-border);
+      background: var(--milky-card);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .summary-table th,
+    .summary-table td {
+      padding: 12px 15px;
+      border-bottom: 1px solid rgba(15, 35, 20, 0.12);
+    }
+
+    .summary-table th {
+      background: var(--accent-soft);
+      color: var(--accent-green-dark);
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .summary-table tr:last-child td { border-bottom: none; }
+
+    /* =====================================================================
+     * RESPONSIVE (IPAD DỌC, TABLET & ĐIỆN THOẠI)
+     * ===================================================================== */
+    @media (max-width: 960px) {
+      .workspace-grid.is-active {
+        grid-template-columns: 1fr;
+      }
+      .mountain-stage {
+        min-height: 300px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 12px 14px; }
+      .quiz-card, .mountain-card { padding: 16px 14px 18px; }
+      .options-grid { grid-template-columns: 1fr; }
+      .opt-btn { min-height: 58px; }
+      .mountain-stage { min-height: 260px; }
+      .intro-card { padding: 40px 18px; min-height: 260px; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header (Kính xanh tối gốc) -->
+    <header class="banner-dark topbar">
+      <div class="brand-group">
+        <span class="pill-room">KHỞI ĐỘNG DẪN NHẬP BÀI MỚI</span>
+        <span class="room-title">⛰️ Chinh Phục Đỉnh Sparkle (Leo Núi Cá Nhân)</span>
+      </div>
+      <div class="topbar-right">
+        <div class="hud-pill">⏱️ Thời gian: <strong id="timer-val">00:00</strong></div>
+        <div class="hud-pill">⭐ Điểm: <strong id="score-val">0 / 10</strong></div>
+        <button type="button" class="btn-icon" id="sound-toggle-btn" onclick="ClimbApp.toggleSound()">🔊 Âm thanh: Bật</button>
+      </div>
+    </header>
+
+    <!-- Streamlined Intro Screen -->
+    <section class="milky-wrapper intro-card" id="intro-screen">
+      <h1 class="intro-title">Sẵn sàng leo lên đỉnh núi 3.000m để mở khóa bài học hôm nay?</h1>
+      <button type="button" class="btn-primary" onclick="ClimbApp.start()">
+        BẮT ĐẦU LEO NÚI →
+      </button>
+    </section>
+
+    <!-- Active Climbing Workspace -->
+    <main class="workspace-grid" id="climb-workspace">
+      <!-- Left: Interactive SVG Mountain Map -->
+      <section class="milky-wrapper mountain-card">
+        <div class="mountain-head">
+          <span class="mountain-title">🗺️ Bản đồ hành trình cá nhân</span>
+          <span class="altitude-pill" id="altitude-pill">Độ cao: 0 m / 3.000 m</span>
+        </div>
+
+        <div class="mountain-stage">
+          <svg class="mountain-svg" viewBox="0 0 500 440" preserveAspectRatio="xMidYMid meet" aria-label="Bản đồ leo núi 6 trạm">
+            <defs>
+              <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#7DD3FC" />
+                <stop offset="55%" stop-color="#E0F2FE" />
+                <stop offset="100%" stop-color="#DCFCE7" />
+              </linearGradient>
+              <linearGradient id="mtnBack" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#64748B" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+              <linearGradient id="mtnMain" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#3F6212" />
+                <stop offset="45%" stop-color="#1B5E20" />
+                <stop offset="100%" stop-color="#14532D" />
+              </linearGradient>
+              <linearGradient id="snowCap" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#E2E8F0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Sky -->
+            <rect width="500" height="440" fill="url(#skyGrad)" />
+
+            <!-- Sun -->
+            <circle cx="425" cy="64" r="30" fill="#FEF08A" opacity="0.9" />
+            <circle cx="425" cy="64" r="42" fill="#FEF08A" opacity="0.28" />
+
+            <!-- Clouds -->
+            <g class="cloud-drift-1" opacity="0.88">
+              <ellipse cx="95" cy="74" rx="34" ry="14" fill="#FFFFFF" />
+              <ellipse cx="118" cy="68" rx="24" ry="12" fill="#FFFFFF" />
+              <ellipse cx="75" cy="76" rx="20" ry="10" fill="#FFFFFF" />
+            </g>
+            <g class="cloud-drift-2" opacity="0.82">
+              <ellipse cx="345" cy="128" rx="30" ry="12" fill="#FFFFFF" />
+              <ellipse cx="366" cy="122" rx="20" ry="10" fill="#FFFFFF" />
+            </g>
+
+            <!-- Background Mountains -->
+            <polygon points="-20,440 120,170 250,440" fill="url(#mtnBack)" opacity="0.45" />
+            <polygon points="270,440 410,190 530,440" fill="url(#mtnBack)" opacity="0.38" />
+
+            <!-- Main Mountain Peak -->
+            <polygon points="10,440 255,58 495,440" fill="url(#mtnMain)" />
+            <polygon points="255,58 495,440 295,440" fill="#0F2918" opacity="0.26" />
+            <polygon points="255,58 205,136 232,126 252,144 276,125 305,136" fill="url(#snowCap)" />
+
+            <!-- Summit Flag -->
+            <g id="summit-flag" transform="translate(255, 58)">
+              <line x1="0" y1="0" x2="0" y2="-36" stroke="#1E293B" stroke-width="3" stroke-linecap="round" />
+              <polygon id="summit-flag-cloth" points="0,-36 30,-27 0,-18" fill="#CBD5E1" stroke="#475569" stroke-width="1" />
+            </g>
+
+            <!-- Zig-Zag Climbing Trail -->
+            <path
+              d="M 80,395 Q 155,375 185,345 T 295,295 T 195,240 T 285,188 T 222,135 T 255,78"
+              fill="none"
+              stroke="#FEF3C7"
+              stroke-width="5"
+              stroke-dasharray="8 7"
+              stroke-linecap="round"
+              opacity="0.92"
+            />
+
+            <!-- Base Camp -->
+            <g transform="translate(80, 395)">
+              <polygon points="-14,8 0,-10 14,8" fill="#EA580C" stroke="#FFFFFF" stroke-width="1.5" />
+              <text x="0" y="24" text-anchor="middle" font-size="11" font-weight="800" fill="#FFFFFF">0m • Xuất phát</text>
+            </g>
+
+            <!-- 6 Station Markers -->
+            <g id="station-nodes"></g>
+
+            <!-- Solo Climber Avatar -->
+            <g id="climber-group" transform="translate(80, 385)">
+              <g class="climber-bob">
+                <circle cx="0" cy="0" r="18" fill="#E3DE62" stroke="#134618" stroke-width="3" />
+                <text x="0" y="6" text-anchor="middle" font-size="19">🧗</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="station-legend">
+          <span id="station-status-text">Đang tiến lên Trạm 1 (500m)</span>
+          <span class="streak-badge" id="streak-badge">🔥 Chuỗi đúng: 0</span>
+        </div>
+      </section>
+
+      <!-- Right: Warm-Up Question Card -->
+      <section class="milky-wrapper quiz-card">
+        <div class="q-header">
+          <div class="q-badges">
+            <span class="badge-qnum" id="q-num-badge">Trạm 1 / 6</span>
+            <span class="badge-topic" id="q-topic-badge">Khởi động 1 • 1,5đ</span>
+          </div>
+          <span class="attempt-info" id="attempt-info">Lần chọn: 0</span>
+        </div>
+
+        <div class="equation-box">
+          <span class="station-banner" id="station-name-badge">🏕️ Trạm 1 – Chân núi (500m)</span>
+          <div class="equation-prompt" id="equation-prompt"></div>
+          <div class="math-expr" id="equation-display"></div>
+        </div>
+
+        <!-- 4 Choice Buttons -->
+        <div class="options-grid" id="options-grid"></div>
+
+        <!-- Feedback Banner -->
+        <div class="feedback-box" id="feedback-box" role="status" aria-live="polite"></div>
+
+        <!-- Next Station Button -->
+        <button type="button" class="btn-next" id="next-btn" onclick="ClimbApp.nextStation()">
+          Leo lên trạm tiếp theo ↑
+        </button>
+      </section>
+    </main>
+
+    <!-- Completion Summary Screen -->
+    <section class="milky-wrapper summary-card" id="summary-screen">
+      <span class="pill-room">🚩 CHINH PHỤC ĐỈNH SPARKLE 3.000M</span>
+      <h1 class="summary-title">TUYỆT VỜI! EM ĐÃ SẴN SÀNG VÀO BÀI HỌC MỚI!</h1>
+
+      <div class="lesson-hook-banner">
+        💡 <strong>Cầu nối vào bài học hôm nay:</strong> Em vừa ôn lại cách đổi hỗn số, tìm <em>x</em> số nguyên, tính giá trị biểu thức theo <em>y</em> và quy tắc tích bằng 0. Hôm nay chúng ta sẽ ghép các mảnh ghép này lại để chinh phục các bài toán <strong>Tìm <em>x</em> nâng cao &amp; Phương trình tích</strong>!
+      </div>
+
+      <div class="summary-metrics">
+        <div class="summary-score-circle">
+          <div class="summary-score-num" id="final-score-num">10</div>
+          <div class="summary-score-max">/ 10 điểm</div>
+        </div>
+        <div class="summary-side-stats">
+          <div class="side-stat">🏔️ Độ cao đạt được: <strong>3.000 m</strong></div>
+          <div class="side-stat">⏱️ Thời gian leo núi: <strong id="final-time-val">00:00</strong></div>
+          <div class="side-stat">🔥 Chuỗi đúng dài nhất: <strong id="final-streak-val">6 câu</strong></div>
+        </div>
+      </div>
+
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Trạm</th>
+              <th>Câu hỏi khởi động</th>
+              <th>Đáp án đúng</th>
+              <th>Số lần chọn</th>
+              <th>Điểm đạt</th>
+            </tr>
+          </thead>
+          <tbody id="summary-tbody"></tbody>
+        </table>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="ClimbApp.restart()">
+        Leo núi lại từ đầu ⛰️
+      </button>
+    </section>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* =====================================================================
+     * MATH RENDERING HELPERS
+     * ===================================================================== */
+    function f(n, d) {
+      return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
+    }
+    function mix(w, n, d) {
+      return `<span class="mixed"><span>${w}</span>${f(n, d)}</span>`;
+    }
+    function v(ch) { return `<span class="math-var">${ch}</span>`; }
+    function op(s) { return `<span class="math-op">${s}</span>`; }
+    function lp() { return `<span class="math-paren">(</span>`; }
+    function rp() { return `<span class="math-paren">)</span>`; }
+
+    /* =====================================================================
+     * 6 PRE-LESSON WARM-UP STATIONS (PREREQUISITE KNOWLEDGE ONLY, 10 PTS)
+     * ===================================================================== */
+    const STATIONS = [
+      {
+        id: 1,
+        altitude: 500,
+        name: '🏕️ Trạm 1 – Chân núi (500m)',
+        shortName: 'Trạm 1 (500m)',
+        topic: 'Ôn tập: Đổi hỗn số',
+        isChallenge: false,
+        singleCol: false,
+        maxPoints: 1.5,
+        x: 185, y: 345,
+        promptHtml: `Viết hỗn số sau dưới dạng phân số:`,
+        equationHtml: `${mix(2, 1, 3)}`,
+        shortText: 'Đổi hỗn số 2 1/3 ra phân số',
+        options: [
+          { html: `${f(7, 3)}`, correct: true },
+          { html: `${f(5, 3)}`, correct: false },
+          { html: `${f(6, 3)}`, correct: false },
+          { html: `${f(2, 3)}`, correct: false }
+        ],
+        ansDisplayHtml: `${f(7, 3)}`,
+        bridgeNote: `Nhớ lại: 2 · 3 + 1 = 7 nên 2 1/3 = 7/3. Kỹ năng này sẽ giúp em xử lý các bài Tìm x có hỗn số!`
+      },
+      {
+        id: 2,
+        altitude: 1000,
+        name: '🌲 Trạm 2 – Rừng thông (1.000m)',
+        shortName: 'Trạm 2 (1.000m)',
+        topic: 'Ôn tập: Tìm x số nguyên',
+        isChallenge: false,
+        singleCol: false,
+        maxPoints: 1.5,
+        x: 295, y: 295,
+        promptHtml: `Tìm số nguyên <span style="font-style:italic">x</span>, biết:`,
+        equationHtml: `2${v('x')}${op('+')}7${op('=')}1`,
+        shortText: '2x + 7 = 1',
+        options: [
+          { html: `${v('x')} = 3`, correct: false },
+          { html: `${v('x')} = −3`, correct: true },
+          { html: `${v('x')} = 4`, correct: false },
+          { html: `${v('x')} = −4`, correct: false }
+        ],
+        ansDisplayHtml: 'x = −3',
+        bridgeNote: `2x = 1 − 7 = −6 nên x = −3. Quy tắc chuyển vế này vẫn giữ nguyên khi ta làm việc với phân số!`
+      },
+      {
+        id: 3,
+        altitude: 1500,
+        name: '🌊 Trạm 3 – Thác đá (1.500m)',
+        shortName: 'Trạm 3 (1.500m)',
+        topic: 'Ôn Bài 50: Thay giá trị chữ',
+        isChallenge: false,
+        singleCol: false,
+        maxPoints: 1.5,
+        x: 195, y: 240,
+        promptHtml: `Tính giá trị của biểu thức dưới đây khi <span style="font-style:italic">y</span> = −2:`,
+        equationHtml: `${v('y')}${op('−')}1`,
+        shortText: 'Tính y − 1 khi y = −2',
+        options: [
+          { html: `−1`, correct: false },
+          { html: `1`, correct: false },
+          { html: `−3`, correct: true },
+          { html: `3`, correct: false }
+        ],
+        ansDisplayHtml: '−3',
+        bridgeNote: `Khi thay y = −2 vào ta được (−2) − 1 = −3. Bước thay số quen thuộc ở Bài 50 chính là chìa khóa cho dạng toán mới!`
+      },
+      {
+        id: 4,
+        altitude: 2000,
+        name: '🌫️ Trạm 4 – Vách sương mù (2.000m)',
+        shortName: 'Trạm 4 (2.000m)',
+        topic: 'Ôn Bài 50: Lũy thừa số âm',
+        isChallenge: false,
+        singleCol: false,
+        maxPoints: 1.5,
+        x: 285, y: 188,
+        promptHtml: `Tính giá trị của biểu thức dưới đây khi <span style="font-style:italic">y</span> = −3:`,
+        equationHtml: `${v('y')}²${op('−')}2`,
+        shortText: 'Tính y² − 2 khi y = −3',
+        options: [
+          { html: `−11`, correct: false },
+          { html: `−8`, correct: false },
+          { html: `4`, correct: false },
+          { html: `7`, correct: true }
+        ],
+        ansDisplayHtml: '7',
+        bridgeNote: `Vì (−3)² = 9 nên 9 − 2 = 7. Cẩn thận dấu của lũy thừa số âm sẽ giúp em tính cực chuẩn!`
+      },
+      {
+        id: 5,
+        altitude: 2500,
+        name: '☁️ Trạm 5 – Đỉnh mây (2.500m)',
+        shortName: 'Trạm 5 (2.500m)',
+        topic: '★ Tư duy: Tích bằng 0',
+        isChallenge: true,
+        singleCol: true,
+        maxPoints: 2.0,
+        x: 222, y: 135,
+        promptHtml: `Nếu tích của hai số <span style="font-style:italic">a</span> · <span style="font-style:italic">b</span> = 0 thì điều nào chắc chắn đúng?`,
+        equationHtml: `${v('a')}${op('·')}${v('b')}${op('=')}0`,
+        shortText: 'Tích a · b = 0 khi nào?',
+        options: [
+          { html: `Cả hai số a và b bắt buộc cùng bằng 0`, correct: false, prose: true },
+          { html: `Ít nhất một trong hai số a hoặc b bằng 0`, correct: true, prose: true },
+          { html: `Hai số a và b phải là hai số đối nhau`, correct: false, prose: true },
+          { html: `Không có số nào bằng 0`, correct: false, prose: true }
+        ],
+        ansDisplayHtml: 'a = 0 hoặc b = 0',
+        bridgeNote: `Chính xác! Một tích bằng 0 khi có ít nhất một thừa số bằng 0.`
+      },
+      {
+        id: 6,
+        altitude: 3000,
+        name: '🚩 Trạm 6 – Đỉnh Sparkle (3.000m)',
+        shortName: 'Đỉnh 3.000m',
+        topic: '★ Mở khóa bài mới',
+        isChallenge: true,
+        singleCol: false,
+        maxPoints: 2.0,
+        x: 255, y: 78,
+        promptHtml: `Từ quy tắc tích bằng 0, hãy đoán xem <span style="font-style:italic">x</span> bằng bao nhiêu nếu:`,
+        equationHtml: `${lp()}${v('x')}${op('−')}4${rp()}${op('·')}5${op('=')}0`,
+        shortText: '(x − 4) · 5 = 0',
+        options: [
+          { html: `${v('x')} = 0`, correct: false },
+          { html: `${v('x')} = −4`, correct: false },
+          { html: `${v('x')} = 4`, correct: true },
+          { html: `${v('x')} = 5`, correct: false }
+        ],
+        ansDisplayHtml: 'x = 4',
+        bridgeNote: `Vì 5 ≠ 0 nên để tích bằng 0 thì (x − 4) phải bằng 0 ⇒ x = 4. Vậy nếu thay số 5 bởi (x − 3) thì sao? Ta cùng vào bài mới nhé!`
+      }
+    ];
+
+    function formatVNScore(val) {
+      const rounded = Math.round(val * 100) / 100;
+      return String(rounded).replace('.', ',');
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    /* =====================================================================
+     * WEB AUDIO FEEDBACK ENGINE
+     * ===================================================================== */
+    const SoundFX = (() => {
+      let enabled = true;
+      let ctx = null;
+
+      function getCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      function playTone(freq, startOffset, duration, type = 'sine', gainPeak = 0.16) {
+        const c = getCtx();
+        if (!c || !enabled) return;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, c.currentTime + startOffset);
+        gain.gain.setValueAtTime(0.001, c.currentTime + startOffset);
+        gain.gain.exponentialRampToValueAtTime(gainPeak, c.currentTime + startOffset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + startOffset + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(c.currentTime + startOffset);
+        osc.stop(c.currentTime + startOffset + duration + 0.02);
+      }
+
+      return {
+        toggle: () => { enabled = !enabled; return enabled; },
+        climbUp: () => {
+          playTone(440, 0, 0.12, 'triangle', 0.16);
+          playTone(554.37, 0.09, 0.14, 'triangle', 0.18);
+          playTone(659.25, 0.18, 0.22, 'triangle', 0.20);
+        },
+        slip: () => {
+          playTone(250, 0, 0.14, 'sawtooth', 0.09);
+          playTone(195, 0.12, 0.20, 'sawtooth', 0.09);
+        },
+        summit: () => {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((hz, i) => playTone(hz, i * 0.10, 0.28, 'triangle', 0.20));
+        }
+      };
+    })();
+
+    /* =====================================================================
+     * SOLO MOUNTAIN CLIMBING CONTROLLER
+     * ===================================================================== */
+    const ClimbApp = (() => {
+      let currentIdx = 0;
+      let elapsedSec = 0;
+      let timerId = null;
+      let currentStreak = 0;
+      let bestStreak = 0;
+
+      const results = STATIONS.map(() => ({
+        solved: false,
+        attempts: 0,
+        earnedPoints: 0,
+        triedIndices: []
+      }));
+
+      function computePoints(maxPoints, attempts) {
+        const factor = attempts <= 1 ? 1.0 : attempts === 2 ? 0.7 : 0.4;
+        return Math.round(maxPoints * factor * 100) / 100;
+      }
+
+      function getTotalScore() {
+        const sum = results.reduce((acc, r) => acc + r.earnedPoints, 0);
+        return Math.round(sum * 100) / 100;
+      }
+
+      function getCurrentAltitude() {
+        let alt = 0;
+        for (let i = 0; i < STATIONS.length; i++) {
+          if (results[i].solved) alt = STATIONS[i].altitude;
+        }
+        return alt;
+      }
+
+      function startTimer() {
+        stopTimer();
+        timerId = setInterval(() => {
+          elapsedSec += 1;
+          document.getElementById('timer-val').textContent = formatTime(elapsedSec);
+        }, 1000);
+      }
+
+      function stopTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function renderMountainNodes() {
+        const container = document.getElementById('station-nodes');
+        container.innerHTML = STATIONS.map((st, idx) => {
+          const r = results[idx];
+          const isCur = idx === currentIdx && !r.solved;
+          const fill = r.solved ? '#15803D' : isCur ? '#E3DE62' : '#FFFFFF';
+          const stroke = r.solved ? '#DCFCE7' : isCur ? '#134618' : '#475569';
+          const textColor = r.solved ? '#FFFFFF' : '#0B1215';
+          const labelX = idx % 2 === 0 ? st.x - 22 : st.x + 22;
+          const anchor = idx % 2 === 0 ? 'end' : 'start';
+          const icon = r.solved ? '✓' : st.id;
+
+          return `
+            <g>
+              <circle cx="${st.x}" cy="${st.y}" r="${isCur ? 15 : 13}" fill="${fill}" stroke="${stroke}" stroke-width="3" />
+              <text x="${st.x}" y="${st.y + 4.5}" text-anchor="middle" font-size="12" font-weight="800" fill="${textColor}">${icon}</text>
+              <rect x="${anchor === 'end' ? labelX - 68 : labelX - 4}" y="${st.y - 10}" width="72" height="20" rx="6" fill="rgba(255,255,255,0.9)" stroke="rgba(15,35,20,0.2)" stroke-width="1" />
+              <text x="${anchor === 'end' ? labelX - 32 : labelX + 32}" y="${st.y + 4}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#134618">${st.altitude.toLocaleString('vi-VN')}m</text>
+            </g>
+          `;
+        }).join('');
+
+        let climberX = 80;
+        let climberY = 385;
+        for (let i = STATIONS.length - 1; i >= 0; i--) {
+          if (results[i].solved) {
+            climberX = STATIONS[i].x;
+            climberY = STATIONS[i].y - 24;
+            break;
+          }
+        }
+        document.getElementById('climber-group').setAttribute('transform', `translate(${climberX}, ${climberY})`);
+
+        const flagCloth = document.getElementById('summit-flag-cloth');
+        if (results[STATIONS.length - 1].solved) {
+          flagCloth.setAttribute('fill', '#EF4444');
+          flagCloth.setAttribute('stroke', '#991B1B');
+        } else {
+          flagCloth.setAttribute('fill', '#CBD5E1');
+          flagCloth.setAttribute('stroke', '#475569');
+        }
+
+        const alt = getCurrentAltitude();
+        document.getElementById('altitude-pill').textContent = `Độ cao: ${alt.toLocaleString('vi-VN')} m / 3.000 m`;
+        const curSt = STATIONS[currentIdx];
+        document.getElementById('station-status-text').textContent = results[currentIdx].solved
+          ? `Đã vượt qua ${curSt.shortName}!`
+          : `Đang chinh phục ${curSt.shortName}`;
+        document.getElementById('streak-badge').textContent = `🔥 Chuỗi đúng: ${currentStreak}`;
+      }
+
+      function renderQuestion() {
+        const st = STATIONS[currentIdx];
+        const r = results[currentIdx];
+
+        document.getElementById('q-num-badge').textContent = `Trạm ${st.id} / ${STATIONS.length}`;
+        const topicEl = document.getElementById('q-topic-badge');
+        topicEl.textContent = `${st.topic} • ${formatVNScore(st.maxPoints)}đ`;
+        topicEl.className = st.isChallenge ? 'badge-topic is-challenge' : 'badge-topic';
+
+        document.getElementById('attempt-info').textContent = `Lần chọn: ${r.attempts}`;
+        document.getElementById('station-name-badge').textContent = st.name;
+        document.getElementById('equation-prompt').innerHTML = st.promptHtml;
+        document.getElementById('equation-display').innerHTML = st.equationHtml;
+
+        const letters = ['A', 'B', 'C', 'D'];
+        const grid = document.getElementById('options-grid');
+        grid.className = st.singleCol ? 'options-grid is-single-col' : 'options-grid';
+        grid.innerHTML = st.options.map((opt, idx) => {
+          const wasWrong = r.triedIndices.includes(idx) && !opt.correct;
+          const isSolvedCorrect = r.solved && opt.correct;
+          const cls = isSolvedCorrect ? 'opt-btn is-correct' : wasWrong ? 'opt-btn is-wrong' : 'opt-btn';
+          const disabled = r.solved || wasWrong ? 'disabled' : '';
+          const contentCls = opt.prose ? 'opt-content is-prose' : 'opt-content';
+          return `
+            <button type="button" class="${cls}" ${disabled} onclick="ClimbApp.choose(${idx})">
+              <span class="opt-letter">${letters[idx]}</span>
+              <span class="${contentCls}">${opt.html}</span>
+            </button>
+          `;
+        }).join('');
+
+        const fb = document.getElementById('feedback-box');
+        const nextBtn = document.getElementById('next-btn');
+
+        if (r.solved) {
+          fb.className = 'feedback-box is-ok';
+          fb.innerHTML = `
+            <span>🏔️</span>
+            <div>
+              <div>Chính xác! Em đã leo tới độ cao <strong>${st.altitude.toLocaleString('vi-VN')}m</strong> (+${formatVNScore(r.earnedPoints)} điểm).</div>
+              <span class="bridge-note">${st.bridgeNote}</span>
+            </div>
+          `;
+          nextBtn.classList.add('is-visible');
+          nextBtn.textContent = currentIdx === STATIONS.length - 1 ? '🚩 Cắm cờ & Mở khóa bài mới →' : 'Leo lên trạm tiếp theo ↑';
+        } else {
+          fb.className = 'feedback-box';
+          fb.innerHTML = '';
+          nextBtn.classList.remove('is-visible');
+        }
+
+        document.getElementById('score-val').textContent = `${formatVNScore(getTotalScore())} / 10`;
+        renderMountainNodes();
+      }
+
+      function choose(optIdx) {
+        const st = STATIONS[currentIdx];
+        const r = results[currentIdx];
+        if (r.solved || r.triedIndices.includes(optIdx)) return;
+
+        r.attempts += 1;
+        r.triedIndices.push(optIdx);
+
+        if (st.options[optIdx].correct) {
+          r.solved = true;
+          r.earnedPoints = computePoints(st.maxPoints, r.attempts);
+          if (r.attempts === 1) {
+            currentStreak += 1;
+            if (currentStreak > bestStreak) bestStreak = currentStreak;
+          } else {
+            currentStreak = 0;
+          }
+          SoundFX.climbUp();
+          renderQuestion();
+        } else {
+          currentStreak = 0;
+          SoundFX.slip();
+          renderQuestion();
+          const fb = document.getElementById('feedback-box');
+          fb.className = 'feedback-box is-err';
+          fb.innerHTML = `<span>🪨</span><span>Hơi trượt chân một chút (lần ${r.attempts})! Em suy nghĩ lại kiến thức đã học và chọn phương án khác nhé.</span>`;
+        }
+      }
+
+      function nextStation() {
+        if (!results[currentIdx].solved) return;
+        if (currentIdx < STATIONS.length - 1) {
+          currentIdx += 1;
+          renderQuestion();
+        } else {
+          showSummary();
+        }
+      }
+
+      function showSummary() {
+        stopTimer();
+        document.getElementById('climb-workspace').classList.remove('is-active');
+        const summaryEl = document.getElementById('summary-screen');
+        summaryEl.classList.add('is-visible');
+
+        const total = getTotalScore();
+        document.getElementById('final-score-num').textContent = formatVNScore(total);
+        document.getElementById('final-time-val').textContent = formatTime(elapsedSec);
+        document.getElementById('final-streak-val').textContent = `${bestStreak} câu liên tiếp`;
+
+        const tbody = document.getElementById('summary-tbody');
+        tbody.innerHTML = STATIONS.map((st, idx) => {
+          const r = results[idx];
+          return `
+            <tr>
+              <td style="font-weight:800; color:#134618;">${st.shortName}</td>
+              <td style="font-family:'STIX Two Text',Georgia,serif;">${st.shortText}</td>
+              <td style="font-family:'STIX Two Text',Georgia,serif; font-weight:700;">${st.ansDisplayHtml}</td>
+              <td>${r.attempts} lần</td>
+              <td style="font-weight:800; color:#15803D;">${formatVNScore(r.earnedPoints)} / ${formatVNScore(st.maxPoints)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        SoundFX.summit();
+
+        try {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({
+              type: 'SPARKLE_COMPLETE',
+              score: total,
+              summary: `Hoàn thành Khởi động dẫn nhập bài mới – Leo núi cá nhân (3.000m • ${formatTime(elapsedSec)}) • Điểm: ${total}/10`
+            }, '*');
+          }
+        } catch (e) {}
+      }
+
+      function start() {
+        document.getElementById('intro-screen').style.display = 'none';
+        document.getElementById('climb-workspace').classList.add('is-active');
+        elapsedSec = 0;
+        document.getElementById('timer-val').textContent = '00:00';
+        startTimer();
+        renderQuestion();
+      }
+
+      function restart() {
+        stopTimer();
+        results.forEach((r) => {
+          r.solved = false;
+          r.attempts = 0;
+          r.earnedPoints = 0;
+          r.triedIndices = [];
+        });
+        currentIdx = 0;
+        elapsedSec = 0;
+        currentStreak = 0;
+        bestStreak = 0;
+        document.getElementById('timer-val').textContent = '00:00';
+        document.getElementById('summary-screen').classList.remove('is-visible');
+        document.getElementById('climb-workspace').classList.add('is-active');
+        startTimer();
+        renderQuestion();
+      }
+
+      function toggleSound() {
+        const on = SoundFX.toggle();
+        document.getElementById('sound-toggle-btn').textContent = on ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
+      }
+
+      return { start, choose, nextStation, restart, toggleSound };
+    })();
+  </script>
+</body>
+</html>
