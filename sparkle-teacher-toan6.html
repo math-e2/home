@@ -2724,6 +2724,71 @@ END $$;`;
         }
       }
 
+
+      // SPARKLE DAILY BANDWIDTH GUARD
+      // Estimates image payload bytes observed by the teacher receiver.
+      // This is an app-side estimate, not the authoritative Supabase Egress meter.
+      const SparkleDailyBandwidth = (() => {
+        const DAILY_LIMIT_BYTES = Math.round(0.17 * 1000 * 1000 * 1000);
+        const KEY = 'sparkle_daily_bandwidth_v1';
+        const todayKey = () => {
+          const d = new Date();
+          return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+        };
+        let state = { day: todayKey(), bytes: 0, lastWarn70: false, lastWarn85: false, limitedRooms: {} };
+        try {
+          const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+          if (saved && saved.day === todayKey()) state = { ...state, ...saved };
+        } catch {}
+        const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+        const rollDay = () => {
+          if (state.day !== todayKey()) {
+            state = { day: todayKey(), bytes: 0, lastWarn70: false, lastWarn85: false, limitedRooms: {} };
+            save();
+          }
+        };
+        const imageBytes = (value) => {
+          if (typeof value !== 'string' || !value.startsWith('data:')) return 0;
+          const comma = value.indexOf(',');
+          if (comma < 0) return 0;
+          const base64 = value.slice(comma + 1);
+          return Math.floor(base64.length * 3 / 4) - (base64.endsWith('==') ? 2 : base64.endsWith('=') ? 1 : 0);
+        };
+        const render = () => {
+          rollDay();
+          const pct = Math.min(100, state.bytes / DAILY_LIMIT_BYTES * 100);
+          const used = (state.bytes / 1e9).toFixed(3);
+          const usedEl = document.getElementById('sparkle-bw-used');
+          const bar = document.getElementById('sparkle-bw-bar');
+          const pctEl = document.getElementById('sparkle-bw-percent');
+          const status = document.getElementById('sparkle-bw-status');
+          if (usedEl) usedEl.textContent = used;
+          if (bar) {
+            bar.style.width = `${pct}%`;
+            bar.className = `h-full rounded-full transition-all duration-300 ${pct >= 85 ? 'bg-red-400' : pct >= 70 ? 'bg-amber-300' : 'bg-emerald-400'}`;
+          }
+          if (pctEl) pctEl.textContent = `${Math.round(pct)}%`;
+          if (status) {
+            status.textContent = pct >= 100 ? 'ĐẠT NGƯỠNG' : pct >= 85 ? 'GIẢM ẢNH' : pct >= 70 ? 'SẮP ĐẠT' : 'ĐANG THEO DÕI';
+            status.className = `text-[9px] font-bold ${pct >= 85 ? 'text-red-300' : pct >= 70 ? 'text-amber-200' : 'text-emerald-300'}`;
+          }
+        };
+        const add = (payload) => {
+          rollDay();
+          const bytes = imageBytes(payload?.canvasDataUrl) + imageBytes(payload?.photoDataUrl);
+          if (bytes > 0) {
+            state.bytes += bytes;
+            save();
+            render();
+          }
+          return { bytes, percent: state.bytes / DAILY_LIMIT_BYTES * 100, remaining: Math.max(0, DAILY_LIMIT_BYTES - state.bytes) };
+        };
+        const markLimited = (roomId) => { rollDay(); if (!roomId || state.limitedRooms[roomId]) return false; state.limitedRooms[roomId] = true; save(); return true; };
+        const snapshot = () => { rollDay(); return { ...state, percent: state.bytes / DAILY_LIMIT_BYTES * 100, limitBytes: DAILY_LIMIT_BYTES }; };
+        render();
+        return { add, markLimited, snapshot, render, limitBytes: DAILY_LIMIT_BYTES };
+      })();
+
       function broadcast(eventType, payload) {
         const msg = { eventType, payload, ts: Date.now() };
         if (bc) { try { bc.postMessage(msg); } catch {} }
@@ -2818,6 +2883,15 @@ END $$;`;
               Toast.show(`Học sinh "${payload.studentName}" vừa tham gia phòng!`, 'info');
             }
           }
+        } else if (eventType === 'BANDWIDTH_DAILY_LIMIT') {
+          if (typeof StudentRoomManager !== 'undefined' && StudentRoomManager.isOpen()) {
+            window.__SPARKLE_DAILY_IMAGE_LIMITED__ = Boolean(payload?.limited);
+            if (window.__SPARKLE_DAILY_IMAGE_LIMITED__) {
+              highResFocus = false;
+              teacherWatchingRoom = false;
+              Toast.show('Phòng đã chạm ngưỡng ảnh realtime hôm nay. Hệ thống tạm dừng truyền ảnh; câu trả lời và trạng thái vẫn đồng bộ.', 'warning');
+            }
+          }
         } else if (eventType === 'STUDENT_SUBMITTED') {
           if (PracticeRoomManager.isOpen()) {
             if (payload?.roomId) syncSingleRoomData(payload.roomId);
@@ -2854,6 +2928,12 @@ END $$;`;
             }
           }
         } else if (eventType === 'STUDENT_LIVE_PROGRESS') {
+          const bw = SparkleDailyBandwidth.add(payload);
+          if (bw.percent >= 85 && payload?.roomId && !isStudentUrlMode() && SparkleDailyBandwidth.markLimited(payload.roomId)) {
+            // Send a lightweight room-control signal; students stop sending screenshots,
+            // but text/answer/status updates continue.
+            SupabaseEngine.broadcast('BANDWIDTH_DAILY_LIMIT', { roomId: payload.roomId, limited: true, percent: Math.round(bw.percent) });
+          }
           const roomObj = AppState.state.practiceRooms[payload.roomId];
           if (roomObj && roomObj.status === 'closed') return;
           const existingAny = AppState.state.participants.find((x) => x.roomId === payload.roomId && x.studentId === payload.studentId);
@@ -4757,7 +4837,7 @@ ALTER TABLE public.practice_rooms ADD CONSTRAINT practice_rooms_room_number_chec
                               <div onclick="PracticeRoomManager.openStudentMonitor('${p.studentId}')" class="relative rounded-xl overflow-hidden bg-spark-navy aspect-video mb-2.5 cursor-pointer group border border-gray-200/80 flex items-center justify-center" title="Bấm để xem màn hình trực tiếp &amp; chấm điểm">
                                 ${
                                   liveThumb
-                                    ? `<img src="${liveThumb}" alt="Màn hình trực tiếp của ${escapeHtml(p.studentName || p.studentId)}" class="w-full h-full object-contain bg-white group-hover:scale-[1.02] transition-transform duration-200" />
+                                    ? `<img src="${liveThumb}" alt="Màn hình trực tiếp của ${escapeHtml(p.studentName || p.studentId)}" class="w-full h-full object-contain bg-white" style="image-rendering:auto" />
                                        <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-emerald-500/90 text-white text-[10px] font-bold shadow">● LIVE${lastTime ? ' • ' + lastTime : ''}</span>`
                                     : `<div class="text-center px-3 py-4">
                                          <div class="text-[11px] font-semibold text-white/80">${isGame ? 'Bấm để xem màn hình WebRTC trực tiếp' : 'Chờ khung hình từ học sinh...'}</div>
@@ -4967,7 +5047,7 @@ ALTER TABLE public.practice_rooms ADD CONSTRAINT practice_rooms_room_number_chec
           if (!liveImg) {
             phEl.innerHTML = `
               <div class="relative w-full h-full flex flex-col items-center justify-center p-2 bg-slate-900">
-                <img id="teacher-live-mirror-img" src="${frameImg}" alt="Màn hình thực tế của học sinh" class="max-h-full max-w-full rounded-xl object-contain shadow-lg cursor-zoom-in bg-white" onclick="PracticeRoomManager.openZoomModal()" title="Bấm để phóng to rõ nét" />
+                <img id="teacher-live-mirror-img" src="${frameImg}" alt="Màn hình thực tế của học sinh" class="max-h-full max-w-full rounded-xl object-contain shadow-lg cursor-zoom-in bg-white" style="image-rendering:auto; max-width:100%; max-height:100%;" onclick="PracticeRoomManager.openZoomModal()" title="Bấm để phóng to rõ nét" />
                 <span id="teacher-live-mirror-time" class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-emerald-500/95 text-white text-[10px] font-bold shadow">● LIVE • ${new Date().toLocaleTimeString('vi-VN')}</span>
                 <button type="button" onclick="PracticeRoomManager.openZoomModal()" class="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-xl bg-white/95 hover:bg-spark-orange text-spark-navy hover:text-white text-[11px] font-extrabold shadow transition-colors">🔍 Phóng to rõ nét</button>
               </div>`;
@@ -5612,10 +5692,12 @@ ALTER TABLE public.practice_rooms ADD CONSTRAINT practice_rooms_room_number_chec
             const h = Math.max(Math.round(rawH), 360);
             const winW = Math.max(w, frameWin?.innerWidth || 1280);
             const winH = Math.max(h, frameWin?.innerHeight || 720);
-            // TỐI ƯU 5GB/THÁNG (250 HS/THÁNG): Lưới 460px WebP (~10KB, cap <=18KB) | Phóng to 960px WebP (~30KB, cap <=42KB)
-            const scale = wantHighRes ? (isMobileOrTablet() ? 1.0 : 1.15) : 0.72;
-            const targetMaxWidth = wantHighRes ? 960 : 460;
-            const quality = wantHighRes ? 0.66 : 0.50;
+            // Cân bằng độ rõ và băng thông: ảnh thường 560px (cap ~19KB dữ liệu ảnh),
+            // chỉ học sinh được GV mở màn hình mới gửi ảnh 960px (cap ~42KB).
+            // Không ghi ảnh vào Database/Storage; ảnh chỉ đi qua Realtime Broadcast 1-1.
+            const scale = wantHighRes ? (isMobileOrTablet() ? 1.0 : 1.15) : 0.88;
+            const targetMaxWidth = wantHighRes ? 960 : 560;
+            const quality = wantHighRes ? 0.66 : 0.58;
 
             const sourceCanvases = Array.from(targetEl.querySelectorAll('canvas'));
 
@@ -5668,13 +5750,13 @@ ALTER TABLE public.practice_rooms ADD CONSTRAINT practice_rooms_room_number_chec
 
               const cropped = trimWhiteMarginsAndCap(rendered, targetMaxWidth);
               dataUrl = encodeCanvasOptimized(cropped, quality);
-              const maxBytes = wantHighRes ? 56000 : 24000; // Base64 chars (~42KB / ~18KB raw)
+              const maxBytes = wantHighRes ? 56000 : 26000; // Base64 chars (~42KB / ~19.5KB raw)
               if (dataUrl.length > maxBytes) {
-                dataUrl = encodeCanvasOptimized(cropped, wantHighRes ? 0.52 : 0.36);
+                dataUrl = encodeCanvasOptimized(cropped, wantHighRes ? 0.52 : 0.46);
               }
               if (dataUrl.length > maxBytes * 1.25) {
-                const tiny = trimWhiteMarginsAndCap(cropped, wantHighRes ? 760 : 380);
-                dataUrl = encodeCanvasOptimized(tiny, wantHighRes ? 0.48 : 0.34);
+                const tiny = trimWhiteMarginsAndCap(cropped, wantHighRes ? 760 : 480);
+                dataUrl = encodeCanvasOptimized(tiny, wantHighRes ? 0.48 : 0.42);
               }
             } catch {}
 
@@ -5696,7 +5778,7 @@ ALTER TABLE public.practice_rooms ADD CONSTRAINT practice_rooms_room_number_chec
       async function sendObservation(activity, canvasDataUrl = null, forceCapture = false) {
         if (!currentRoom || !currentStudent || removed || currentRoom.status !== 'open') return;
         let frameUrl = canvasDataUrl;
-        const shouldCaptureScreen = !frameUrl && teacherWatchingRoom && (
+        const shouldCaptureScreen = !window.__SPARKLE_DAILY_IMAGE_LIMITED__ && !frameUrl && teacherWatchingRoom && (
           forceCapture ||
           (activity && activity.type !== 'join' && activity.type !== 'rejoin' && document.querySelector('#preview-modal:not(.hidden) iframe, #student-room-view iframe'))
         );
@@ -8930,10 +9012,34 @@ ALTER TABLE public.practice_rooms ADD CONSTRAINT practice_rooms_room_number_chec
   }
 
   window.addEventListener('DOMContentLoaded', () => {
+    // Compact bandwidth widget is intended for the teacher/admin dashboard.
+    const bwWidget = document.getElementById('sparkle-bandwidth-mini');
+    if (bwWidget && /(?:student|room)=/i.test(location.search)) bwWidget.classList.add('hidden');
     // Minimal student mode: only open exercise + screen share controls
   });
 })();
 </script>
+
+  <!-- SPARKLE DAILY BANDWIDTH MINI WIDGET -->
+  <aside id="sparkle-bandwidth-mini" aria-label="Theo dõi dung lượng realtime hôm nay"
+    class="fixed z-[80] bottom-3 right-3 sm:bottom-4 sm:right-4 w-[174px] rounded-xl border border-white/25 bg-[#102719]/90 text-white shadow-lg backdrop-blur-md px-3 py-2.5 select-none">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[9px] font-extrabold tracking-wider text-white/75">DATA HÔM NAY</span>
+      <span id="sparkle-bw-status" class="text-[9px] font-bold text-emerald-300">ĐANG THEO DÕI</span>
+    </div>
+    <div class="mt-1 flex items-baseline gap-1">
+      <strong id="sparkle-bw-used" class="text-lg leading-5 font-extrabold tabular-nums">0.00</strong>
+      <span class="text-[10px] text-white/70">/ 0.17 GB</span>
+    </div>
+    <div class="mt-2 h-1.5 rounded-full bg-white/15 overflow-hidden">
+      <div id="sparkle-bw-bar" class="h-full w-0 rounded-full bg-emerald-400 transition-all duration-300"></div>
+    </div>
+    <div class="mt-1 flex justify-between text-[9px] text-white/65">
+      <span id="sparkle-bw-percent">0%</span>
+      <span>Hôm nay</span>
+    </div>
+  </aside>
+
 </body>
 
 </html>
