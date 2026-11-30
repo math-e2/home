@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Bài 49 – Vẽ hình có trục đối xứng trên lưới ô vuông | SPARKLE UDSCR V4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,600;0,700;0,800;1,600&family=STIX+Two+Text:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <style>
+
+    /* =====================================================================
+     * BOTANICAL FERN + ORIGINAL DARK GLASS BANNERS (HOVER-TO-REVEAL)
+     * + MILKY WHITE HIGH-CONTRAST CONTENT CARDS (UDSCR V3 – TABLET / IPAD)
+     * ===================================================================== */
+    :root {
+      --bg-dark: #08140C;
+
+      /* Màu gốc của thanh banner */
+      --banner-glass-dark: linear-gradient(155deg, rgba(18, 34, 21, 0.78) 0%, rgba(10, 22, 13, 0.90) 100%);
+      --banner-text-muted: #D5E2CF;
+      --accent-lemon: #E3DE62;
+      --olive-grad-orig: linear-gradient(90deg, #BCC876 0%, #6A8535 55%, #49661F 100%);
+      --olive-grad-orig-hover: linear-gradient(90deg, #CAD684 0%, #78963E 55%, #557526 100%);
+
+      /* Màu chữ đen sắc nét & nền trắng đục cho nội dung */
+      --text-main: #0B1215;
+      --text-secondary: #2D3B32;
+      --accent-green: #1B5E20;
+      --accent-green-dark: #134618;
+      --accent-soft: #E8F5E9;
+      --accent-gold-bg: #FEF3C7;
+      --accent-gold-border: #D97706;
+
+      --milky-outer: rgba(255, 255, 255, 0.86);
+      --milky-card: rgba(255, 255, 255, 0.96);
+      --milky-border: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(15, 35, 20, 0.14);
+
+      --olive-grad: linear-gradient(135deg, #2E6F30 0%, #1F5123 100%);
+      --olive-grad-hover: linear-gradient(135deg, #368038 0%, #246029 100%);
+
+      /* Trạng thái đúng/sai rõ ràng trên nền trắng */
+      --ok-color: #15803D;
+      --ok-bg: #DCFCE7;
+      --err-color: #BE123C;
+      --err-bg: #FFE4E6;
+
+      /* Giữ nguyên hình nền dương xỉ gốc */
+      --fern-bg-img: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bgG%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2272%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231D3822%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%230E2013%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23061009%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh1%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220.28%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh2%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220.22%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafL%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234A7A3A%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23284A24%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23142914%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafBright%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2376A84C%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%233B642D%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231B3418%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3Cg%20id%3D%22frond%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-12%20420%2C-4%22%20stroke%3D%22%235A8A40%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafL%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%22-22%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2045%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2045%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%22%20cy%3D%22-26%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%28-36%2095%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%22%20cy%3D%2224%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%2836%2095%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%22-28%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-34%20150%20-28%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%2225%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2834%20150%2025%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%22-26%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%28-32%20205%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%2224%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%2832%20205%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%22-23%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%28-30%20258%20-23%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%2830%20258%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%22-19%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%28-28%20308%20-19%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%2216%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%2828%20308%2016%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%22-14%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-25%20352%20-14%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%2211%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%2825%20352%2011%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%22-8%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20390%20-8%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%226%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20390%206%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cg%20id%3D%22frondBright%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-10%20410%2C-2%22%20stroke%3D%22%2389BA5A%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafBright%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%22-22%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2050%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%2220%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2050%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%22-26%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-35%20105%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2835%20105%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%22-27%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-33%20165%20-27%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2833%20165%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%22-24%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-30%20222%20-24%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%2221%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2830%20222%2021%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%22-20%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%28-28%20275%20-20%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%2217%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%2828%20275%2017%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%22-15%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-24%20325%20-15%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%2212%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%2824%20325%2012%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%22-10%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20368%20-10%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%228%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20368%208%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cfilter%20id%3D%22softBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22/%3E%3C/filter%3E%0A%20%20%20%20%3Cfilter%20id%3D%22midBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%222.5%22/%3E%3C/filter%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22url%28%23bgG%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22220%22%20r%3D%22240%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%221260%22%20cy%3D%22760%22%20r%3D%22300%22%20fill%3D%22url%28%23bokeh2%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22880%22%20cy%3D%22340%22%20r%3D%22260%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Cg%20filter%3D%22url%28%23softBlur%29%22%20opacity%3D%220.65%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-40%2C140%29%20rotate%2822%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281640%2C80%29%20rotate%28148%29%20scale%281.75%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281620%2C880%29%20rotate%28205%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-60%2C860%29%20rotate%28-28%29%20scale%281.7%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28560%2C-30%29%20rotate%2868%29%20scale%281.45%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28980%2C1040%29%20rotate%28-112%29%20scale%281.55%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20filter%3D%22url%28%23midBlur%29%22%20opacity%3D%220.82%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C360%29%20rotate%28-14%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281630%2C380%29%20rotate%28196%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28180%2C980%29%20rotate%28-52%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281320%2C960%29%20rotate%28-132%29%20scale%281.35%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20opacity%3D%220.92%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-20%2C-20%29%20rotate%2836%29%20scale%281.25%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C-10%29%20rotate%28142%29%20scale%281.22%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C1010%29%20rotate%28-38%29%20scale%281.28%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C1010%29%20rotate%28-146%29%20scale%281.25%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22rgba%286%2C16%2C9%2C0.28%29%22/%3E%0A%3C/svg%3E");
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--bg-dark);
+      background-image: var(--fern-bg-img);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: translateZ(0);
+    }
+    button, input { touch-action: manipulation; }
+
+    .lesson-layout {
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    /* HOVER-TO-REVEAL LEFT BANNER (MÀU KÍNH XANH TỐI GỐC) */
+    .sidebar-dock {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 26px; z-index: 60;
+      transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sidebar-dock:hover, .sidebar-dock.is-open { width: 146px; }
+    .sidebar-edge-handle {
+      position: fixed; top: 50%; left: max(0px, env(safe-area-inset-left)); transform: translateY(-50%);
+      width: 24px; height: 112px; border: 1.25px solid rgba(255, 255, 255, 0.32); border-left: none;
+      border-radius: 0 16px 16px 0; background: var(--banner-glass-dark);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      color: var(--accent-lemon); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 4px 0 20px rgba(3, 12, 6, 0.55);
+      transition: opacity 180ms ease, transform 220ms ease; z-index: 61;
+    }
+    .sidebar-edge-handle span { font-size: 16px; font-weight: 800; line-height: 1; }
+    .sidebar-dock:hover .sidebar-edge-handle, .sidebar-dock.is-open .sidebar-edge-handle {
+      opacity: 0; pointer-events: none; transform: translate(-10px, -50%);
+    }
+    .sidebar-udscr {
+      position: fixed; top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left));
+      bottom: max(16px, env(safe-area-inset-bottom)); width: 118px; z-index: 62;
+      background: var(--banner-glass-dark); backdrop-filter: blur(22px) saturate(135%); -webkit-backdrop-filter: blur(22px) saturate(135%);
+      border: 1.25px solid rgba(255, 255, 255, 0.30); border-radius: 26px;
+      box-shadow: 0 22px 48px -16px rgba(3, 12, 6, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      padding: 16px 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px;
+      transform: translateX(calc(-100% - 28px)); opacity: 0; pointer-events: none;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+    }
+    .sidebar-dock:hover .sidebar-udscr, .sidebar-dock.is-open .sidebar-udscr {
+      transform: translateX(0); opacity: 1; pointer-events: auto;
+    }
+    .sidebar-brand { text-align: center; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.18); width: 100%; }
+    .sidebar-brand-tag { display: inline-block; padding: 5px 10px; border-radius: 10px; background: var(--accent-lemon); color: #142618; font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 10px; width: 100%; flex: 1; justify-content: center; }
+    .udscr-btn {
+      width: 100%; min-height: 60px; padding: 11px 6px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08); border: 1.25px solid rgba(255, 255, 255, 0.20);
+      color: var(--banner-text-muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      transition: all 180ms ease; font-family: inherit;
+    }
+    .udscr-btn:hover { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; transform: translateY(-1px); }
+    .udscr-btn.is-active { background: var(--olive-grad-orig); border-color: rgba(255, 255, 255, 0.65); color: #FFFFFF; box-shadow: 0 10px 22px -8px rgba(15, 36, 8, 0.72), 0 0 0 2px rgba(227, 222, 98, 0.35); }
+    .udscr-letter { font-size: 24px; font-weight: 800; line-height: 1; color: var(--accent-lemon); }
+    .udscr-btn.is-active .udscr-letter { color: #FFFFFF; }
+    .udscr-label { font-size: 12px; font-weight: 700; text-align: center; line-height: 1.2; }
+    .sidebar-foot { width: 100%; display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+    .mini-util-btn { width: 100%; min-height: 38px; padding: 8px 6px; border-radius: 12px; background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24); color: #FFFFFF; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit; }
+    .mini-util-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* MAIN STAGE */
+    .main-stage {
+      flex: 1; margin: 0 auto; padding: 18px 28px 36px 34px; max-width: 1320px; width: 100%;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .glass-wrapper {
+      background: var(--milky-outer); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1.5px solid var(--milky-border); border-radius: 26px;
+      box-shadow: 0 20px 44px -14px rgba(3, 14, 6, 0.52);
+    }
+    .glass-panel-dark {
+      background: var(--milky-card); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1.5px solid var(--milky-border); border-radius: 24px;
+      box-shadow: 0 18px 40px -14px rgba(3, 14, 6, 0.45);
+    }
+
+    /* PERSISTENT PROBLEM BANNER */
+    .problem-banner { padding: 22px 30px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; background: var(--milky-card); }
+    .problem-meta { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .badge-task { padding: 6px 20px; border-radius: 999px; background: var(--accent-green); color: #FFFFFF; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+    .task-prompt-text { font-size: clamp(22px, 2.5vw, 30px); font-weight: 800; color: var(--text-main); }
+    .problem-text { font-size: clamp(24px, 3vw, 36px); font-weight: 800; color: var(--text-main); line-height: 1.42; }
+
+    /* MATH TYPOGRAPHY */
+    .math-expr, .math-line {
+      font-family: 'STIX Two Text', 'Cambria Math', Georgia, 'Times New Roman', serif;
+      font-size: clamp(26px, 3.2vw, 40px); font-weight: 700; color: var(--text-main);
+      display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; line-height: 1.38;
+    }
+    .math-expr.math-solve, .math-line.math-solve { font-size: clamp(23px, 2.7vw, 34px); }
+    .math-var { font-family: 'STIX Two Text', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; padding: 0 2px; }
+    .math-op { padding: 0 4px; }
+    .math-paren { font-size: 1.45em; font-weight: 400; line-height: 1; transform: translateY(-2px); }
+    .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 3px; font-size: 0.80em; line-height: 1.1; }
+    .frac .num { padding: 0 6px 3px; border-bottom: 2.3px solid currentColor; min-width: 24px; text-align: center; }
+    .frac .den { padding: 3px 6px 0; min-width: 24px; text-align: center; }
+    .mixed { display: inline-flex; align-items: center; gap: 2px; }
+    .hl-lemon { color: var(--accent-green-dark); background: var(--accent-gold-bg); padding: 2px 10px; border-radius: 8px; font-weight: 800; }
+    .hl-ok { color: var(--ok-color); font-weight: 800; }
+
+    /* TAB PANELS & DARK TOPBAR */
+    .tab-panel { display: none; flex: 1; flex-direction: column; gap: 16px; animation: fadeUp 220ms ease forwards; }
+    .tab-panel.is-active { display: flex; }
+    .panel-topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px;
+      background: var(--banner-glass-dark); backdrop-filter: blur(18px) saturate(130%); -webkit-backdrop-filter: blur(18px) saturate(130%);
+      border: 1.25px solid rgba(255, 255, 255, 0.28); border-radius: 20px;
+      box-shadow: 0 14px 30px -12px rgba(3, 12, 6, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .panel-title { font-size: clamp(20px, 2.2vw, 26px); font-weight: 800; color: var(--accent-lemon); }
+    .panel-topbar .btn-secondary { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.36); color: #FFFFFF; }
+    .panel-topbar .btn-secondary:hover { background: rgba(255, 255, 255, 0.26); border-color: rgba(255, 255, 255, 0.55); }
+    .panel-topbar .btn-primary { background: var(--olive-grad-orig); border: 1.25px solid rgba(255, 255, 255, 0.50); color: #FFFFFF; }
+    .panel-topbar .btn-primary:hover { background: var(--olive-grad-orig-hover); }
+
+    .btn-primary {
+      min-height: 46px; padding: 10px 22px; border-radius: 14px; background: var(--olive-grad);
+      border: 1.5px solid var(--accent-green-dark); color: #FFFFFF; font-size: 16px; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 150ms ease;
+    }
+    .btn-primary:hover { background: var(--olive-grad-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      min-height: 46px; padding: 10px 18px; border-radius: 14px; background: #FFFFFF;
+      border: 1.5px solid rgba(15, 35, 20, 0.22); color: var(--text-main); font-size: 15px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 150ms ease;
+    }
+    .btn-secondary:hover { background: var(--accent-soft); border-color: var(--accent-green); }
+    .btn-secondary.is-active { background: var(--accent-green); color: #FFFFFF; border-color: var(--accent-green-dark); }
+
+    /* TAB U */
+    .u-question-stage { min-height: 420px; padding: 40px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; user-select: none; position: relative; }
+    .u-q-counter { position: absolute; top: 20px; left: 24px; padding: 8px 18px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid var(--accent-green); font-size: 15px; font-weight: 800; color: var(--accent-green-dark); }
+    .u-q-card { max-width: 900px; width: 100%; padding: 44px 36px; border-radius: 26px; background: var(--milky-card); border: 1.5px solid var(--card-border); box-shadow: 0 14px 32px -12px rgba(10, 25, 14, 0.16); animation: qPopIn 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .u-q-card.is-leaving { animation: qFadeOut 220ms ease forwards; }
+    .u-q-text { font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; color: var(--text-main); line-height: 1.42; }
+    .u-dots { display: flex; gap: 10px; margin-top: 28px; }
+    .u-dot { width: 12px; height: 12px; border-radius: 999px; background: rgba(15, 35, 20, 0.22); transition: all 200ms ease; }
+    .u-dot.is-active { width: 36px; background: var(--accent-green); }
+
+    /* BLANK FREEHAND BOARD */
+    .board-wrapper { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px; animation: fadeUp 260ms ease forwards; }
+    .board-wrapper.is-hidden { display: none; }
+    .board-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .board-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .color-swatch { width: 38px; height: 38px; border-radius: 999px; border: 2.5px solid rgba(15, 35, 20, 0.25); cursor: pointer; transition: transform 140ms ease; }
+    .color-swatch.is-active { border-color: var(--accent-green); box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.30); transform: scale(1.12); }
+    .canvas-stage { width: 100%; height: 520px; border-radius: 20px; overflow: hidden; background-color: #FCFDFC; border: 2px solid rgba(15, 35, 20, 0.20); background-image: radial-gradient(rgba(15, 23, 42, 0.16) 1.2px, transparent 1.2px); background-size: 26px 26px; touch-action: none; }
+    .freehand-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+
+    /* TAB D */
+    .reveal-stage { padding: 26px 28px; min-height: 400px; display: flex; flex-direction: column; justify-content: center; gap: 18px; cursor: pointer; user-select: none; }
+    .method-step { display: none; padding: 24px 28px; border-radius: 22px; background: var(--milky-card); border: 1.5px solid var(--card-border); box-shadow: 0 10px 24px -10px rgba(10, 25, 14, 0.14); align-items: center; gap: 20px; animation: slideIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .method-step.is-shown { display: flex; }
+    .step-circle { width: 60px; height: 60px; border-radius: 16px; background: var(--accent-green); color: #FFFFFF; font-size: 22px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-heading { font-size: clamp(22px, 2.5vw, 30px); font-weight: 800; color: var(--text-main); line-height: 1.38; }
+    .step-sub { margin-top: 6px; font-size: clamp(18px, 1.9vw, 22px); font-weight: 500; color: var(--text-secondary); line-height: 1.55; }
+    .d-next-wrap { display: none; justify-content: flex-end; padding-top: 6px; }
+    .d-next-wrap.is-shown { display: flex; animation: fadeUp 240ms ease forwards; }
+
+    /* TAB S */
+    .solve-stage { padding: 24px 26px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .eq-stack { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+    .solve-step-card {
+      display: none; width: 100%; max-width: 1040px; padding: 24px 26px; border-radius: 22px;
+      background: var(--milky-card); border: 1.5px solid var(--card-border); box-shadow: 0 10px 24px -10px rgba(10, 25, 14, 0.14);
+      flex-direction: column; align-items: center; gap: 14px; text-align: center; animation: fadeUp 260ms ease forwards;
+    }
+    .solve-step-card.is-shown { display: flex; }
+    .solve-step-card.is-complete { border-color: var(--ok-color); box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.18); }
+    .solve-step-tag { font-size: 15px; font-weight: 800; color: var(--accent-green-dark); background: var(--accent-soft); padding: 5px 16px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .solve-subline { font-size: clamp(19px, 2.1vw, 24px); color: var(--text-main); font-weight: 700; display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .s-seq-item { display: none; }
+    .s-seq-item.is-shown { display: inline-flex; animation: fadeUp 240ms ease forwards; }
+    .s-seq-item.step-conclude-pill.is-shown { display: inline-block; }
+
+    .inline-input {
+      width: 106px; min-height: 52px; padding: 8px 10px; border-radius: 14px; text-align: center;
+      background: #FFFFFF; border: 2px solid #475569; color: var(--text-main);
+      font-family: 'Be Vietnam Pro', sans-serif; font-size: clamp(21px, 2.2vw, 27px); font-weight: 800; outline: none; transition: all 150ms ease;
+    }
+    .inline-input:focus { border-color: var(--accent-green); box-shadow: 0 0 0 4px rgba(27, 94, 32, 0.20); }
+    .inline-input.is-ok { border-color: var(--ok-color); background: var(--ok-bg); color: #14532D; }
+    .inline-input.is-err { border-color: var(--err-color); background: var(--err-bg); color: #881337; animation: shake 260ms ease; }
+    .step-fb { min-height: 24px; font-size: 16px; font-weight: 700; }
+    .step-fb.is-ok { color: var(--ok-color); }
+    .step-fb.is-err { color: var(--err-color); }
+
+    .step-conclude-pill {
+      display: none; margin-top: 4px; padding: 10px 20px; border-radius: 14px;
+      background: var(--accent-gold-bg); border: 1.5px solid var(--accent-gold-border);
+      color: var(--text-main); font-size: clamp(18px, 2vw, 22px); font-weight: 800; animation: fadeUp 240ms ease forwards;
+    }
+    .step-conclude-pill.is-shown { display: inline-block; }
+
+    .final-banner {
+      display: none; width: 100%; max-width: 1040px; padding: 22px 26px; border-radius: 22px;
+      border: 2.5px solid var(--accent-green); background: var(--milky-card); text-align: center;
+      box-shadow: 0 12px 28px -10px rgba(10, 25, 14, 0.22); animation: fadeUp 260ms ease forwards;
+    }
+    .final-banner.is-shown { display: block; }
+
+    /* VALUE TABLE (51U3) */
+    .val-table-wrap { width: 100%; overflow-x: auto; display: flex; justify-content: center; }
+    .val-table {
+      width: 100%; max-width: 940px; border-collapse: collapse; margin-top: 4px;
+      background: #FFFFFF; border-radius: 16px; overflow: hidden; border: 1.5px solid var(--card-border);
+    }
+    .val-table th, .val-table td {
+      padding: 11px 8px; text-align: center; border: 1px solid rgba(15, 35, 20, 0.16);
+      font-size: clamp(18px, 2vw, 23px); font-weight: 700; color: var(--text-main);
+    }
+    .val-table th { background: var(--accent-soft); color: var(--accent-green-dark); font-family: 'STIX Two Text', Georgia, serif; }
+    .val-table td.row-hdr { background: #F8FAFC; color: var(--accent-green-dark); font-family: 'STIX Two Text', Georgia, serif; min-width: 120px; font-size: clamp(15px, 1.6vw, 19px); }
+    .val-table .inline-input { width: 78px; min-height: 46px; padding: 6px; font-size: clamp(18px, 2vw, 22px); }
+    .cond-cell { font-size: 14px !important; font-weight: 800 !important; color: #64748B; }
+    .cond-cell.is-accept { color: var(--ok-color); background: var(--ok-bg); }
+    .cond-cell.is-reject { color: var(--err-color); background: var(--err-bg); }
+
+    /* KEYPAD */
+    .keypad-bar {
+      display: none; width: 100%; max-width: 600px; grid-template-columns: repeat(7, 1fr); gap: 8px;
+      padding: 14px; border-radius: 20px; background: var(--milky-card); border: 1.5px solid var(--card-border);
+      box-shadow: 0 12px 28px -10px rgba(10, 25, 14, 0.18);
+    }
+    .keypad-bar.is-open { display: grid; }
+    .key-btn { min-height: 52px; padding: 10px 4px; border-radius: 14px; background: #F1F5F9; border: 1.5px solid #CBD5E1; color: var(--text-main); font-size: 20px; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .key-btn:active { transform: scale(0.96); }
+    .key-btn:hover { background: #E2E8F0; }
+    .key-btn.key-op { background: var(--accent-gold-bg); color: #92400E; border-color: var(--accent-gold-border); }
+    .key-btn.key-del { background: var(--err-bg); color: var(--err-color); border-color: #FDA4AF; font-size: 18px; }
+
+    /* TAB C */
+    .solve-lines { display: flex; flex-direction: column; align-items: center; gap: 15px; width: 100%; }
+    .solve-line {
+      display: none; width: 100%; max-width: 1000px; padding: 22px 28px; border-radius: 22px;
+      background: var(--milky-card); border: 1.5px solid var(--card-border); box-shadow: 0 10px 24px -10px rgba(10, 25, 14, 0.14);
+      flex-direction: column; align-items: center; text-align: center; gap: 10px; animation: fadeUp 240ms ease forwards;
+    }
+    .solve-line.is-shown { display: flex; }
+    .solve-line.is-final { border: 2.5px solid var(--ok-color); background: #F0FDF4; }
+
+    .check-table {
+      width: 100%; max-width: 980px; margin: 0 auto; border-collapse: collapse;
+      background: var(--milky-card); border-radius: 20px; overflow: hidden; border: 1.5px solid var(--card-border);
+    }
+    .check-table th, .check-table td {
+      padding: 15px 14px; text-align: center; border-bottom: 1px solid rgba(15, 35, 20, 0.14);
+      font-size: clamp(18px, 2vw, 22px); font-weight: 700; color: var(--text-main);
+    }
+    .check-table th { background: var(--accent-soft); color: var(--accent-green-dark); font-size: clamp(15px, 1.6vw, 18px); text-transform: uppercase; }
+    .check-row { display: none; animation: fadeUp 220ms ease forwards; }
+    .check-row.is-shown { display: table-row; }
+
+    .check-tester { padding: 24px 26px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+    .tester-title { font-size: clamp(19px, 2vw, 23px); font-weight: 800; color: var(--text-main); }
+    .tester-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .tester-var-label { font-family: 'STIX Two Text', Georgia, serif; font-size: 26px; font-weight: 700; color: var(--text-main); }
+    .tester-input { width: 170px; min-height: 50px; padding: 10px 14px; border-radius: 14px; text-align: center; background: #FFFFFF; border: 2px solid #475569; color: var(--text-main); font-size: 21px; font-weight: 800; outline: none; font-family: inherit; }
+    .tester-input:focus { border-color: var(--accent-green); box-shadow: 0 0 0 4px rgba(27, 94, 32, 0.20); }
+    .check-result-bar { display: none; padding: 14px 20px; border-radius: 14px; font-size: 18px; font-weight: 700; max-width: 880px; width: 100%; line-height: 1.45; }
+    .check-result-bar.is-ok { display: block; background: var(--ok-bg); border: 1.5px solid var(--ok-color); color: #14532D; }
+    .check-result-bar.is-err { display: block; background: var(--err-bg); border: 1.5px solid var(--err-color); color: #881337; }
+
+    /* TAB R */
+    .ccq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .ccq-card { padding: 24px 26px; border-radius: 22px; background: var(--milky-card); border: 1.5px solid var(--card-border); box-shadow: 0 12px 28px -10px rgba(3, 14, 6, 0.35); cursor: pointer; display: flex; flex-direction: column; gap: 12px; transition: all 160ms ease; }
+    .ccq-card:hover { border-color: var(--accent-green); transform: translateY(-2px); }
+    .ccq-badge { font-size: 14px; font-weight: 800; color: var(--accent-green-dark); text-transform: uppercase; letter-spacing: 0.04em; }
+    .ccq-q { font-size: clamp(19px, 2vw, 23px); font-weight: 800; color: var(--text-main); line-height: 1.45; }
+    .ccq-ans { display: none; padding: 14px 18px; border-radius: 14px; background: var(--accent-soft); border: 1.5px solid var(--accent-green); color: var(--text-main); font-size: clamp(18px, 1.9vw, 22px); font-weight: 700; line-height: 1.45; }
+    .ccq-card.is-open .ccq-ans { display: block; animation: fadeUp 200ms ease forwards; }
+
+    @media (max-width: 960px) {
+      .main-stage { padding: 14px 16px 32px 28px; }
+      .problem-banner { padding: 18px 20px; }
+      .ccq-grid { grid-template-columns: 1fr; }
+      .canvas-stage { height: 440px; }
+    }
+    @media (max-width: 600px) {
+      .main-stage { padding: 12px 12px 28px 24px; }
+      .u-q-card { padding: 32px 20px; }
+      .method-step { padding: 18px 16px; gap: 14px; }
+      .step-circle { width: 48px; height: 48px; font-size: 18px; }
+      .inline-input { width: 82px; min-height: 46px; }
+      .canvas-stage { height: 360px; }
+    }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes qPopIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes qFadeOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: translateY(-10px) scale(0.97); } }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+  
+  </style>
+
+<style id="bai49-leaf-reference-style">
+.leaf-reference-card{
+  width:min(100%,760px);margin:0 auto 14px;padding:12px 16px!important;
+  background:rgba(255,255,255,.94)!important;color:#0B1215!important;
+  border:1px solid rgba(255,255,255,.95)!important;border-radius:18px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  box-shadow:0 8px 22px rgba(0,0,0,.12)
+}
+.leaf-reference-heading{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;color:#0B1215;font-size:14px}
+.leaf-reference-heading span{color:#475569;font-size:12px}
+.leaf-reference-svg{display:block;width:min(100%,310px);height:auto;max-height:270px}
+@media(max-width:700px){
+ .leaf-reference-card{padding:9px!important;margin-bottom:10px}
+ .leaf-reference-svg{width:min(100%,250px);max-height:220px}
+ .leaf-reference-heading{font-size:12px}
+}
+</style>
+
+
+<style id="bai49-interactive-leaf-css">
+.leaf-interactive-card{
+  width:100%;margin:10px 0 16px;padding:14px 16px;
+  background:rgba(255,255,255,.94);color:#0B1215;
+  border:1px solid rgba(255,255,255,.96);border-radius:18px;
+  box-shadow:0 10px 26px rgba(0,0,0,.12);backdrop-filter:blur(10px)
+}
+.leaf-board-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.leaf-board-heading strong{display:block;font-size:15px;font-weight:900;color:#14532D}
+.leaf-board-heading small{display:block;margin-top:3px;font-size:12px;color:#475569}
+.leaf-board-status{font-size:12px;font-weight:800;color:#334155;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:999px;padding:6px 10px}
+.leaf-board-status.good{background:#DCFCE7;color:#166534;border-color:#86EFAC}
+.leaf-board-status.warn{background:#FFF7ED;color:#9A3412;border-color:#FDBA74}
+.leaf-board-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.42fr);gap:14px;align-items:center}
+.leaf-interactive-svg{display:block;width:100%;height:auto;max-height:410px;background:#fff;border:1px solid #CBD5E1;border-radius:14px;touch-action:none;user-select:none}
+.leaf-interactive-svg .drag-handle{cursor:grab;touch-action:none}
+.leaf-interactive-svg .drag-handle:active{cursor:grabbing}
+.leaf-board-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.leaf-board-instruction{background:#F8FAFC;border:1px solid #CBD5E1;border-left:4px solid #1B5E20;border-radius:12px;padding:11px 12px;color:#0B1215;font-size:13px;line-height:1.5}
+.leaf-board-legend{display:flex;flex-direction:column;gap:7px;color:#334155;font-size:12px}
+.leaf-board-legend span{display:flex;align-items:center;gap:8px}
+.leaf-dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #64748b}
+.leaf-dot.given{background:#0F766E}.leaf-dot.target{background:#EA580C}
+.leaf-board-actions{display:flex;flex-wrap:wrap;gap:7px}
+.leaf-action{min-height:42px;padding:8px 12px;border-radius:11px;border:1px solid #94A3B8;background:#fff;color:#0B1215;font-size:12px;font-weight:800;cursor:pointer}
+.leaf-action.primary{background:#1B5E20;color:#fff;border-color:#1B5E20}
+.leaf-action:active{transform:translateY(1px)}
+@media(max-width:760px){
+ .leaf-interactive-card{padding:11px;border-radius:15px}
+ .leaf-board-layout{grid-template-columns:minmax(0,1fr)}
+ .leaf-interactive-svg{max-height:none}
+ .leaf-board-side{gap:9px}
+ .leaf-board-legend{flex-direction:row;flex-wrap:wrap}
+ .leaf-board-actions .leaf-action{flex:1 1 30%}
+}
+</style>
+
+</head>
+<body>
+  <div class="lesson-layout">
+    <!-- HOVER-TO-REVEAL LEFT BANNER: U - D - S - C - R -->
+    <div class="sidebar-dock" id="sidebar-dock">
+      <button type="button" class="sidebar-edge-handle" id="sidebar-edge-handle" aria-label="Mở thanh điều hướng UDSCR" title="Di chuột hoặc chạm để mở thanh UDSCR">
+        <span>›</span>
+      </button>
+      <aside class="sidebar-udscr" aria-label="Điều hướng UDSCR">
+        <div class="sidebar-brand"><span class="sidebar-brand-tag">UDSCR</span></div>
+        <nav class="sidebar-nav">
+          <button type="button" class="udscr-btn is-active" data-tab="U" onclick="LessonApp.switchTab('U')"><span class="udscr-letter">U</span><span class="udscr-label">Tìm hiểu</span></button>
+          <button type="button" class="udscr-btn" data-tab="D" onclick="LessonApp.switchTab('D')"><span class="udscr-letter">D</span><span class="udscr-label">Quyết định</span></button>
+          <button type="button" class="udscr-btn" data-tab="S" onclick="LessonApp.switchTab('S')"><span class="udscr-letter">S</span><span class="udscr-label">Giải bài</span></button>
+          <button type="button" class="udscr-btn" data-tab="C" onclick="LessonApp.switchTab('C')"><span class="udscr-letter">C</span><span class="udscr-label">Kiểm tra</span></button>
+          <button type="button" class="udscr-btn" data-tab="R" onclick="LessonApp.switchTab('R')"><span class="udscr-letter">R</span><span class="udscr-label">Ôn tập</span></button>
+        </nav>
+        <div class="sidebar-foot">
+          <button type="button" class="mini-util-btn" id="sound-btn" onclick="LessonApp.toggleSound()">🔊 Âm</button>
+          <button type="button" class="mini-util-btn" onclick="LessonApp.toggleFullscreen()">⛶ Full</button>
+        </div>
+      </aside>
+    </div>
+    <main class="main-stage">
+      <header class="glass-wrapper problem-banner">
+        <div class="problem-meta">
+          <span class="badge-task">Bài 49 • Nhiệm vụ 2</span>
+          <span class="task-prompt-text">Hoàn thiện nửa hình chiếc lá qua trục đối xứng d:</span>
+        </div>
+        <div class="math-expr" id="persistent-equation"></div>
+      </header>
+
+      <section class="tab-panel is-active" id="panel-U">
+        <div class="panel-topbar">
+          <h2 class="panel-title">U • Tìm hiểu đề bài</h2>
+          <button type="button" class="btn-secondary" onclick="TabU.replay()">↺ Chạy lại câu hỏi</button>
+        </div>
+
+        
+        <section class="leaf-interactive-card" data-leaf-card="U">
+          <div class="leaf-board-heading">
+            <div><strong>U • Quan sát và làm thử hình nửa chiếc lá</strong><small>Kéo thả các điểm đối xứng trên lưới ô vuông.</small></div>
+            <span class="leaf-board-status" id="leaf-status-U">Chưa bắt đầu</span>
+          </div>
+          <div class="leaf-board-layout">
+            <svg id="leaf-board-U" class="leaf-interactive-svg" viewBox="0 0 460 390" role="img" aria-label="Lưới ô vuông có nửa chiếc lá bên trái trục đối xứng d và các điểm đối xứng có thể kéo thả">
+              <g id="leaf-drawing-U"></g>
+            </svg>
+            <div class="leaf-board-side">
+              <div class="leaf-board-instruction" id="leaf-instruction-U">Nhấn “Làm thử”, sau đó kéo các điểm A′, B′, C′ từ khay vào giao điểm lưới ở bên phải trục d.</div>
+              <div class="leaf-board-legend">
+                <span><i class="leaf-dot given"></i> Điểm đã cho</span>
+                <span><i class="leaf-dot target"></i> Điểm cần đặt</span>
+              </div>
+              <div class="leaf-board-actions">
+                <button type="button" class="leaf-action primary" data-leaf-start="U">▶ Làm thử</button>
+                <button type="button" class="leaf-action" data-leaf-reset="U">↻ Làm lại</button>
+                <button type="button" class="leaf-action" data-leaf-hint="U">💡 Gợi ý</button>
+              </div>
+            </div>
+          </div>
+        </section>
+    
+
+        <div class="glass-wrapper u-question-stage" id="u-question-stage" onclick="TabU.advance()">
+          <span class="u-q-counter" id="u-q-counter">Câu hỏi 1 / 3</span>
+          <div class="u-q-card" id="u-q-card"><div class="u-q-text" id="u-q-text"></div></div>
+          <div class="u-dots" id="u-dots"></div>
+        </div>
+        <div class="glass-wrapper board-wrapper is-hidden" id="u-try-wrapper">
+          <div class="board-toolbar">
+            <div class="board-controls">
+              <button type="button" class="color-swatch is-active" style="background:#111827;" data-board="u" data-color="#111827" title="Đen"></button>
+              <button type="button" class="color-swatch" style="background:#1D4ED8;" data-board="u" data-color="#1D4ED8" title="Xanh dương"></button>
+              <button type="button" class="color-swatch" style="background:#DC2626;" data-board="u" data-color="#DC2626" title="Đỏ"></button>
+              <button type="button" class="color-swatch" style="background:#15803D;" data-board="u" data-color="#15803D" title="Xanh lá"></button>
+              <button type="button" class="btn-secondary is-active" id="u-pen-btn" onclick="BoardU.setMode('pen')">Bút viết</button>
+              <button type="button" class="btn-secondary" id="u-eraser-btn" onclick="BoardU.setMode('eraser')">Tẩy</button>
+              <button type="button" class="btn-secondary" onclick="BoardU.clear()">Xóa bảng</button>
+            </div>
+            <button type="button" class="btn-primary" onclick="LessonApp.switchTab('D')">Sang bước D →</button>
+          </div>
+          <div class="canvas-stage"><canvas id="u-scratch-canvas" class="freehand-canvas"></canvas></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-D">
+        <div class="panel-topbar">
+          <h2 class="panel-title">D • Quyết định phương pháp</h2>
+          <button type="button" class="btn-secondary" onclick="TabD.reset()">↺ Làm mới</button>
+        </div>
+        
+        <section class="leaf-interactive-card" data-leaf-card="D">
+          <div class="leaf-board-heading">
+            <div><strong>D • Thử xác định vị trí các điểm đối xứng</strong><small>Dùng hình để kiểm tra cách đếm khoảng cách đến trục d.</small></div>
+            <span class="leaf-board-status" id="leaf-status-D">Chưa bắt đầu</span>
+          </div>
+          <div class="leaf-board-layout">
+            <svg id="leaf-board-D" class="leaf-interactive-svg" viewBox="0 0 460 390" role="img" aria-label="Lưới ô vuông có nửa chiếc lá bên trái trục đối xứng d và các điểm đối xứng có thể kéo thả">
+              <g id="leaf-drawing-D"></g>
+            </svg>
+            <div class="leaf-board-side">
+              <div class="leaf-board-instruction" id="leaf-instruction-D">Nhấn “Làm thử”, sau đó kéo các điểm A′, B′, C′ từ khay vào giao điểm lưới ở bên phải trục d.</div>
+              <div class="leaf-board-legend">
+                <span><i class="leaf-dot given"></i> Điểm đã cho</span>
+                <span><i class="leaf-dot target"></i> Điểm cần đặt</span>
+              </div>
+              <div class="leaf-board-actions">
+                <button type="button" class="leaf-action primary" data-leaf-start="D">▶ Làm thử</button>
+                <button type="button" class="leaf-action" data-leaf-reset="D">↻ Làm lại</button>
+                <button type="button" class="leaf-action" data-leaf-hint="D">💡 Gợi ý</button>
+              </div>
+            </div>
+          </div>
+        </section>
+    
+        <div class="glass-wrapper reveal-stage" id="d-stage" onclick="TabD.nextStep()">
+          <div id="d-steps-container" style="display:flex; flex-direction:column; gap:18px;"></div>
+          <div class="d-next-wrap" id="d-next-wrap" onclick="event.stopPropagation()">
+            <button type="button" class="btn-primary" onclick="LessonApp.switchTab('S')">Sang bước S →</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-S">
+        <div class="panel-topbar">
+          <h2 class="panel-title">S • Giải bài</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="s-reset-btn" onclick="TabS.reset()">↺ Làm mới</button>
+            <button type="button" class="btn-secondary" id="s-keypad-toggle" onclick="TabS.toggleKeypad()">⌨ Bàn phím số</button>
+            <button type="button" class="btn-secondary" id="s-redo-btn" onclick="TabS.openRedo()">✏️ Cho học sinh làm lại</button>
+            <button type="button" class="btn-primary" id="s-back-btn" style="display:none;" onclick="TabS.backToSolve()">← Quay lại phần giải bài</button>
+          </div>
+        </div>
+        <div class="glass-wrapper solve-stage" id="s-solve-stage">
+          
+        <section class="leaf-interactive-card" data-leaf-card="S">
+          <div class="leaf-board-heading">
+            <div><strong>S • Hình minh họa thao tác khi giải bài</strong><small>Kéo A′, B′, C′ đến đúng vị trí; hình hoàn chỉnh sẽ tự nối các đỉnh.</small></div>
+            <span class="leaf-board-status" id="leaf-status-S">Chưa bắt đầu</span>
+          </div>
+          <div class="leaf-board-layout">
+            <svg id="leaf-board-S" class="leaf-interactive-svg" viewBox="0 0 460 390" role="img" aria-label="Lưới ô vuông có nửa chiếc lá bên trái trục đối xứng d và các điểm đối xứng có thể kéo thả">
+              <g id="leaf-drawing-S"></g>
+            </svg>
+            <div class="leaf-board-side">
+              <div class="leaf-board-instruction" id="leaf-instruction-S">Nhấn “Làm thử”, sau đó kéo các điểm A′, B′, C′ từ khay vào giao điểm lưới ở bên phải trục d.</div>
+              <div class="leaf-board-legend">
+                <span><i class="leaf-dot given"></i> Điểm đã cho</span>
+                <span><i class="leaf-dot target"></i> Điểm cần đặt</span>
+              </div>
+              <div class="leaf-board-actions">
+                <button type="button" class="leaf-action primary" data-leaf-start="S">▶ Làm thử</button>
+                <button type="button" class="leaf-action" data-leaf-reset="S">↻ Làm lại</button>
+                <button type="button" class="leaf-action" data-leaf-hint="S">💡 Gợi ý</button>
+              </div>
+            </div>
+          </div>
+        </section>
+    
+          <div id="s-steps-container" style="width:100%; display:flex; flex-direction:column; align-items:center; gap:16px;"></div>
+          <div class="final-banner" id="s-final-banner">
+            <div class="math-line">Vậy <span class="hl-lemon">A′(5; 6), B′(6; 4), C′(5; 2)</span>. Nối các điểm theo đúng thứ tự để hoàn thiện chiếc lá.</div>
+          </div>
+          <div class="keypad-bar" id="s-keypad" onclick="event.stopPropagation()">
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-op" data-key="-">−</button>
+            <button type="button" class="key-btn key-op" data-key="/">/</button>
+            <button type="button" class="key-btn key-op" data-key=",">,</button>
+            <button type="button" class="key-btn key-del" data-action="backspace">⌫</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="0">0</button>
+          </div>
+        </div>
+        <div class="glass-wrapper board-wrapper is-hidden" id="s-redo-stage">
+          <div class="board-toolbar">
+            <div class="board-controls">
+              <button type="button" class="color-swatch is-active" style="background:#111827;" data-board="s" data-color="#111827" title="Đen"></button>
+              <button type="button" class="color-swatch" style="background:#1D4ED8;" data-board="s" data-color="#1D4ED8" title="Xanh dương"></button>
+              <button type="button" class="color-swatch" style="background:#DC2626;" data-board="s" data-color="#DC2626" title="Đỏ"></button>
+              <button type="button" class="color-swatch" style="background:#15803D;" data-board="s" data-color="#15803D" title="Xanh lá"></button>
+              <button type="button" class="btn-secondary is-active" id="s-pen-btn" onclick="BoardS.setMode('pen')">Bút viết</button>
+              <button type="button" class="btn-secondary" id="s-eraser-btn" onclick="BoardS.setMode('eraser')">Tẩy</button>
+              <button type="button" class="btn-secondary" onclick="BoardS.clear()">Xóa bảng</button>
+            </div>
+          </div>
+          <div class="canvas-stage"><canvas id="s-scratch-canvas" class="freehand-canvas"></canvas></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-C">
+        <div class="panel-topbar">
+          <h2 class="panel-title">C • Kiểm tra lại kết quả</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" onclick="TabC.reset()">↺ Làm mới</button>
+            <button type="button" class="btn-secondary" onclick="TabC.revealAll()">Hiện tất cả</button>
+          </div>
+        </div>
+        
+        <section class="leaf-interactive-card" data-leaf-card="C">
+          <div class="leaf-board-heading">
+            <div><strong>C • Kiểm tra hình đối xứng</strong><small>Quan sát hình hoàn chỉnh, kéo thử một điểm để kiểm tra tính chất đối xứng.</small></div>
+            <span class="leaf-board-status" id="leaf-status-C">Chưa bắt đầu</span>
+          </div>
+          <div class="leaf-board-layout">
+            <svg id="leaf-board-C" class="leaf-interactive-svg" viewBox="0 0 460 390" role="img" aria-label="Lưới ô vuông có nửa chiếc lá bên trái trục đối xứng d và các điểm đối xứng có thể kéo thả">
+              <g id="leaf-drawing-C"></g>
+            </svg>
+            <div class="leaf-board-side">
+              <div class="leaf-board-instruction" id="leaf-instruction-C">Nhấn “Làm thử”, sau đó kéo các điểm A′, B′, C′ từ khay vào giao điểm lưới ở bên phải trục d.</div>
+              <div class="leaf-board-legend">
+                <span><i class="leaf-dot given"></i> Điểm đã cho</span>
+                <span><i class="leaf-dot target"></i> Điểm cần đặt</span>
+              </div>
+              <div class="leaf-board-actions">
+                <button type="button" class="leaf-action primary" data-leaf-start="C">▶ Làm thử</button>
+                <button type="button" class="leaf-action" data-leaf-reset="C">↻ Làm lại</button>
+                <button type="button" class="leaf-action" data-leaf-hint="C">💡 Gợi ý</button>
+              </div>
+            </div>
+          </div>
+        </section>
+    
+        <div class="glass-wrapper reveal-stage" id="c-stage" onclick="TabC.nextStep()">
+          <div class="solve-lines" id="c-lines-container"></div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="panel-R">
+        <div class="panel-topbar">
+          <h2 class="panel-title">R • Ôn tập phương pháp &amp; các bước</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" onclick="TabR.reset()">↺ Làm mới</button>
+            <button type="button" class="btn-secondary" onclick="TabR.revealAll()">Hiện tất cả</button>
+          </div>
+        </div>
+        <div class="glass-wrapper reveal-stage" id="r-stage" style="min-height:280px;" onclick="TabR.nextStep()">
+          <div class="method-step" data-r-step="1"><div class="step-circle">01</div><div><div class="step-heading">Xác định trục đối xứng d</div><div class="step-sub">Nhận diện trục d và các đỉnh của nửa hình đã cho.</div></div></div>
+          <div class="method-step" data-r-step="2"><div class="step-circle">02</div><div><div class="step-heading">Đếm khoảng cách vuông góc đến trục</div><div class="step-sub">Đếm số ô vuông theo phương vuông góc với trục d.</div></div></div>
+          <div class="method-step" data-r-step="3"><div class="step-circle">03</div><div><div class="step-heading">Dựng điểm đối xứng</div><div class="step-sub">Lấy điểm ở phía đối diện, trên cùng đường vuông góc và cách trục bằng nhau.</div></div></div>
+          <div class="method-step" data-r-step="4"><div class="step-circle">04</div><div><div class="step-heading">Nối các điểm theo thứ tự</div><div class="step-sub">Nối lần lượt các đỉnh để hoàn thiện đường bao của hình.</div></div></div>
+        </div>
+        <div class="ccq-grid">
+          <div class="ccq-card" onclick="this.classList.toggle('is-open')">
+            <div class="ccq-badge">Câu hỏi nhanh 1</div>
+            <div class="ccq-q" id="ccq-1-q"></div>
+            <div class="ccq-ans" id="ccq-1-a"></div>
+          </div>
+          <div class="ccq-card" onclick="this.classList.toggle('is-open')">
+            <div class="ccq-badge">Câu hỏi nhanh 2</div>
+            <div class="ccq-q" id="ccq-2-q"></div>
+            <div class="ccq-ans" id="ccq-2-a"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    'use strict';
+    const SoundFX = (() => {
+      let enabled = true, ctx = null;
+      function getCtx() {
+        if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }
+      function tone(freq, off, dur, type = 'triangle', peak = 0.14) {
+        const c = getCtx(); if (!c || !enabled) return;
+        const osc = c.createOscillator(), g = c.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, c.currentTime + off);
+        g.gain.setValueAtTime(0.001, c.currentTime + off);
+        g.gain.exponentialRampToValueAtTime(peak, c.currentTime + off + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + off + dur);
+        osc.connect(g); g.connect(c.destination);
+        osc.start(c.currentTime + off); osc.stop(c.currentTime + off + dur + 0.02);
+      }
+      return {
+        toggle: () => { enabled = !enabled; return enabled; },
+        click: () => tone(620, 0, 0.05, 'sine', 0.07),
+        ok: () => { tone(523.25, 0, 0.12); tone(659.25, 0.09, 0.14); tone(783.99, 0.18, 0.20); },
+        err: () => { tone(240, 0, 0.12, 'sawtooth', 0.08); tone(195, 0.11, 0.15, 'sawtooth', 0.08); }
+      };
+    })();
+
+    const SidebarDock = (() => {
+      const dock = document.getElementById('sidebar-dock');
+      const handle = document.getElementById('sidebar-edge-handle');
+      handle.addEventListener('click', (e) => { e.stopPropagation(); dock.classList.toggle('is-open'); });
+      document.addEventListener('pointerdown', (e) => { if (!dock.contains(e.target)) dock.classList.remove('is-open'); });
+      return { close: () => dock.classList.remove('is-open') };
+    })();
+
+    function createFreehandBoard(canvasId, penBtnId, eraserBtnId, boardKey) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      let drawing = false, mode = 'pen', color = '#111827';
+      function resize() {
+        const wrap = canvas.parentElement; if (!wrap) return;
+        const r = wrap.getBoundingClientRect(); if (r.width < 20 || r.height < 20) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const prev = canvas.width > 0 && canvas.height > 0 ? canvas.toDataURL() : null;
+        canvas.width = Math.floor(r.width * dpr); canvas.height = Math.floor(r.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (prev) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height); img.src = prev; }
+      }
+      function pos(e) { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+      canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); canvas.setPointerCapture?.(e.pointerId); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!drawing) return; e.preventDefault(); const p = pos(e);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (mode === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 28; }
+        else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = color; ctx.lineWidth = 3.2; }
+        ctx.lineTo(p.x, p.y); ctx.stroke();
+      });
+      function stop() { if (drawing) { drawing = false; ctx.closePath(); } }
+      window.addEventListener('pointerup', stop);
+      window.addEventListener('pointercancel', stop);
+      window.addEventListener('resize', resize);
+      window.addEventListener('orientationchange', () => setTimeout(resize, 150));
+      document.querySelectorAll(`.color-swatch[data-board="${boardKey}"]`).forEach((sw) => {
+        sw.addEventListener('click', () => {
+          color = sw.dataset.color; mode = 'pen';
+          document.querySelectorAll(`.color-swatch[data-board="${boardKey}"]`).forEach((x) => x.classList.toggle('is-active', x === sw));
+          document.getElementById(penBtnId).classList.add('is-active');
+          document.getElementById(eraserBtnId).classList.remove('is-active');
+        });
+      });
+      return {
+        resize,
+        setMode: (m) => { mode = m; document.getElementById(penBtnId).classList.toggle('is-active', m === 'pen'); document.getElementById(eraserBtnId).classList.toggle('is-active', m === 'eraser'); },
+        clear: () => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore(); }
+      };
+    }
+
+    const BoardU = createFreehandBoard('u-scratch-canvas', 'u-pen-btn', 'u-eraser-btn', 'u');
+    const BoardS = createFreehandBoard('s-scratch-canvas', 's-pen-btn', 's-eraser-btn', 's');
+    function f(n, d) { return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`; }
+    function mix(w, n, d) { return `<span class="mixed"><span>${w}</span>${f(n, d)}</span>`; }
+    function v(ch) { return `<span class="math-var">${ch}</span>`; }
+    function op(s) { return `<span class="math-op">${s}</span>`; }
+    function lp() { return `<span class="math-paren">(</span>`; }
+    function rp() { return `<span class="math-paren">)</span>`; }
+    function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const t = a % b; a = b; b = t; } return a || 1; }
+    function normFrac(n, d) {
+      if (d === 0 || !Number.isFinite(n) || !Number.isFinite(d)) return null;
+      if (d < 0) { n = -n; d = -d; }
+      if (n === 0) return { num: 0, den: 1 };
+      const g = gcd(n, d); return { num: n / g, den: d / g };
+    }
+    function parseMathAnswer(raw, strictFormat = 'any') {
+      if (!raw || typeof raw !== 'string') return null;
+      const s = raw.trim().replace(/^[xX]\s*=\s*/, '').replace(/[−–—]/g, '-').replace(/,/g, '.').replace(/\s+/g, ' ');
+      if (!s) return null;
+      const isFrac = s.includes('/');
+      if (strictFormat === 'decimal' && isFrac) return null;
+      if (strictFormat === 'fraction' && !isFrac) return null;
+      const mixM = s.match(/^([+-]?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+      if (mixM) { const sign = mixM[1] === '-' ? -1 : 1; return normFrac(sign * (parseInt(mixM[2], 10) * parseInt(mixM[4], 10) + parseInt(mixM[3], 10)), parseInt(mixM[4], 10)); }
+      const fracM = s.match(/^([+-]?\s*\d+)\s*\/\s*([+-]?\s*\d+)$/);
+      if (fracM) return normFrac(parseInt(fracM[1].replace(/\s+/g, ''), 10), parseInt(fracM[2].replace(/\s+/g, ''), 10));
+      const decM = s.match(/^([+-]?)\s*(\d+)(?:\.(\d+))?$/);
+      if (decM) { const sign = decM[1] === '-' ? -1 : 1; const fp = decM[3] || ''; return normFrac(sign * parseInt(decM[2] + fp, 10), Math.pow(10, fp.length)); }
+      return null;
+    }
+
+    document.getElementById('persistent-equation').innerHTML =
+      `<span style="font-size:.78em;font-family:'Be Vietnam Pro',sans-serif;font-weight:700;color:#14532D;">Tìm các điểm đối xứng A′, B′, C′ và nối các điểm để hoàn thiện chiếc lá.</span>`;
+
+    const QUESTIONS_U = [
+      'Đường thẳng d nằm ở vị trí nào trên lưới ô vuông và đóng vai trò gì trong hình chiếc lá?',
+      'Các điểm A, B, C nằm cách trục d lần lượt bao nhiêu ô vuông? Chúng nằm ở phía nào của trục?',
+      'Khi tìm A′, B′, C′, ta cần giữ nguyên tọa độ nào và thay đổi tọa độ nào?'
+    ];
+
+    const DECIDE_STEPS = [
+      { code: 'B1', title: 'Xác định trục đối xứng và các đỉnh A, B, C đã cho' },
+      { code: 'B2', title: 'Đếm khoảng cách theo phương vuông góc từ từng đỉnh đến trục d' },
+      { code: 'B3', title: 'Dựng các điểm đối xứng ở phía bên kia trục d' },
+      { code: 'B4', title: 'Nối các điểm theo đúng thứ tự đường bao của chiếc lá' }
+    ];
+
+    // Mỗi dấu "=" nằm trên một dòng riêng biệt
+    const SOLVE_STEPS = [
+      {
+        tag: 'Bước 1 • Đếm khoảng cách từ các đỉnh đến trục d',
+        hint: 'Gợi ý tư duy: Đếm số ô theo hàng ngang từ từng điểm đến đường thẳng d. Không đếm theo đường chéo.',
+        lines: [
+          `Khoảng cách từ A đến d = <input class="inline-input" inputmode="numeric" autocomplete="off" data-step="0" data-ans="1" data-strict="decimal" placeholder="?" /> ô`,
+          `Khoảng cách từ B đến d = <input class="inline-input" inputmode="numeric" autocomplete="off" data-step="0" data-ans="2" data-strict="decimal" placeholder="?" /> ô`,
+          `Khoảng cách từ C đến d = <input class="inline-input" inputmode="numeric" autocomplete="off" data-step="0" data-ans="1" data-strict="decimal" placeholder="?" /> ô`
+        ]
+      },
+      {
+        tag: 'Bước 2 • Xác định khoảng cách từ các điểm đối xứng đến trục d',
+        hint: 'Gợi ý tư duy: Điểm và ảnh đối xứng cách trục d những khoảng bằng nhau. Hãy đếm số ô vuông theo phương vuông góc với trục d.',
+        lines: [
+          `Khoảng cách từ A′ đến trục d = <input class="inline-input" inputmode="numeric" autocomplete="off" data-step="1" data-ans="1" data-strict="decimal" placeholder="?" /> ô`,
+          `Khoảng cách từ B′ đến trục d = <input class="inline-input" inputmode="numeric" autocomplete="off" data-step="1" data-ans="2" data-strict="decimal" placeholder="?" /> ô`,
+          `Khoảng cách từ C′ đến trục d = <input class="inline-input" inputmode="numeric" autocomplete="off" data-step="1" data-ans="1" data-strict="decimal" placeholder="?" /> ô`
+        ]
+      }
+    ];
+
+    document.getElementById('ccq-1-q').innerHTML = `Nếu điểm A cách trục d 1 ô vuông thì điểm A′ cách trục d bao nhiêu ô vuông?`;
+    document.getElementById('ccq-1-a').innerHTML = `A′ cách trục d đúng 1 ô vuông, ở phía đối diện với A.`;
+    document.getElementById('ccq-2-q').innerHTML = `Khi đối xứng qua trục d thẳng đứng, tọa độ nào của điểm được giữ nguyên?`;
+    document.getElementById('ccq-2-a').innerHTML = `Tung độ (tọa độ y) được giữ nguyên; hoành độ thay đổi đối xứng qua trục d.`;
+
+    const TabU = (() => {
+      let step = 0, busy = false;
+      const qStage = document.getElementById('u-question-stage'), qCard = document.getElementById('u-q-card'), qText = document.getElementById('u-q-text'), qCounter = document.getElementById('u-q-counter'), tryWrap = document.getElementById('u-try-wrapper'), dotsWrap = document.getElementById('u-dots');
+      dotsWrap.innerHTML = QUESTIONS_U.map((_, i) => `<span class="u-dot ${i === 0 ? 'is-active' : ''}"></span>`).join('');
+      const dots = dotsWrap.querySelectorAll('.u-dot');
+      function render() {
+        if (step < QUESTIONS_U.length) {
+          qStage.style.display = 'flex'; tryWrap.classList.add('is-hidden');
+          qCounter.textContent = `Câu hỏi ${step + 1} / ${QUESTIONS_U.length}`;
+          qText.innerHTML = QUESTIONS_U[step]; qCard.classList.remove('is-leaving'); void qCard.offsetWidth;
+          dots.forEach((d, i) => d.classList.toggle('is-active', i === step));
+        } else { qStage.style.display = 'none'; tryWrap.classList.remove('is-hidden'); setTimeout(() => BoardU.resize(), 60); }
+      }
+      function advance() { if (busy || step >= QUESTIONS_U.length) return; busy = true; SoundFX.click(); qCard.classList.add('is-leaving'); setTimeout(() => { step += 1; busy = false; render(); }, 210); }
+      function replay() { step = 0; busy = false; render(); }
+      render(); return { advance, replay };
+    })();
+
+    const TabD = (() => {
+      const wrap = document.getElementById('d-steps-container');
+      wrap.innerHTML = DECIDE_STEPS.map((st, i) => `<div class="method-step" data-d-step="${i}"><div class="step-circle">${st.code}</div><div class="step-heading">${st.title}</div></div>`).join('');
+      let shown = 0; const els = wrap.querySelectorAll('[data-d-step]'), nextWrap = document.getElementById('d-next-wrap');
+      function update() { els.forEach((el, i) => el.classList.toggle('is-shown', i < shown)); nextWrap.classList.toggle('is-shown', shown >= els.length); }
+      return { nextStep: () => { if (shown < els.length) { shown += 1; SoundFX.click(); update(); } }, reset: () => { shown = 0; update(); } };
+    })();
+
+    // Bước tiếp theo CHỈ mở khi hoàn thiện đúng toàn bộ ô nhập của bước hiện tại
+    const TabS = (() => {
+      const wrap = document.getElementById('s-steps-container');
+      wrap.innerHTML = SOLVE_STEPS.map((st, i) => `
+        <div class="solve-step-card" data-s-step="${i}">
+          <span class="solve-step-tag">${st.tag}</span>
+          <div class="eq-stack">
+            ${st.lines.map((ln) => `<div class="math-expr math-solve">${ln}</div>`).join('')}
+          </div>
+          <div class="step-fb" id="s-fb-${i}"></div>
+        </div>`).join('');
+
+      let unlockedCount = 1, activeInput = null;
+      const stepCards = wrap.querySelectorAll('[data-s-step]');
+      const finalBanner = document.getElementById('s-final-banner');
+
+      function updateVisible() {
+        stepCards.forEach((c, i) => c.classList.toggle('is-shown', i < unlockedCount));
+        finalBanner.classList.toggle('is-shown', unlockedCount > SOLVE_STEPS.length);
+      }
+      updateVisible();
+
+      function validateSingleInput(inp, triggerSound = true) {
+        const expected = parseMathAnswer(inp.dataset.ans, 'any'), actual = parseMathAnswer(inp.value, inp.dataset.strict || 'any');
+        const stepIdx = parseInt(inp.dataset.step, 10), fbEl = document.getElementById(`s-fb-${stepIdx}`);
+        if (!inp.value.trim()) { inp.classList.remove('is-ok', 'is-err'); return false; }
+        if (actual && expected && actual.num === expected.num && actual.den === expected.den) {
+          inp.classList.remove('is-err'); inp.classList.add('is-ok');
+          if (triggerSound) SoundFX.ok();
+          checkStepCompletion(stepIdx);
+          return true;
+        } else {
+          inp.classList.remove('is-ok'); inp.classList.add('is-err');
+          if (triggerSound) SoundFX.err();
+          if (fbEl) { fbEl.className = 'step-fb is-err'; fbEl.textContent = SOLVE_STEPS[stepIdx].hint; }
+          return false;
+        }
+      }
+
+      function checkStepCompletion(stepIdx) {
+        const card = stepCards[stepIdx], inputs = Array.from(card.querySelectorAll('.inline-input'));
+        const allOk = inputs.every((i) => i.classList.contains('is-ok')), fbEl = document.getElementById(`s-fb-${stepIdx}`);
+        card.classList.toggle('is-complete', allOk);
+        if (allOk && fbEl) {
+          fbEl.className = 'step-fb is-ok';
+          fbEl.textContent = stepIdx === SOLVE_STEPS.length - 1 ? '✓ Chính xác! Em đã hoàn thành lời giải!' : '✓ Chính xác! Bước tiếp theo đã mở.';
+          if (unlockedCount === stepIdx + 1) {
+            unlockedCount += 1;
+            setTimeout(() => {
+              updateVisible();
+              if (unlockedCount <= SOLVE_STEPS.length) {
+                const nextCard = stepCards[unlockedCount - 1];
+                nextCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                const ni = nextCard.querySelector('.inline-input');
+                if (ni) ni.focus();
+              } else {
+                finalBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
+            }, 300);
+          }
+        }
+      }
+
+      wrap.querySelectorAll('.inline-input').forEach((inp) => {
+        let t = null;
+        inp.addEventListener('focus', () => { activeInput = inp; });
+        inp.addEventListener('blur', () => { if (inp.value.trim()) validateSingleInput(inp, true); });
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); validateSingleInput(inp, true); } });
+        inp.addEventListener('input', () => {
+          inp.classList.remove('is-ok', 'is-err'); if (t) clearTimeout(t);
+          t = setTimeout(() => {
+            const exp = parseMathAnswer(inp.dataset.ans, 'any'), act = parseMathAnswer(inp.value, inp.dataset.strict || 'any');
+            if (act && exp && act.num === exp.num && act.den === exp.den) validateSingleInput(inp, true);
+          }, 400);
+        });
+      });
+
+      document.getElementById('s-keypad').addEventListener('click', (e) => {
+        const btn = e.target.closest('.key-btn'); if (!btn || !activeInput) return;
+        if (btn.dataset.action === 'backspace') activeInput.value = activeInput.value.slice(0, -1);
+        else if (typeof btn.dataset.key === 'string') activeInput.value += btn.dataset.key;
+        activeInput.dispatchEvent(new Event('input')); activeInput.focus();
+      });
+
+      return {
+        reset: () => {
+          unlockedCount = 1; updateVisible();
+          wrap.querySelectorAll('.inline-input').forEach((i) => { i.value = ''; i.classList.remove('is-ok', 'is-err'); });
+          stepCards.forEach((c, idx) => { c.classList.remove('is-complete'); const fb = document.getElementById(`s-fb-${idx}`); if (fb) { fb.className = 'step-fb'; fb.textContent = ''; } });
+          SoundFX.click();
+        },
+        toggleKeypad: () => document.getElementById('s-keypad').classList.toggle('is-open'),
+        openRedo: () => {
+          document.getElementById('s-solve-stage').style.display = 'none';
+          document.getElementById('s-redo-stage').classList.remove('is-hidden');
+          document.getElementById('s-redo-btn').style.display = 'none';
+          document.getElementById('s-keypad-toggle').style.display = 'none';
+          document.getElementById('s-reset-btn').style.display = 'none';
+          document.getElementById('s-back-btn').style.display = 'inline-block';
+          setTimeout(() => BoardS.resize(), 60);
+        },
+        backToSolve: () => {
+          document.getElementById('s-redo-stage').classList.add('is-hidden');
+          document.getElementById('s-solve-stage').style.display = 'flex';
+          document.getElementById('s-redo-btn').style.display = 'inline-block';
+          document.getElementById('s-keypad-toggle').style.display = 'inline-block';
+          document.getElementById('s-reset-btn').style.display = 'inline-block';
+          document.getElementById('s-back-btn').style.display = 'none';
+        }
+      };
+    })();
+
+    const TabC = (() => {
+      const LINES = [
+        { tag: 'Kiểm tra điểm A và A′', html: `A(3; 6) và A′(5; 6) nằm khác phía trục d.` },
+        { tag: 'Kiểm tra khoảng cách của A và A′', html: `Khoảng cách từ A đến d = 1 ô; khoảng cách từ A′ đến d = 1 ô.` },
+        { tag: 'Kiểm tra điểm B và B′', html: `B(2; 4) và B′(6; 4) cách trục d cùng 2 ô.` },
+        { tag: 'Kiểm tra điểm C và C′', html: `C(3; 2) và C′(5; 2) cách trục d cùng 1 ô.` },
+        { tag: 'Kết luận', isFinal: true, html: `<span class="hl-ok">Các cặp điểm nằm trên đường vuông góc với d và cách đều trục d.</span>` }
+      ];
+      const wrap = document.getElementById('c-lines-container');
+      wrap.innerHTML = LINES.map((ln, i) => `<div class="solve-line ${ln.isFinal ? 'is-final' : ''}" data-c-line="${i}"><span class="solve-step-tag">${ln.tag}</span><div class="math-expr math-solve">${ln.html}</div></div>`).join('');
+      let shown = 0; const els = wrap.querySelectorAll('[data-c-line]');
+      function update() { els.forEach((el, i) => el.classList.toggle('is-shown', i < shown)); }
+      return {
+        nextStep: () => { if (shown < els.length) { shown += 1; SoundFX.click(); update(); } },
+        reset: () => { shown = 0; update(); },
+        revealAll: () => { shown = els.length; SoundFX.click(); update(); }
+      };
+    })();
+
+    const TabR = (() => {
+      let shown = 0; const els = document.querySelectorAll('[data-r-step]');
+      function update() { els.forEach((el, i) => el.classList.toggle('is-shown', i < shown)); }
+      return {
+        nextStep: () => { if (shown < els.length) { shown += 1; SoundFX.click(); update(); } },
+        reset: () => { shown = 0; update(); document.querySelectorAll('.ccq-card').forEach((c) => c.classList.remove('is-open')); },
+        revealAll: () => { shown = els.length; SoundFX.click(); update(); }
+      };
+    })();
+
+
+/* BAI 49 — SVG tương tác dùng chung cho U, D, S, C */
+const LeafPracticeBoards = (() => {
+  const CFG = {
+    padX: 30, padY: 24, cell: 41, axis: 4,
+    given: { C:{x:3,y:2}, B:{x:2,y:4}, A:{x:3,y:6} },
+    target: { C:{x:5,y:2}, B:{x:6,y:4}, A:{x:5,y:6} },
+    top:{x:4,y:1}, bottom:{x:4,y:7}
+  };
+  const instances = {};
+  const keys = ['A','B','C'];
+  const px = x => CFG.padX + x*CFG.cell;
+  const py = y => CFG.padY + y*CFG.cell;
+  const clone = x => JSON.parse(JSON.stringify(x));
+
+  function create(id, solvedInitially=false) {
+    const svg = document.getElementById(`leaf-board-${id}`);
+    const drawing = document.getElementById(`leaf-drawing-${id}`);
+    if (!svg || !drawing) return;
+    const state = {
+      started: solvedInitially,
+      hint:false,
+      points: solvedInitially ? clone(CFG.target) : {A:null,B:null,C:null},
+      drag:null,
+      preview:null
+    };
+    instances[id] = state;
+
+    function render() {
+      const left = [CFG.top,CFG.given.C,CFG.given.B,CFG.given.A,CFG.bottom];
+      const right = [CFG.top,state.points.C,state.points.B,state.points.A,CFG.bottom];
+      const leftStr = left.map(p=>`${px(p.x)},${py(p.y)}`).join(' ');
+      const placed = keys.every(k=>state.points[k]);
+      const rightStr = right.every(Boolean) ? right.map(p=>`${px(p.x)},${py(p.y)}`).join(' ') : '';
+      let s = `<rect x="30" y="24" width="328" height="328" rx="4" fill="#fff" stroke="#94A3B8" stroke-width="2"/>`;
+      for(let i=0;i<=8;i++){
+        s += `<line x1="${px(i)}" y1="24" x2="${px(i)}" y2="352" stroke="#CBD5E1" stroke-width="1.2"/>`;
+        s += `<line x1="30" y1="${py(i)}" x2="358" y2="${py(i)}" stroke="#CBD5E1" stroke-width="1.2"/>`;
+      }
+      s += `<line x1="${px(4)}" y1="10" x2="${px(4)}" y2="368" stroke="#DC2626" stroke-width="4" stroke-dasharray="10 6"/>`;
+      s += `<rect x="${px(4)+7}" y="7" width="25" height="22" rx="6" fill="#DC2626"/><text x="${px(4)+19.5}" y="23" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">d</text>`;
+      s += `<polygon points="${leftStr}" fill="rgba(20,184,166,.23)" stroke="none"/>`;
+      s += `<polyline points="${leftStr}" fill="none" stroke="#0F766E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      if (state.hint) {
+        keys.forEach(k=>{
+          const a=CFG.given[k],b=CFG.target[k];
+          s += `<line x1="${px(a.x)}" y1="${py(a.y)}" x2="${px(b.x)}" y2="${py(b.y)}" stroke="#7C3AED" stroke-width="2.5" stroke-dasharray="5 4"/>`;
+          s += `<circle cx="${px(b.x)}" cy="${py(b.y)}" r="10" fill="none" stroke="#7C3AED" stroke-width="2"/>`;
+        });
+      }
+      if (placed) {
+        s += `<polygon points="${rightStr}" fill="rgba(34,197,94,.13)" stroke="none"/>`;
+        s += `<polyline points="${rightStr}" fill="none" stroke="${keys.every(k=>state.points[k].x===CFG.target[k].x&&state.points[k].y===CFG.target[k].y)?'#15803D':'#EA580C'}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      } else {
+        // Các đoạn đã đặt hiện thành nét đứt để học sinh nhìn thấy tiến trình.
+        [['TOP','C'],['C','B'],['B','A'],['A','BOT']].forEach(([u,v])=>{
+          const p1=u==='TOP'?CFG.top:state.points[u],p2=v==='BOT'?CFG.bottom:state.points[v];
+          if(p1&&p2) s+=`<line x1="${px(p1.x)}" y1="${py(p1.y)}" x2="${px(p2.x)}" y2="${py(p2.y)}" stroke="#EA580C" stroke-width="3.5" stroke-dasharray="6 4"/>`;
+        });
+      }
+      // Nửa hình đã cho và nhãn.
+      [['C',CFG.given.C],['B',CFG.given.B],['A',CFG.given.A]].forEach(([k,p])=>{
+        s += `<circle cx="${px(p.x)}" cy="${py(p.y)}" r="7" fill="#0F766E" stroke="#fff" stroke-width="2"/>`;
+        s += `<text x="${px(p.x)-17}" y="${py(p.y)-10}" font-size="14" font-weight="900" fill="#0B1215">${k}</text>`;
+      });
+      s += `<circle cx="${px(4)}" cy="${py(1)}" r="5" fill="#0F766E"/><circle cx="${px(4)}" cy="${py(7)}" r="5" fill="#0F766E"/>`;
+      // Điểm mục tiêu có thể kéo từ khay bên phải hoặc kéo sau khi đã đặt.
+      keys.forEach((k,i)=>{
+        const p=state.points[k] || {x:9.0,y:[1.7,3.8,6.0][i]};
+        const x=state.drag===k&&state.preview?p.x: (state.points[k]?px(p.x):397);
+        const y=state.drag===k&&state.preview?p.y: (state.points[k]?py(p.y):[90,180,270][i]);
+        const color=state.points[k] ? (state.points[k].x===CFG.target[k].x&&state.points[k].y===CFG.target[k].y?'#15803D':'#EA580C') : '#EA580C';
+        s += `<g class="drag-handle" data-leaf-handle="${k}" opacity="${state.started?1:.48}"><circle cx="${x}" cy="${y}" r="13" fill="${color}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">${k}′</text></g>`;
+      });
+      s += `<text x="397" y="340" text-anchor="middle" font-size="11" fill="#64748B">Khay điểm</text>`;
+      s += `<text x="194" y="382" text-anchor="middle" font-size="11" fill="#64748B">Lưới ô vuông • kéo điểm sang phải trục d</text>`;
+      drawing.innerHTML=s;
+      const status=document.getElementById(`leaf-status-${id}`);
+      const instruction=document.getElementById(`leaf-instruction-${id}`);
+      const count=keys.filter(k=>state.points[k]).length;
+      const correct=keys.every(k=>state.points[k]&&state.points[k].x===CFG.target[k].x&&state.points[k].y===CFG.target[k].y);
+      if(status){
+        status.textContent=!state.started?'Chưa bắt đầu':correct?'Hoàn thành chính xác ✓':`Đã đặt ${count}/3 điểm`;
+        status.className='leaf-board-status'+(correct?' good':state.started?' warn':'');
+      }
+      if(instruction){
+        if(!state.started) instruction.textContent='Nhấn “Làm thử”, sau đó kéo các điểm A′, B′, C′ từ khay vào giao điểm lưới ở bên phải trục d.';
+        else if(correct) instruction.textContent='Chính xác! Các điểm nằm khác phía, trên cùng đường vuông góc và cách trục d bằng nhau. Hình chiếc lá đã hoàn thiện.';
+        else instruction.textContent=`Đã đặt ${count}/3 điểm. Kéo từng điểm màu cam đến giao điểm lưới đối xứng với điểm cùng tên qua trục d.`;
+      }
+    }
+
+    function svgPoint(evt) {
+      const pt=svg.createSVGPoint();pt.x=evt.clientX;pt.y=evt.clientY;
+      const ctm=svg.getScreenCTM();if(!ctm)return{x:0,y:0};
+      const p=pt.matrixTransform(ctm.inverse());return{x:p.x,y:p.y};
+    }
+    svg.addEventListener('pointerdown',evt=>{
+      const handle=evt.target.closest('[data-leaf-handle]');
+      if(!handle||!state.started)return;
+      state.drag=handle.getAttribute('data-leaf-handle');
+      state.preview=svgPoint(evt);
+      svg.setPointerCapture?.(evt.pointerId);
+      evt.preventDefault();render();
+    });
+    svg.addEventListener('pointermove',evt=>{
+      if(!state.drag)return;
+      state.preview=svgPoint(evt);render();
+    });
+    function finishDrag(evt){
+      if(!state.drag)return;
+      const k=state.drag,p=state.preview||svgPoint(evt);
+      const gx=Math.round((p.x-CFG.padX)/CFG.cell),gy=Math.round((p.y-CFG.padY)/CFG.cell);
+      if(gx>=5&&gx<=8&&gy>=0&&gy<=8){
+        state.points[k]={x:gx,y:gy};
+      } else if(p.x>358) {
+        state.points[k]=null;
+      }
+      state.drag=null;state.preview=null;render();
+    }
+    svg.addEventListener('pointerup',finishDrag);
+    svg.addEventListener('pointercancel',finishDrag);
+
+    document.querySelector(`[data-leaf-start="${id}"]`)?.addEventListener('click',()=>{
+      state.started=true;render();
+    });
+    document.querySelector(`[data-leaf-reset="${id}"]`)?.addEventListener('click',()=>{
+      state.started=true;state.points={A:null,B:null,C:null};state.drag=null;state.preview=null;state.hint=false;render();
+    });
+    document.querySelector(`[data-leaf-hint="${id}"]`)?.addEventListener('click',()=>{
+      state.hint=!state.hint;render();
+    });
+    render();
+  }
+  return { create, init(){create('U');create('D');create('S');create('C',true);} };
+})();
+
+
+    const LessonApp = (() => {
+      function switchTab(key) {
+        document.querySelectorAll('.udscr-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === key));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('is-active', p.id === `panel-${key}`));
+        SoundFX.click(); SidebarDock.close();
+        if (key === 'U') setTimeout(() => BoardU.resize(), 60);
+        if (key === 'S') setTimeout(() => BoardS.resize(), 60);
+      }
+      return {
+        switchTab,
+        toggleSound: () => { const on = SoundFX.toggle(); document.getElementById('sound-btn').textContent = on ? '🔊 Âm' : '🔇 Tắt'; },
+        toggleFullscreen: () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); }
+      };
+    })();
+
+    LeafPracticeBoards.init();
+  </script>
+</body>
+</html>
