@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Tính Đối Xứng Của Ngôi Sao 6 Cánh – Bài giảng tương tác UDSCR V4 | Toán 6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,600;0,700;0,800;1,600&family=STIX+Two+Text:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+     * BOTANICAL FERN + ORIGINAL DARK GLASS BANNERS (HOVER-TO-REVEAL)
+     * + MILKY WHITE HIGH-CONTRAST CONTENT CARDS (UDSCR V4 – TABLET / IPAD)
+     * ===================================================================== */
+    :root {
+      --bg-dark: #08140C;
+      --banner-glass-dark: linear-gradient(155deg, rgba(18, 34, 21, 0.80) 0%, rgba(10, 22, 13, 0.92) 100%);
+      --banner-text-muted: #D5E2CF;
+      --accent-lemon: #E3DE62;
+      --olive-grad-orig: linear-gradient(90deg, #BCC876 0%, #6A8535 55%, #49661F 100%);
+      --olive-grad-orig-hover: linear-gradient(90deg, #CAD684 0%, #78963E 55%, #557526 100%);
+
+      --text-main: #0B1215;
+      --text-secondary: #2D3B32;
+      --accent-green: #1B5E20;
+      --accent-green-dark: #134618;
+      --accent-soft: #E8F5E9;
+      --accent-gold-bg: #FEF3C7;
+      --accent-gold-border: #D97706;
+
+      --milky-outer: rgba(255, 255, 255, 0.88);
+      --milky-card: rgba(255, 255, 255, 0.96);
+      --milky-border: rgba(255, 255, 255, 0.92);
+      --card-border: rgba(15, 35, 20, 0.14);
+
+      --olive-grad: linear-gradient(135deg, #2E6F30 0%, #1F5123 100%);
+      --olive-grad-hover: linear-gradient(135deg, #368038 0%, #246029 100%);
+
+      --ok-color: #15803D;
+      --ok-bg: #DCFCE7;
+      --err-color: #BE123C;
+      --err-bg: #FFE4E6;
+
+      --fern-bg-img: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bgG%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2272%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231D3822%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%230E2013%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23061009%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh1%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220.28%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh2%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220.22%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafL%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234A7A3A%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23284A24%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23142914%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafBright%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2376A84C%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%233B642D%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231B3418%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3Cg%20id%3D%22frond%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-12%20420%2C-4%22%20stroke%3D%22%235A8A40%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafL%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%22-22%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2045%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2045%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%22%20cy%3D%22-26%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%28-36%2095%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%22%20cy%3D%2224%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%2836%2095%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%22-28%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-34%20150%20-28%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%2225%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2834%20150%2025%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%22-26%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%28-32%20205%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%2224%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%2832%20205%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%22-23%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%28-30%20258%20-23%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%2830%20258%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%22-19%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%28-28%20308%20-19%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%2216%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%2828%20308%2016%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%22-14%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-25%20352%20-14%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%2211%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%2825%20352%2011%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%22-8%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20390%20-8%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%226%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20390%206%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cg%20id%3D%22frondBright%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-10%20410%2C-2%22%20stroke%3D%22%2389BA5A%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafBright%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%22-22%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2050%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%2220%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2050%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%22-26%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-35%20105%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2835%20105%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%22-27%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-33%20165%20-27%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2833%20165%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%22-24%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-30%20222%20-24%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%2221%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2830%20222%2021%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%22-20%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%28-28%20275%20-20%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%2217%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%2828%20275%2017%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%22-15%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-24%20325%20-15%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%2212%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%2824%20325%2012%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%22-10%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20368%20-10%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%228%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20368%208%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cfilter%20id%3D%22softBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22/%3E%3C/filter%3E%0A%20%20%20%20%3Cfilter%20id%3D%22midBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%222.5%22/%3E%3C/filter%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22url%28%23bgG%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22220%22%20r%3D%22240%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%221260%22%20cy%3D%22760%22%20r%3D%22300%22%20fill%3D%22url%28%23bokeh2%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22880%22%20cy%3D%22340%22%20r%3D%22260%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Cg%20filter%3D%22url%28%23softBlur%29%22%20opacity%3D%220.65%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-40%2C140%29%20rotate%2822%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281640%2C80%29%20rotate%28148%29%20scale%281.75%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281620%2C880%29%20rotate%28205%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-60%2C860%29%20rotate%28-28%29%20scale%281.7%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28560%2C-30%29%20rotate%2868%29%20scale%281.45%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28980%2C1040%29%20rotate%28-112%29%20scale%281.55%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20filter%3D%22url%28%23midBlur%29%22%20opacity%3D%220.82%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C360%29%20rotate%28-14%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281630%2C380%29%20rotate%28196%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28180%2C980%29%20rotate%28-52%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281320%2C960%29%20rotate%28-132%29%20scale%281.35%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20opacity%3D%220.92%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-20%2C-20%29%20rotate%2836%29%20scale%281.25%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C-10%29%20rotate%28142%29%20scale%281.22%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C1010%29%20rotate%28-38%29%20scale%281.28%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C1010%29%20rotate%28-146%29%20scale%281.25%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22rgba%286%2C16%2C9%2C0.28%29%22/%3E%0A%3C/svg%3E");
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--bg-dark);
+      background-image: var(--fern-bg-img);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: translateZ(0);
+    }
+
+    button, input { touch-action: manipulation; }
+
+    .lesson-layout {
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    /* =====================================================================
+     * HOVER-TO-REVEAL LEFT BANNER (MÀU KÍNH XANH TỐI GỐC)
+     * ===================================================================== */
+    .sidebar-dock {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 26px; z-index: 60;
+      transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sidebar-dock:hover, .sidebar-dock.is-open { width: 146px; }
+
+    .sidebar-edge-handle {
+      position: fixed; top: 50%; left: max(0px, env(safe-area-inset-left)); transform: translateY(-50%);
+      width: 24px; height: 112px; border: 1.25px solid rgba(255, 255, 255, 0.32); border-left: none;
+      border-radius: 0 16px 16px 0; background: var(--banner-glass-dark);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      color: var(--accent-lemon); display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; box-shadow: 4px 0 20px rgba(3, 12, 6, 0.55);
+      transition: opacity 180ms ease, transform 220ms ease; z-index: 61;
+    }
+    .sidebar-edge-handle span { font-size: 16px; font-weight: 800; line-height: 1; }
+    .sidebar-dock:hover .sidebar-edge-handle, .sidebar-dock.is-open .sidebar-edge-handle {
+      opacity: 0; pointer-events: none; transform: translate(-10px, -50%);
+    }
+
+    .sidebar-udscr {
+      position: fixed; top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left));
+      bottom: max(16px, env(safe-area-inset-bottom)); width: 118px; z-index: 62;
+      background: var(--banner-glass-dark); backdrop-filter: blur(22px) saturate(135%); -webkit-backdrop-filter: blur(22px) saturate(135%);
+      border: 1.25px solid rgba(255, 255, 255, 0.30); border-radius: 26px;
+      box-shadow: 0 22px 48px -16px rgba(3, 12, 6, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      padding: 16px 10px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 12px;
+      transform: translateX(calc(-100% - 28px)); opacity: 0; pointer-events: none;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+    }
+    .sidebar-dock:hover .sidebar-udscr, .sidebar-dock.is-open .sidebar-udscr {
+      transform: translateX(0); opacity: 1; pointer-events: auto;
+    }
+    .sidebar-brand { text-align: center; padding-bottom: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.18); width: 100%; }
+    .sidebar-brand-tag { display: inline-block; padding: 5px 10px; border-radius: 10px; background: var(--accent-lemon); color: #142618; font-size: 11.5px; font-weight: 800; letter-spacing: 0.05em; }
+    .sidebar-nav { display: flex; flex-direction: column; gap: 10px; width: 100%; flex: 1; justify-content: center; }
+
+    .udscr-btn {
+      width: 100%; min-height: 60px; padding: 11px 6px; border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08); border: 1.25px solid rgba(255, 255, 255, 0.20);
+      color: var(--banner-text-muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      transition: all 180ms ease; font-family: inherit;
+    }
+    .udscr-btn:hover { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; transform: translateY(-1px); }
+    .udscr-btn.is-active {
+      background: var(--olive-grad-orig); border-color: rgba(255, 255, 255, 0.65); color: #FFFFFF;
+      box-shadow: 0 10px 22px -8px rgba(15, 36, 8, 0.72), 0 0 0 2px rgba(227, 222, 98, 0.35);
+    }
+    .udscr-letter { font-size: 24px; font-weight: 800; line-height: 1; color: var(--accent-lemon); }
+    .udscr-btn.is-active .udscr-letter { color: #FFFFFF; }
+    .udscr-label { font-size: 12px; font-weight: 700; text-align: center; line-height: 1.2; }
+    .sidebar-foot { width: 100%; display: flex; flex-direction: column; gap: 6px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
+    .mini-util-btn {
+      width: 100%; min-height: 38px; padding: 8px 6px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .mini-util-btn:hover { background: rgba(255, 255, 255, 0.24); }
+
+    /* =====================================================================
+     * MAIN STAGE & MILKY WHITE CONTAINERS
+     * ===================================================================== */
+    .main-stage {
+      flex: 1; margin: 0 auto; padding: 18px 28px 36px 34px; max-width: 1320px; width: 100%;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .glass-wrapper {
+      background: var(--milky-outer); backdrop-filter: blur(18px) saturate(135%); -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1.5px solid var(--milky-border); border-radius: 26px;
+      box-shadow: 0 20px 44px -14px rgba(3, 14, 6, 0.52);
+    }
+
+    /* PERSISTENT PROBLEM BANNER (ĐỀ BÀI GHIM CHÍNH GIỮA ĐẦU TRANG) */
+    .problem-banner {
+      padding: 18px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      background: var(--milky-card);
+    }
+    .problem-meta { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .badge-task {
+      padding: 6px 18px; border-radius: 999px; background: var(--accent-green); color: #FFFFFF;
+      font-size: 13.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .problem-text {
+      font-size: clamp(20px, 2.2vw, 25px);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.42;
+      max-width: 1060px;
+    }
+    .problem-subqs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 28px;
+      font-size: clamp(19px, 2vw, 23px);
+      font-weight: 800;
+      color: var(--accent-green-dark);
+    }
+
+    /* HERO STAR STAGE FOR U & D (HÌNH ĐẶT TO VÀO MÀN HÌNH LỚN Ở PHẦN U, D) */
+    .ud-hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .hero-star-panel {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--milky-card);
+    }
+    .hero-star-frame {
+      width: min(100%, 420px);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 28px;
+      background: radial-gradient(circle, #fffdf5 0%, #fff7dc 72%, #ffefb7 100%);
+      border: 2.5px solid #fde68a;
+      box-shadow: 0 14px 32px rgba(180, 83, 9, 0.14);
+      animation: s1StarPop 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+    .hero-star-frame svg {
+      width: 90%;
+      height: 90%;
+      overflow: visible;
+    }
+    .hero-star-caption {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+      text-align: center;
+    }
+
+    /* MATH TYPOGRAPHY */
+    .math-expr, .math-line {
+      font-family: 'STIX Two Text', 'Cambria Math', Georgia, 'Times New Roman', serif;
+      font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; color: var(--text-main);
+      display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; line-height: 1.38;
+    }
+    .math-expr.math-solve, .math-line.math-solve { font-size: clamp(21px, 2.3vw, 29px); }
+    .math-var { font-family: 'STIX Two Text', Georgia, 'Times New Roman', serif; font-style: italic; font-weight: 700; padding: 0 2px; }
+    .math-op { padding: 0 4px; }
+    .hl-lemon { color: var(--accent-green-dark); background: var(--accent-gold-bg); padding: 2px 10px; border-radius: 8px; font-weight: 800; }
+    .hl-ok { color: var(--ok-color); font-weight: 800; }
+
+    /* TAB PANELS & DARK TOPBAR */
+    .tab-panel { display: none; flex: 1; flex-direction: column; gap: 16px; animation: fadeUp 220ms ease forwards; }
+    .tab-panel.is-active { display: flex; }
+    .panel-topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px;
+      background: var(--banner-glass-dark); backdrop-filter: blur(18px) saturate(130%); -webkit-backdrop-filter: blur(18px) saturate(130%);
+      border: 1.25px solid rgba(255, 255, 255, 0.28); border-radius: 20px;
+      box-shadow: 0 14px 30px -12px rgba(3, 12, 6, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .panel-title { font-size: clamp(20px, 2.2vw, 26px); font-weight: 800; color: var(--accent-lemon); }
+    .panel-topbar .btn-secondary { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.36); color: #FFFFFF; }
+    .panel-topbar .btn-secondary:hover { background: rgba(255, 255, 255, 0.26); border-color: rgba(255, 255, 255, 0.55); }
+    .panel-topbar .btn-primary { background: var(--olive-grad-orig); border: 1.25px solid rgba(255, 255, 255, 0.50); color: #FFFFFF; }
+    .panel-topbar .btn-primary:hover { background: var(--olive-grad-orig-hover); }
+
+    .btn-primary {
+      min-height: 46px; padding: 10px 20px; border-radius: 14px; background: var(--olive-grad);
+      border: 1.5px solid var(--accent-green-dark); color: #FFFFFF; font-size: 16px; font-weight: 800;
+      cursor: pointer; font-family: inherit; transition: all 150ms ease; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--olive-grad-hover); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-secondary {
+      min-height: 46px; padding: 10px 18px; border-radius: 14px; background: #FFFFFF;
+      border: 1.5px solid rgba(15, 35, 20, 0.22); color: var(--text-main); font-size: 15px; font-weight: 700;
+      cursor: pointer; font-family: inherit; transition: all 150ms ease; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--accent-green); }
+    .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-secondary.is-active { background: var(--accent-green); color: #FFFFFF; border-color: var(--accent-green-dark); }
+
+    .btn-accent {
+      min-height: 46px; padding: 10px 18px; border-radius: 14px; background: var(--accent-gold-bg);
+      border: 1.5px solid var(--accent-gold-border); color: #92400E; font-size: 15.5px; font-weight: 800;
+      cursor: pointer; font-family: inherit; transition: all 150ms ease; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-accent:hover:not(:disabled) { background: #FDE68A; transform: translateY(-1px); }
+    .btn-accent:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    /* =====================================================================
+     * TAB U – TÌM HIỂU ĐỀ BÀI (HÌNH LỚN + CÂU HỎI TUẦN TỰ)
+     * ===================================================================== */
+    .u-question-stage {
+      min-height: 440px; padding: 36px 26px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center; cursor: pointer; user-select: none; position: relative;
+    }
+    .u-q-counter { position: absolute; top: 18px; left: 22px; padding: 7px 16px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid var(--accent-green); font-size: 14.5px; font-weight: 800; color: var(--accent-green-dark); }
+    .u-q-card { width: 100%; padding: 36px 28px; border-radius: 24px; background: var(--milky-card); border: 1.5px solid var(--card-border); box-shadow: 0 14px 32px -12px rgba(10, 25, 14, 0.16); animation: qPopIn 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .u-q-card.is-leaving { animation: qFadeOut 220ms ease forwards; }
+    .u-q-text { font-size: clamp(25px, 2.8vw, 35px); font-weight: 800; color: var(--text-main); line-height: 1.42; }
+    .u-dots { display: flex; gap: 10px; margin-top: 24px; }
+    .u-dot { width: 12px; height: 12px; border-radius: 999px; background: rgba(15, 35, 20, 0.22); transition: all 200ms ease; }
+    .u-dot.is-active { width: 36px; background: var(--accent-green); }
+
+    /* BLANK FREEHAND BOARD */
+    .board-wrapper { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px; animation: fadeUp 260ms ease forwards; }
+    .board-wrapper.is-hidden { display: none; }
+    .board-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .board-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .color-swatch { width: 38px; height: 38px; border-radius: 999px; border: 2.5px solid rgba(15, 35, 20, 0.25); cursor: pointer; transition: transform 140ms ease; }
+    .color-swatch.is-active { border-color: var(--accent-green); box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.30); transform: scale(1.12); }
+    .canvas-stage { width: 100%; height: 480px; border-radius: 20px; overflow: hidden; background-color: #FCFDFC; border: 2px solid rgba(15, 35, 20, 0.20); background-image: radial-gradient(rgba(15, 23, 42, 0.16) 1.2px, transparent 1.2px); background-size: 26px 26px; touch-action: none; }
+    .freehand-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: none; }
+
+    /* =====================================================================
+     * TAB D – QUYẾT ĐỊNH PHƯƠNG PHÁP (HÌNH LỚN + THẺ BƯỚC TUẦN TỰ)
+     * ===================================================================== */
+    .reveal-stage { padding: 24px 26px; min-height: 440px; display: flex; flex-direction: column; justify-content: center; gap: 14px; cursor: pointer; user-select: none; }
+    .method-step { display: none; padding: 18px 22px; border-radius: 20px; background: var(--milky-card); border: 1.5px solid var(--card-border); box-shadow: 0 10px 24px -10px rgba(10, 25, 14, 0.14); align-items: center; gap: 16px; animation: slideIn 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .method-step.is-shown { display: flex; }
+    .step-circle { width: 52px; height: 52px; border-radius: 15px; background: var(--accent-green); color: #FFFFFF; font-size: 19px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .step-heading { font-size: clamp(19px, 2.1vw, 24px); font-weight: 800; color: var(--text-main); line-height: 1.38; }
+    .step-sub { margin-top: 4px; font-size: clamp(16px, 1.7vw, 19px); font-weight: 500; color: var(--text-secondary); line-height: 1.45; }
+    .d-next-wrap { display: none; justify-content: flex-end; padding-top: 6px; }
+    .d-next-wrap.is-shown { display: flex; animation: fadeUp 240ms ease forwards; }
+
+    /* =====================================================================
+     * TAB S – GIẢI BÀI (HIỆU ỨNG CHẠY SAU KHI HỎI & DỰ ĐOÁN + KHÓA BƯỚC)
+     * ===================================================================== */
+    .solve-stage { padding: 22px 24px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .eq-stack { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; }
+
+    .solve-step-card {
+      display: none; width: 100%; max-width: 1140px; padding: 22px 24px; border-radius: 24px;
+      background: var(--milky-card); border: 1.5px solid var(--card-border); box-shadow: 0 10px 24px -10px rgba(10, 25, 14, 0.14);
+      flex-direction: column; gap: 14px; animation: fadeUp 260ms ease forwards;
+    }
+    .solve-step-card.is-shown { display: flex; }
+    .solve-step-card.is-complete { border-color: var(--ok-color); box-shadow: 0 0 0 2.5px rgba(21, 128, 61, 0.22); }
+
+    .solve-card-header {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .solve-step-tag {
+      font-size: 14.5px; font-weight: 800; color: var(--accent-green-dark); background: var(--accent-soft);
+      padding: 6px 16px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+
+    .solve-visual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .svg-stage-box {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 20px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      perspective: 950px;
+    }
+
+    .solve-controls-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .solve-guide-prompt {
+      font-size: clamp(18px, 1.9vw, 22px);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.42;
+    }
+
+    .inline-input {
+      width: 108px; min-height: 52px; padding: 8px 10px; border-radius: 14px; text-align: center;
+      background: #FFFFFF; border: 2px solid #475569; color: var(--text-main);
+      font-family: 'Be Vietnam Pro', sans-serif; font-size: clamp(21px, 2.2vw, 26px); font-weight: 800; outline: none; transition: all 150ms ease;
+    }
+    .inline-input:focus { border-color: var(--accent-green); box-shadow: 0 0 0 4px rgba(27, 94, 32, 0.20); }
+    .inline-input.is-ok { border-color: var(--ok-color); background: var(--ok-bg); color: #14532D; }
+    .inline-input.is-err { border-color: var(--err-color); background: var(--err-bg); color: #881337; animation: shake 260ms ease; }
+
+    .step-fb { min-height: 24px; font-size: 16px; font-weight: 700; line-height: 1.4; }
+    .step-fb.is-ok { color: var(--ok-color); }
+    .step-fb.is-err { color: var(--err-color); }
+
+    .final-banner {
+      display: none; width: 100%; max-width: 1140px; padding: 22px 26px; border-radius: 22px;
+      border: 2.5px solid var(--accent-green); background: var(--milky-card); text-align: center;
+      box-shadow: 0 12px 28px -10px rgba(10, 25, 14, 0.22); animation: fadeUp 260ms ease forwards;
+    }
+    .final-banner.is-shown { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+
+    .s5-axis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    .s5-axis-btn {
+      min-height: 46px;
+      padding: 8px 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+      border-radius: 12px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .s5-axis-btn:hover { border-color: #DC2626; background: #FEF2F2; color: #B91C1C; }
+    .s5-axis-btn.active { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+
+    .s6-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      width: 100%;
+    }
+    .s6-rot-btn {
+      min-height: 46px;
+      padding: 9px 12px;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 12px;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .s6-rot-btn:hover { border-color: #2563EB; background: #EFF6FF; color: #1D4ED8; }
+    .s6-rot-btn.active { background: #DBEAFE; border-color: #2563EB; color: #1E3A8A; }
+    .s6-rot-btn.accent-180.active { background: #FEF3C7; border-color: #D97706; color: #92400E; }
+
+    .slider-row {
+      display: flex; align-items: center; gap: 12px; width: 100%;
+      background: #F1F5F9; padding: 10px 14px; border-radius: 14px; border: 1.5px solid #CBD5E1;
+    }
+    input[type="range"] { flex: 1; accent-color: var(--accent-green); height: 8px; cursor: pointer; }
+    .angle-readout { font-size: 20px; font-weight: 800; color: var(--accent-green-dark); min-width: 62px; text-align: right; }
+
+    /* KEYPAD */
+    .keypad-bar {
+      display: none; width: 100%; max-width: 600px; grid-template-columns: repeat(7, 1fr); gap: 8px;
+      padding: 14px; border-radius: 20px; background: var(--milky-card); border: 1.5px solid var(--card-border);
+      box-shadow: 0 12px 28px -10px rgba(10, 25, 14, 0.18);
+    }
+    .keypad-bar.is-open { display: grid; }
+    .key-btn { min-height: 52px; padding: 10px 4px; border-radius: 14px; background: #F1F5F9; border: 1.5px solid #CBD5E1; color: var(--text-main); font-size: 20px; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .key-btn:active { transform: scale(0.96); }
+    .key-btn:hover { background: #E2E8F0; }
+    .key-btn.key-op { background: var(--accent-gold-bg); color: #92400E; border-color: var(--accent-gold-border); }
+    .key-btn.key-del { background: var(--err-bg); color: var(--err-color); border-color: #FDA4AF; font-size: 18px; }
+
+    /* =====================================================================
+     * TAB C – KIỂM TRA LẠI & MỞ RỘNG SO SÁNH NGÔI SAO 5 CÁNH VS 6 CÁNH
+     * ===================================================================== */
+    .comp-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 22px;
+      align-items: center;
+      padding: 22px 24px;
+    }
+    .comp-stars-box {
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 20px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      text-align: center;
+    }
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+      background: var(--milky-card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid var(--card-border);
+    }
+    .summary-table th, .summary-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(15, 35, 20, 0.14);
+      text-align: left;
+      color: var(--text-main);
+    }
+    .summary-table th {
+      background: var(--accent-green);
+      color: #FFFFFF;
+      font-weight: 800;
+    }
+    .summary-table tr:last-child td { border-bottom: none; }
+    .s7-cell-placeholder { color: #94A3B8; font-weight: 800; letter-spacing: 2px; }
+    .s7-prompt-bar {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-green);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .s7-prompt-text { font-size: 17px; font-weight: 800; color: var(--accent-green-dark); line-height: 1.4; flex: 1; }
+    .s7-tip-card {
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--accent-gold-bg);
+      border: 1.5px solid var(--accent-gold-border);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      animation: fadeUp 260ms ease forwards;
+    }
+    .s7-tip-card.visible { display: flex; }
+
+    /* =====================================================================
+     * TAB R – ÔN TẬP TUẦN TỰ (TRẢ LỜI XONG NHẤP CHUỘT LÀ MẤT ĐI, KHÔNG RỐI)
+     * ===================================================================== */
+    .r-single-stage {
+      min-height: 410px;
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+    }
+    .r-progress-pill {
+      position: absolute;
+      top: 18px;
+      left: 24px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--accent-green);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+    }
+    .r-score-pill {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-green);
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+    }
+    .r-focus-card {
+      max-width: 960px;
+      width: 100%;
+      padding: 36px 34px;
+      border-radius: 26px;
+      background: var(--milky-card);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 14px 32px -12px rgba(10, 25, 14, 0.16);
+      animation: qPopIn 300ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .r-focus-card.is-leaving {
+      animation: qFadeOut 220ms ease forwards;
+    }
+    .r-card-tag {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--accent-green);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+    .r-card-tag.is-quiz {
+      background: #B45309;
+    }
+    .r-card-title {
+      font-size: clamp(24px, 2.8vw, 34px);
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.38;
+    }
+    .r-card-body {
+      margin-top: 14px;
+      font-size: clamp(19px, 2.1vw, 24px);
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .r-ccq-ans {
+      display: none;
+      margin-top: 20px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent-green);
+      font-size: clamp(20px, 2.2vw, 25px);
+      font-weight: 800;
+      color: #14532D;
+      line-height: 1.45;
+      animation: fadeUp 220ms ease forwards;
+    }
+    .r-ccq-ans.is-shown {
+      display: block;
+    }
+    .r-quiz-split {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+      text-align: left;
+    }
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .quiz-opt {
+      min-height: 56px;
+      padding: 12px 16px;
+      border: 2px solid #CBD5E1;
+      border-radius: 14px;
+      background: #FFFFFF;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: inherit;
+    }
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--accent-green);
+      background: #F8FAFC;
+    }
+    .quiz-opt.correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-color);
+      color: #14532D;
+    }
+    .quiz-opt.wrong {
+      background: var(--err-bg);
+      border-color: var(--err-color);
+      color: #881337;
+    }
+    .badge-letter {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 9px;
+      background: #E2E8F0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .r-quiz-feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .r-quiz-feedback.is-ok {
+      display: block;
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok-color);
+      color: #14532D;
+    }
+    .r-quiz-feedback.is-err {
+      display: block;
+      background: var(--err-bg);
+      border: 1.5px solid var(--err-color);
+      color: #881337;
+    }
+
+    /* =====================================================================
+     * PRESERVED SVG & MOTION KEYFRAMES FROM UDSC2
+     * ===================================================================== */
+    .fold-half, .s3-fold-flap {
+      transform-origin: 200px 200px;
+      transition: transform 0.95s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .s3-axis-draw {
+      stroke-dasharray: 400;
+      stroke-dashoffset: 400;
+      animation: s3DrawLine 0.65s ease-out forwards;
+    }
+    @keyframes s3DrawLine { to { stroke-dashoffset: 0; } }
+
+    @keyframes s3VertexPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.28); }
+    }
+    .s3-vertex-highlight {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: s3VertexPulse 1.5s infinite ease-in-out;
+    }
+
+    @keyframes s5SequentialGlow {
+      0%, 100% { stroke-width: 3.4; opacity: 0.72; filter: none; }
+      35%, 65% { stroke-width: 6; opacity: 1; filter: drop-shadow(0 0 9px rgba(220, 38, 38, 0.85)); }
+    }
+    .s5-axis-seq-glow {
+      animation: s5SequentialGlow 2.4s infinite ease-in-out;
+    }
+
+    @keyframes s6CenterGlow {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(245, 158, 11, 0.6)); transform: scale(1); }
+      50% { filter: drop-shadow(0 0 16px rgba(245, 158, 11, 1)); transform: scale(1.22); }
+    }
+    .s6-center-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: s6CenterGlow 1.6s infinite ease-in-out;
+    }
+
+    @keyframes s7AxisGlowPulse {
+      0% { opacity: 0; stroke-width: 1.5; }
+      50% { opacity: 1; stroke-width: 4.2; filter: drop-shadow(0 0 8px rgba(220, 38, 38, 0.85)); }
+      100% { opacity: 0.9; stroke-width: 2.5; filter: drop-shadow(0 0 3px rgba(220, 38, 38, 0.4)); }
+    }
+    .s7-axis-glow {
+      opacity: 0;
+      animation: s7AxisGlowPulse 0.9s ease-out forwards;
+    }
+    .s7-star-rot-group {
+      transform-origin: 120px 125px;
+      transition: transform 1.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes s1StarPop {
+      0% { opacity: 0; transform: scale(0.78); }
+      70% { opacity: 1; transform: scale(1.035); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes slideIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes qPopIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes qFadeOut { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: translateY(-10px) scale(0.97); } }
+    @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+    @media (max-width: 960px) {
+      .main-stage { padding: 14px 16px 32px 28px; }
+      .ud-hero-grid, .solve-visual-grid, .comp-layout, .r-quiz-split { grid-template-columns: 1fr; }
+      .hero-star-frame { max-width: 300px; }
+      .canvas-stage { height: 400px; }
+    }
+    @media (max-width: 600px) {
+      .main-stage { padding: 12px 12px 28px 24px; }
+      .u-q-card, .r-focus-card { padding: 26px 18px; }
+      .method-step { padding: 16px 14px; gap: 12px; }
+      .step-circle { width: 44px; height: 44px; font-size: 17px; }
+      .quiz-options { grid-template-columns: 1fr; }
+      .canvas-stage { height: 340px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lesson-layout">
+    <!-- HOVER-TO-REVEAL LEFT BANNER: U - D - S - C - R -->
+    <div class="sidebar-dock" id="sidebar-dock">
+      <button type="button" class="sidebar-edge-handle" id="sidebar-edge-handle" aria-label="Mở thanh điều hướng UDSCR" title="Di chuột hoặc chạm để mở thanh UDSCR">
+        <span>›</span>
+      </button>
+      <aside class="sidebar-udscr" aria-label="Điều hướng UDSCR">
+        <div class="sidebar-brand"><span class="sidebar-brand-tag">UDSCR</span></div>
+        <nav class="sidebar-nav">
+          <button type="button" class="udscr-btn is-active" data-tab="U" onclick="LessonApp.switchTab('U')"><span class="udscr-letter">U</span><span class="udscr-label">Tìm hiểu</span></button>
+          <button type="button" class="udscr-btn" data-tab="D" onclick="LessonApp.switchTab('D')"><span class="udscr-letter">D</span><span class="udscr-label">Quyết định</span></button>
+          <button type="button" class="udscr-btn" data-tab="S" onclick="LessonApp.switchTab('S')"><span class="udscr-letter">S</span><span class="udscr-label">Giải bài</span></button>
+          <button type="button" class="udscr-btn" data-tab="C" onclick="LessonApp.switchTab('C')"><span class="udscr-letter">C</span><span class="udscr-label">Kiểm tra</span></button>
+          <button type="button" class="udscr-btn" data-tab="R" onclick="LessonApp.switchTab('R')"><span class="udscr-letter">R</span><span class="udscr-label">Ôn tập</span></button>
+        </nav>
+        <div class="sidebar-foot">
+          <button type="button" class="mini-util-btn" id="sound-btn" onclick="LessonApp.toggleSound()">🔊 Âm</button>
+          <button type="button" class="mini-util-btn" onclick="LessonApp.toggleFullscreen()">⛶ Full</button>
+        </div>
+      </aside>
+    </div>
+
+    <main class="main-stage">
+      <!-- ĐỀ BÀI GHIM CỐ ĐỊNH ĐẦU TRANG -->
+      <header class="glass-wrapper problem-banner">
+        <div class="problem-meta">
+          <span class="badge-task">Toán 6 • Khám phá hình học</span>
+        </div>
+        <p class="problem-text">
+          Một hình được ghép bởi <strong>1 hình lục giác đều ở giữa</strong> và <strong>6 hình tam giác đều</strong> ở 6 cạnh xung quanh, tạo thành một hình ngôi sao 6 cánh đều.
+        </p>
+        <div class="problem-subqs">
+          <span><strong>a.</strong> Hình ngôi sao 6 cánh có bao nhiêu trục đối xứng?</span>
+          <span><strong>b.</strong> Hình này có tâm đối xứng không?</span>
+        </div>
+      </header>
+
+      <!-- ===============================================================
+           TAB U: TÌM HIỂU ĐỀ BÀI (HÌNH ĐẶT TO Ở MÀN HÌNH LỚN)
+           =============================================================== -->
+      <section class="tab-panel is-active" id="panel-U">
+        <div class="panel-topbar">
+          <h2 class="panel-title">U • Tìm hiểu đề bài</h2>
+          <button type="button" class="btn-secondary" onclick="TabU.replay()">↺ Chạy lại câu hỏi</button>
+        </div>
+
+        <div class="ud-hero-grid" id="u-hero-grid">
+          <div class="glass-wrapper u-question-stage" id="u-question-stage" onclick="TabU.advance()">
+            <span class="u-q-counter" id="u-q-counter">Câu hỏi 1 / 3</span>
+            <div class="u-q-card" id="u-q-card"><div class="u-q-text" id="u-q-text"></div></div>
+            <div class="u-dots" id="u-dots"></div>
+          </div>
+
+          <div class="glass-wrapper hero-star-panel">
+            <div class="hero-star-frame">
+              <svg id="svg-star-u" viewBox="0 0 400 400" role="img" aria-label="Hình ngôi sao 6 cánh đều"></svg>
+            </div>
+            <div class="hero-star-caption">Hình ngôi sao 6 cánh đều (tâm <span class="math-var">O</span>)</div>
+          </div>
+        </div>
+
+        <div class="glass-wrapper board-wrapper is-hidden" id="u-try-wrapper">
+          <div class="board-toolbar">
+            <div class="board-controls">
+              <button type="button" class="color-swatch is-active" style="background:#111827;" data-board="u" data-color="#111827" title="Đen"></button>
+              <button type="button" class="color-swatch" style="background:#1D4ED8;" data-board="u" data-color="#1D4ED8" title="Xanh dương"></button>
+              <button type="button" class="color-swatch" style="background:#DC2626;" data-board="u" data-color="#DC2626" title="Đỏ"></button>
+              <button type="button" class="color-swatch" style="background:#15803D;" data-board="u" data-color="#15803D" title="Xanh lá"></button>
+              <button type="button" class="btn-secondary is-active" id="u-pen-btn" onclick="BoardU.setMode('pen')">Bút viết</button>
+              <button type="button" class="btn-secondary" id="u-eraser-btn" onclick="BoardU.setMode('eraser')">Tẩy</button>
+              <button type="button" class="btn-secondary" onclick="BoardU.clear()">Xóa bảng</button>
+            </div>
+            <button type="button" class="btn-primary" onclick="LessonApp.switchTab('D')">Sang bước D →</button>
+          </div>
+          <div class="canvas-stage"><canvas id="u-scratch-canvas" class="freehand-canvas"></canvas></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB D: QUYẾT ĐỊNH PHƯƠNG PHÁP (HÌNH ĐẶT TO Ở MÀN HÌNH LỚN)
+           =============================================================== -->
+      <section class="tab-panel" id="panel-D">
+        <div class="panel-topbar">
+          <h2 class="panel-title">D • Quyết định phương pháp</h2>
+          <button type="button" class="btn-secondary" onclick="TabD.reset()">↺ Làm mới</button>
+        </div>
+
+        <div class="ud-hero-grid">
+          <div class="glass-wrapper hero-star-panel">
+            <div class="hero-star-frame">
+              <svg id="svg-star-d" viewBox="0 0 400 400" role="img" aria-label="Hình ngôi sao 6 cánh đều"></svg>
+            </div>
+            <div class="hero-star-caption">Quan sát hình để định hướng các bước giải</div>
+          </div>
+
+          <div class="glass-wrapper reveal-stage" id="d-stage" onclick="TabD.nextStep()">
+            <div id="d-steps-container" style="display:flex; flex-direction:column; gap:14px;"></div>
+            <div class="d-next-wrap" id="d-next-wrap" onclick="event.stopPropagation()">
+              <button type="button" class="btn-primary" onclick="LessonApp.switchTab('S')">Sang bước S →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB S: GIẢI BÀI (HIỆU ỨNG CHẠY SAU KHI HỎI & DỰ ĐOÁN + KHÓA BƯỚC)
+           =============================================================== -->
+      <section class="tab-panel" id="panel-S">
+        <div class="panel-topbar">
+          <h2 class="panel-title">S • Giải bài &amp; Khám phá trực quan</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="s-reset-btn" onclick="TabS.reset()">↺ Làm mới</button>
+            <button type="button" class="btn-secondary" id="s-keypad-toggle" onclick="TabS.toggleKeypad()">⌨ Bàn phím số</button>
+            <button type="button" class="btn-secondary" id="s-redo-btn" onclick="TabS.openRedo()">✏️ Cho học sinh làm lại</button>
+            <button type="button" class="btn-primary" id="s-back-btn" style="display:none;" onclick="TabS.backToSolve()">← Quay lại phần giải bài</button>
+          </div>
+        </div>
+
+        <div class="glass-wrapper solve-stage" id="s-solve-stage">
+          <!-- BƯỚC 1: 3 TRỤC ĐỐI XỨNG QUA CÁC CẶP ĐỈNH NHỌN ĐỐI DIỆN -->
+          <div class="solve-step-card is-shown" id="s-card-0" data-s-step="0">
+            <div class="solve-card-header">
+              <span class="solve-step-tag">Bước 1 • Trục đối xứng đi qua các cặp đỉnh nhọn đối diện</span>
+            </div>
+            <div class="solve-visual-grid">
+              <div class="svg-stage-box">
+                <svg id="svg-axes-group1" viewBox="0 0 400 400" width="330" height="330" aria-label="Ngôi sao 6 cánh khám phá trục qua đỉnh nhọn"></svg>
+              </div>
+              <div class="solve-controls-col">
+                <div class="solve-guide-prompt">
+                  Dự đoán số đường thẳng nối hai đỉnh nhọn đối diện qua tâm <span class="math-var">O</span>, sau đó bấm gấp thử để kiểm chứng:
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+                  <button type="button" class="btn-accent" onclick="Group1Demo.foldAxis(0)">🔄 Gấp thử trục 1</button>
+                  <button type="button" class="btn-secondary" onclick="Group1Demo.foldAxis(1)">Gấp trục 2</button>
+                  <button type="button" class="btn-secondary" onclick="Group1Demo.foldAxis(2)">Gấp trục 3</button>
+                </div>
+                <div class="eq-stack">
+                  <div class="math-expr math-solve">
+                    Số trục đối xứng đi qua các cặp đỉnh nhọn đối diện =
+                    <input class="inline-input" inputmode="numeric" autocomplete="off" data-step="0" data-ans="3" placeholder="?" />
+                  </div>
+                </div>
+                <div class="step-fb" id="s-fb-0"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BƯỚC 2: 3 TRỤC ĐỐI XỨNG QUA CÁC CẶP GÓC LÕM ĐỐI DIỆN -->
+          <div class="solve-step-card" id="s-card-1" data-s-step="1">
+            <div class="solve-card-header">
+              <span class="solve-step-tag">Bước 2 • Trục đối xứng đi qua các cặp góc lõm đối diện</span>
+            </div>
+            <div class="solve-visual-grid">
+              <div class="svg-stage-box">
+                <svg id="svg-axes-group2" viewBox="0 0 400 400" width="330" height="330" aria-label="Ngôi sao 6 cánh khám phá trục qua góc lõm"></svg>
+              </div>
+              <div class="solve-controls-col">
+                <div class="solve-guide-prompt">
+                  Dự đoán số đường thẳng nối hai góc lõm đối diện qua tâm <span class="math-var">O</span>, rồi bấm gấp thử để kiểm chứng:
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+                  <button type="button" class="btn-accent" onclick="Group2Demo.foldAxis(0)">🔄 Gấp thử trục 4</button>
+                  <button type="button" class="btn-secondary" onclick="Group2Demo.foldAxis(1)">Gấp trục 5</button>
+                  <button type="button" class="btn-secondary" onclick="Group2Demo.foldAxis(2)">Gấp trục 6</button>
+                </div>
+                <div class="eq-stack">
+                  <div class="math-expr math-solve">
+                    Số trục đối xứng đi qua các cặp góc lõm đối diện =
+                    <input class="inline-input" inputmode="numeric" autocomplete="off" data-step="1" data-ans="3" placeholder="?" />
+                  </div>
+                </div>
+                <div class="step-fb" id="s-fb-1"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BƯỚC 3: GẤP GIẤY KIỂM CHỨNG & TỔNG SỐ TRỤC ĐỐI XỨNG (CÂU A) -->
+          <div class="solve-step-card" id="s-card-2" data-s-step="2">
+            <div class="solve-card-header">
+              <span class="solve-step-tag">Bước 3 • Gấp giấy kiểm chứng &amp; Tổng hợp (Câu a)</span>
+            </div>
+            <div class="solve-visual-grid">
+              <div class="svg-stage-box">
+                <svg id="svg-fold" viewBox="0 0 400 400" width="330" height="330" aria-label="Kiểm chứng gấp giấy 6 trục đối xứng"></svg>
+              </div>
+              <div class="solve-controls-col">
+                <div class="solve-guide-prompt">
+                  Chọn đường thẳng (<span class="math-var">d</span><sub>1</sub> đến <span class="math-var">d</span><sub>6</sub>) và bấm <strong>Gấp giấy</strong> để kiểm chứng từng trục:
+                </div>
+                <div class="s5-axis-grid" id="s5-axis-grid"></div>
+                <div style="display:flex; gap:10px; width:100%; justify-content:center;">
+                  <button type="button" class="btn-accent" id="s5-btn-fold" onclick="FoldDemo.fold()">📄 Gấp giấy</button>
+                  <button type="button" class="btn-primary" id="s5-btn-unfold" onclick="FoldDemo.unfold()" disabled>📖 Mở giấy</button>
+                </div>
+                <div class="eq-stack">
+                  <div class="math-expr math-solve">
+                    Tổng số trục đối xứng = 3 + 3
+                  </div>
+                  <div class="math-expr math-solve">
+                    Tổng số trục đối xứng =
+                    <input class="inline-input" inputmode="numeric" autocomplete="off" data-step="2" data-ans="6" placeholder="?" />
+                  </div>
+                </div>
+                <div class="step-fb" id="s-fb-2"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BƯỚC 4: QUAY HÌNH QUANH TÂM O ĐỂ XÁC ĐỊNH TÂM ĐỐI XỨNG (CÂU B) -->
+          <div class="solve-step-card" id="s-card-3" data-s-step="3">
+            <div class="solve-card-header">
+              <span class="solve-step-tag">Bước 4 • Quay hình quanh tâm O kiểm tra tâm đối xứng (Câu b)</span>
+            </div>
+            <div class="solve-visual-grid">
+              <div class="svg-stage-box">
+                <svg id="svg-rotation" viewBox="0 0 400 400" width="330" height="330" aria-label="Phép quay quanh tâm O"></svg>
+              </div>
+              <div class="solve-controls-col">
+                <div class="solve-guide-prompt">
+                  Dự đoán góc quay quanh tâm <span class="math-var">O</span> để hình trùng khít, sau đó chọn góc quay để kiểm tra:
+                </div>
+                <div class="s6-btn-grid">
+                  <button type="button" class="s6-rot-btn" id="s6-btn-rot-60" onclick="RotDemo.animateTo(60)">🔄 Quay 60°</button>
+                  <button type="button" class="s6-rot-btn" id="s6-btn-rot-120" onclick="RotDemo.animateTo(120)">🔄 Quay 120°</button>
+                  <button type="button" class="s6-rot-btn accent-180" id="s6-btn-rot-180" onclick="RotDemo.animateTo(180)">🎯 Quay 180°</button>
+                  <button type="button" class="s6-rot-btn" id="s6-btn-rot-0" onclick="RotDemo.animateTo(0)">⏮ Về vị trí ban đầu</button>
+                </div>
+                <div class="slider-row">
+                  <span style="font-weight:700; font-size:15px;">Góc quay:</span>
+                  <input type="range" id="rot-slider" min="0" max="360" step="1" value="0" oninput="RotDemo.setAngle(this.value)" />
+                  <span class="angle-readout" id="rot-angle-val">0°</span>
+                </div>
+                <div class="eq-stack">
+                  <div class="math-expr math-solve">
+                    Góc quay nửa vòng trùng khít: α =
+                    <input class="inline-input" inputmode="numeric" autocomplete="off" data-step="3" data-ans="180" placeholder="?" />°
+                  </div>
+                  <div class="math-expr math-solve" style="font-size:clamp(19px, 2vw, 24px);">
+                    Kết luận: Ngôi sao 6 cánh
+                    <input class="inline-input" id="s-has-center-inp" type="text" autocomplete="off" data-step="3" data-ans-text="có" placeholder="Có/Không" style="width:126px;" />
+                    tâm đối xứng <span class="math-var">O</span>.
+                  </div>
+                </div>
+                <div class="step-fb" id="s-fb-3"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- KẾT LUẬN CUỐI CÙNG (MỞ KHI HOÀN THÀNH CẢ 4 BƯỚC) -->
+          <div class="final-banner" id="s-final-banner">
+            <div class="math-line">Vậy: <span class="hl-lemon">a) Hình ngôi sao 6 cánh đều có 6 trục đối xứng.</span></div>
+            <div class="math-line"><span class="hl-lemon">b) Hình ngôi sao 6 cánh đều có tâm đối xứng là tâm <span class="math-var">O</span>.</span></div>
+          </div>
+
+          <!-- BÀN PHÍM SỐ CẢM ỨNG -->
+          <div class="keypad-bar" id="s-keypad" onclick="event.stopPropagation()">
+            <button type="button" class="key-btn" data-key="7">7</button>
+            <button type="button" class="key-btn" data-key="8">8</button>
+            <button type="button" class="key-btn" data-key="9">9</button>
+            <button type="button" class="key-btn key-op" data-key="Có">Có</button>
+            <button type="button" class="key-btn key-op" data-key="Không">Không</button>
+            <button type="button" class="key-btn key-del" data-action="clear">C</button>
+            <button type="button" class="key-btn key-del" data-action="backspace">⌫</button>
+            <button type="button" class="key-btn" data-key="4">4</button>
+            <button type="button" class="key-btn" data-key="5">5</button>
+            <button type="button" class="key-btn" data-key="6">6</button>
+            <button type="button" class="key-btn" data-key="1">1</button>
+            <button type="button" class="key-btn" data-key="2">2</button>
+            <button type="button" class="key-btn" data-key="3">3</button>
+            <button type="button" class="key-btn" data-key="0">0</button>
+          </div>
+        </div>
+
+        <!-- BẢNG NHÁP TỰ DO KHI BẤM "CHO HỌC SINH LÀM LẠI" -->
+        <div class="glass-wrapper board-wrapper is-hidden" id="s-redo-stage">
+          <div class="board-toolbar">
+            <div class="board-controls">
+              <button type="button" class="color-swatch is-active" style="background:#111827;" data-board="s" data-color="#111827" title="Đen"></button>
+              <button type="button" class="color-swatch" style="background:#1D4ED8;" data-board="s" data-color="#1D4ED8" title="Xanh dương"></button>
+              <button type="button" class="color-swatch" style="background:#DC2626;" data-board="s" data-color="#DC2626" title="Đỏ"></button>
+              <button type="button" class="color-swatch" style="background:#15803D;" data-board="s" data-color="#15803D" title="Xanh lá"></button>
+              <button type="button" class="btn-secondary is-active" id="s-pen-btn" onclick="BoardS.setMode('pen')">Bút viết</button>
+              <button type="button" class="btn-secondary" id="s-eraser-btn" onclick="BoardS.setMode('eraser')">Tẩy</button>
+              <button type="button" class="btn-secondary" onclick="BoardS.clear()">Xóa bảng</button>
+            </div>
+          </div>
+          <div class="canvas-stage"><canvas id="s-scratch-canvas" class="freehand-canvas"></canvas></div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB C: KIỂM TRA LẠI & SO SÁNH NGÔI SAO 5 CÁNH VS 6 CÁNH
+           =============================================================== -->
+      <section class="tab-panel" id="panel-C">
+        <div class="panel-topbar">
+          <h2 class="panel-title">C • Kiểm tra lại &amp; So sánh ngôi sao 5 cánh và 6 cánh</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" onclick="TabC.reset()">↺ Làm mới</button>
+            <button type="button" class="btn-secondary" onclick="TabC.revealAll()">Hiện tất cả</button>
+          </div>
+        </div>
+
+        <div class="glass-wrapper comp-layout" id="c-stage" onclick="TabC.nextStep()" style="cursor:pointer;" title="Nhấp chuột để hiển thị từng bước đối chiếu">
+          <div class="comp-stars-box">
+            <div>
+              <svg id="svg-star5" viewBox="0 0 240 240" width="215" height="215"></svg>
+              <div id="s7-star5-title" style="font-weight:800; color:#B45309; margin-top:4px; min-height:24px;"></div>
+              <div id="s7-star5-sub" style="font-size:14px; font-weight:700; color:#475569; min-height:22px;"></div>
+            </div>
+            <div>
+              <svg id="svg-star6-comp" viewBox="0 0 240 240" width="215" height="215"></svg>
+              <div id="s7-star6-title" style="font-weight:800; color:#1E3A8A; margin-top:4px; min-height:24px;"></div>
+              <div id="s7-star6-sub" style="font-size:14px; font-weight:700; color:#475569; min-height:22px;"></div>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="s7-prompt-bar" onclick="event.stopPropagation()">
+              <div class="s7-prompt-text" id="s7-question-display"></div>
+              <button type="button" class="btn-accent" id="s7-inline-rot-btn" onclick="TabC.triggerRot180(event)" style="display:none; padding:7px 14px; font-size:14px;">
+                🔄 Quay lại 180°
+              </button>
+            </div>
+
+            <table class="summary-table">
+              <thead>
+                <tr>
+                  <th>Đặc điểm đối chiếu</th>
+                  <th>Ngôi sao 5 cánh đều</th>
+                  <th>Ngôi sao 6 cánh đều</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Số trục đối xứng</strong></td>
+                  <td id="s7-cell-axes-5"><span class="s7-cell-placeholder">•••</span></td>
+                  <td id="s7-cell-axes-6"><span class="s7-cell-placeholder">•••</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Tâm đối xứng</strong></td>
+                  <td id="s7-cell-center-5"><span class="s7-cell-placeholder">•••</span></td>
+                  <td id="s7-cell-center-6"><span class="s7-cell-placeholder">•••</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Góc quay nhỏ nhất trùng khít</strong></td>
+                  <td id="s7-cell-angle-5"><span class="s7-cell-placeholder">•••</span></td>
+                  <td id="s7-cell-angle-6"><span class="s7-cell-placeholder">•••</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="s7-tip-card" id="s7-tip-box">
+              <div style="font-weight:800; font-size:16.5px; color:#92400E;">💡 MẸO GHI NHỚ TỔNG QUÁT</div>
+              <div style="font-size:15.5px; font-weight:700; color:#0B1215;">
+                • Ngôi sao đều có <strong style="color:#BE123C;">n cánh</strong> thì có <strong style="color:#1D4ED8;">n trục đối xứng</strong>.
+              </div>
+              <div style="font-size:15.5px; font-weight:700; color:#0B1215;">
+                • Ngôi sao đều có <strong style="color:#15803D;">số cánh chẵn</strong> thì có <strong style="color:#0369A1;">tâm đối xứng</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           TAB R: ÔN TẬP TUẦN TỰ (TRẢ LỜI XONG NHẤP CHUỘT LÀ MẤT ĐI, KHÔNG RỐI)
+           =============================================================== -->
+      <section class="tab-panel" id="panel-R">
+        <div class="panel-topbar">
+          <h2 class="panel-title">R • Ôn tập phương pháp &amp; Câu hỏi nhanh</h2>
+          <button type="button" class="btn-secondary" onclick="TabR.reset()">↺ Bắt đầu lại</button>
+        </div>
+
+        <div class="glass-wrapper r-single-stage" id="r-single-stage" onclick="TabR.advance()">
+          <span class="r-progress-pill" id="r-progress-pill">Thẻ 1 / 8</span>
+          <span class="r-score-pill" id="r-score-pill" style="display:none;">Điểm: 0 / 4</span>
+          <div class="r-focus-card" id="r-focus-card"></div>
+          <div class="u-dots" id="r-dots"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* =====================================================================
+     * GEOMETRY HELPERS (PRESERVED EXACTLY FROM UDSC2)
+     * ===================================================================== */
+    const CX = 200, CY = 200;
+    const R_OUTER = 150;
+    const R_INNER = R_OUTER / Math.sqrt(3);
+
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = (angleDeg - 90) * Math.PI / 180;
+      return {
+        x: +(cx + r * Math.cos(rad)).toFixed(2),
+        y: +(cy + r * Math.sin(rad)).toFixed(2)
+      };
+    }
+
+    function getStarPoints(cx = CX, cy = CY, rOut = R_OUTER, rIn = R_INNER) {
+      const pts = [];
+      for (let i = 0; i < 12; i++) {
+        const angle = i * 30;
+        const r = (i % 2 === 0) ? rOut : rIn;
+        pts.push(polarToCartesian(cx, cy, r, angle));
+      }
+      return pts;
+    }
+
+    function getStar5Points(cx = 120, cy = 125, rOut = 88, rIn = 34) {
+      const pts = [];
+      for (let i = 0; i < 10; i++) {
+        const angle = i * 36;
+        const r = (i % 2 === 0) ? rOut : rIn;
+        pts.push(polarToCartesian(cx, cy, r, angle));
+      }
+      return pts;
+    }
+
+    function pointsToPolygonString(pts) {
+      return pts.map(p => `${p.x},${p.y}`).join(' ');
+    }
+
+    function renderCleanStarSVG(svgId) {
+      const svg = document.getElementById(svgId);
+      if (!svg) return;
+      const cx = 200, cy = 200, rOut = 162, rIn = rOut / Math.sqrt(3);
+      const polyPoints = pointsToPolygonString(getStarPoints(cx, cy, rOut, rIn));
+      svg.innerHTML = `
+        <polygon points="${polyPoints}"
+          fill="#FDF0C2"
+          stroke="#D97706"
+          stroke-width="6"
+          stroke-linejoin="round"
+          stroke-linecap="round"/>
+        <circle cx="${cx}" cy="${cy}" r="6.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="2.4"/>
+        <text x="${cx + 14}" y="${cy - 10}" font-size="19" font-weight="900" fill="#1e3a8a">O</text>
+      `;
+    }
+
+    // Render large clean star in both U and D stages
+    renderCleanStarSVG('svg-star-u');
+    renderCleanStarSVG('svg-star-d');
+
+    /* =====================================================================
+     * SOUND & SIDEBAR DOCK & FREEHAND RETINA BOARDS
+     * ===================================================================== */
+    const SoundFX = (() => {
+      let enabled = true, ctx = null;
+      function getCtx() {
+        if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }
+      function tone(freq, off, dur, type = 'triangle', peak = 0.14) {
+        const c = getCtx(); if (!c || !enabled) return;
+        const osc = c.createOscillator(), g = c.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, c.currentTime + off);
+        g.gain.setValueAtTime(0.001, c.currentTime + off);
+        g.gain.exponentialRampToValueAtTime(peak, c.currentTime + off + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + off + dur);
+        osc.connect(g); g.connect(c.destination);
+        osc.start(c.currentTime + off); osc.stop(c.currentTime + off + dur + 0.02);
+      }
+      return {
+        toggle: () => { enabled = !enabled; return enabled; },
+        click: () => tone(620, 0, 0.05, 'sine', 0.07),
+        ok: () => { tone(523.25, 0, 0.12); tone(659.25, 0.09, 0.14); tone(783.99, 0.18, 0.20); },
+        err: () => { tone(240, 0, 0.12, 'sawtooth', 0.08); tone(195, 0.11, 0.15, 'sawtooth', 0.08); }
+      };
+    })();
+
+    const SidebarDock = (() => {
+      const dock = document.getElementById('sidebar-dock');
+      const handle = document.getElementById('sidebar-edge-handle');
+      handle.addEventListener('click', (e) => { e.stopPropagation(); dock.classList.toggle('is-open'); });
+      document.addEventListener('pointerdown', (e) => { if (!dock.contains(e.target)) dock.classList.remove('is-open'); });
+      return { close: () => dock.classList.remove('is-open') };
+    })();
+
+    function createFreehandBoard(canvasId, penBtnId, eraserBtnId, boardKey) {
+      const canvas = document.getElementById(canvasId);
+      const ctx = canvas.getContext('2d');
+      let drawing = false, mode = 'pen', color = '#111827';
+      function resize() {
+        const wrap = canvas.parentElement; if (!wrap) return;
+        const r = wrap.getBoundingClientRect(); if (r.width < 20 || r.height < 20) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const prev = canvas.width > 0 && canvas.height > 0 ? canvas.toDataURL() : null;
+        canvas.width = Math.floor(r.width * dpr); canvas.height = Math.floor(r.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        if (prev) { const img = new Image(); img.onload = () => ctx.drawImage(img, 0, 0, r.width, r.height); img.src = prev; }
+      }
+      function pos(e) { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+      canvas.addEventListener('pointerdown', (e) => { e.preventDefault(); canvas.setPointerCapture?.(e.pointerId); drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!drawing) return; e.preventDefault(); const p = pos(e);
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (mode === 'eraser') { ctx.globalCompositeOperation = 'destination-out'; ctx.lineWidth = 28; }
+        else { ctx.globalCompositeOperation = 'source-over'; ctx.strokeStyle = color; ctx.lineWidth = 3.2; }
+        ctx.lineTo(p.x, p.y); ctx.stroke();
+      });
+      function stop() { if (drawing) { drawing = false; ctx.closePath(); } }
+      window.addEventListener('pointerup', stop);
+      window.addEventListener('pointercancel', stop);
+      window.addEventListener('resize', resize);
+      window.addEventListener('orientationchange', () => setTimeout(resize, 150));
+      document.querySelectorAll(`.color-swatch[data-board="${boardKey}"]`).forEach((sw) => {
+        sw.addEventListener('click', () => {
+          color = sw.dataset.color; mode = 'pen';
+          document.querySelectorAll(`.color-swatch[data-board="${boardKey}"]`).forEach((x) => x.classList.toggle('is-active', x === sw));
+          document.getElementById(penBtnId).classList.add('is-active');
+          document.getElementById(eraserBtnId).classList.remove('is-active');
+        });
+      });
+      return {
+        resize,
+        setMode: (m) => { mode = m; document.getElementById(penBtnId).classList.toggle('is-active', m === 'pen'); document.getElementById(eraserBtnId).classList.toggle('is-active', m === 'eraser'); },
+        clear: () => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore(); }
+      };
+    }
+    const BoardU = createFreehandBoard('u-scratch-canvas', 'u-pen-btn', 'u-eraser-btn', 'u');
+    const BoardS = createFreehandBoard('s-scratch-canvas', 's-pen-btn', 's-eraser-btn', 's');
+
+    /* =====================================================================
+     * TAB U: TÌM HIỂU ĐỀ BÀI
+     * ===================================================================== */
+    const QUESTIONS_U = [
+      'Đề bài cho biết ngôi sao 6 cánh được ghép từ những hình nào và ở vị trí nào?',
+      'Yêu cầu câu a và câu b của đề bài cần xác định những tính chất đối xứng nào?',
+      'Làm thế nào để kiểm tra một đường thẳng là trục đối xứng hoặc điểm O là tâm đối xứng?'
+    ];
+
+    const TabU = (() => {
+      let step = 0, busy = false;
+      const heroGrid = document.getElementById('u-hero-grid'), qStage = document.getElementById('u-question-stage'), qCard = document.getElementById('u-q-card'), qText = document.getElementById('u-q-text'), qCounter = document.getElementById('u-q-counter'), tryWrap = document.getElementById('u-try-wrapper'), dotsWrap = document.getElementById('u-dots');
+      dotsWrap.innerHTML = QUESTIONS_U.map((_, i) => `<span class="u-dot ${i === 0 ? 'is-active' : ''}"></span>`).join('');
+      const dots = dotsWrap.querySelectorAll('.u-dot');
+      function render() {
+        if (step < QUESTIONS_U.length) {
+          heroGrid.style.display = 'grid'; tryWrap.classList.add('is-hidden');
+          qCounter.textContent = `Câu hỏi ${step + 1} / ${QUESTIONS_U.length}`;
+          qText.innerHTML = QUESTIONS_U[step]; qCard.classList.remove('is-leaving'); void qCard.offsetWidth;
+          dots.forEach((d, i) => d.classList.toggle('is-active', i === step));
+        } else {
+          heroGrid.style.display = 'none'; tryWrap.classList.remove('is-hidden');
+          setTimeout(() => BoardU.resize(), 60);
+        }
+      }
+      function advance() { if (busy || step >= QUESTIONS_U.length) return; busy = true; SoundFX.click(); qCard.classList.add('is-leaving'); setTimeout(() => { step += 1; busy = false; render(); }, 210); }
+      function replay() { step = 0; busy = false; render(); }
+      render(); return { advance, replay };
+    })();
+
+    /* =====================================================================
+     * TAB D: QUYẾT ĐỊNH PHƯƠNG PHÁP (CHỈ TIÊU ĐỀ HÀNH ĐỘNG TƯ DUY)
+     * ===================================================================== */
+    const DECIDE_STEPS = [
+      { code: 'B1', title: 'Tìm các trục đối xứng đi qua cặp đỉnh nhọn đối diện' },
+      { code: 'B2', title: 'Tìm các trục đối xứng đi qua cặp góc lõm đối diện' },
+      { code: 'B3', title: 'Gấp hình kiểm chứng và tính tổng số trục đối xứng' },
+      { code: 'B4', title: 'Quay hình 180° quanh tâm O để kiểm tra tâm đối xứng' }
+    ];
+
+    const TabD = (() => {
+      const wrap = document.getElementById('d-steps-container');
+      wrap.innerHTML = DECIDE_STEPS.map((st, i) => `<div class="method-step" data-d-step="${i}"><div class="step-circle">${st.code}</div><div class="step-heading">${st.title}</div></div>`).join('');
+      let shown = 0; const els = wrap.querySelectorAll('[data-d-step]'), nextWrap = document.getElementById('d-next-wrap');
+      function update() { els.forEach((el, i) => el.classList.toggle('is-shown', i < shown)); nextWrap.classList.toggle('is-shown', shown >= els.length); }
+      return { nextStep: () => { if (shown < els.length) { shown += 1; SoundFX.click(); update(); } }, reset: () => { shown = 0; update(); } };
+    })();
+
+    /* =====================================================================
+     * INTERACTIVE VISUAL CONTROLLERS FOR TAB S
+     * (HIỆU ỨNG CHẠY SAU KHI HỎI VÀ DỰ ĐOÁN – KHÔNG CHẠY TRƯỚC!)
+     * ===================================================================== */
+    // 1. Group 1: Axes through opposite outer vertices (#svg-axes-group1)
+    const Group1Demo = (() => {
+      let revealedSet = new Set();
+      let activeAxis = -1;
+      let folded = false;
+      let timer = null;
+      const pairColors = ['#dc2626', '#7c3aed', '#059669'];
+
+      function render() {
+        const svg = document.getElementById('svg-axes-group1');
+        if (!svg) return;
+        const polyStr = pointsToPolygonString(getStarPoints());
+
+        // Initially clean star: no pre-drawn axes or colored halves before student predicts/tests
+        if (revealedSet.size === 0) {
+          svg.innerHTML = `
+            <polygon points="${polyStr}" fill="#FDF0C2" stroke="#D97706" stroke-width="4.2" stroke-linejoin="round"/>
+            <circle cx="200" cy="200" r="6.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="2.2"/>
+            <text x="213" y="206" font-size="18" font-weight="900" fill="#1e3a8a">O</text>
+          `;
+          return;
+        }
+
+        const foldAngle = (activeAxis >= 0 ? activeAxis : 0) * 60;
+
+        let axesHTML = '';
+        [0, 1, 2].forEach((idx) => {
+          if (!revealedSet.has(idx)) return;
+          const ang = idx * 60;
+          const p1 = polarToCartesian(CX, CY, 180, ang);
+          const p2 = polarToCartesian(CX, CY, 180, ang + 180);
+          axesHTML += `
+            <line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}"
+              stroke="${pairColors[idx]}" stroke-width="${idx === activeAxis ? 4.4 : 3.2}" stroke-dasharray="10,6"
+              stroke-linecap="round" class="s3-axis-draw"/>
+          `;
+        });
+
+        let verticesHTML = '';
+        for (let i = 0; i < 6; i++) {
+          const pairIdx = i % 3;
+          if (!revealedSet.has(pairIdx)) continue;
+          const p = polarToCartesian(CX, CY, R_OUTER, i * 60);
+          verticesHTML += `
+            <circle cx="${p.x}" cy="${p.y}" r="8" fill="${pairColors[pairIdx]}" stroke="#ffffff" stroke-width="2.5" class="s3-vertex-highlight"/>
+          `;
+        }
+
+        svg.innerHTML = `
+          <defs>
+            <clipPath id="s3-left-clip"><rect x="0" y="0" width="200" height="400"/></clipPath>
+            <clipPath id="s3-right-clip"><rect x="200" y="0" width="200" height="400"/></clipPath>
+          </defs>
+          <polygon points="${polyStr}" fill="rgba(226, 232, 240, 0.35)" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5" stroke-linejoin="round"/>
+          <g transform="rotate(${foldAngle}, 200, 200)">
+            <g clip-path="url(#s3-left-clip)">
+              <g transform="rotate(${-foldAngle}, 200, 200)">
+                <polygon points="${polyStr}" fill="rgba(251, 191, 36, 0.48)" stroke="#d97706" stroke-width="3.6" stroke-linejoin="round"/>
+              </g>
+            </g>
+            <g id="s3-fold-flap-group" class="s3-fold-flap" clip-path="url(#s3-right-clip)" style="transform: ${folded ? 'scaleX(-1)' : 'scaleX(1)'};">
+              <g transform="rotate(${-foldAngle}, 200, 200)">
+                <polygon points="${polyStr}" fill="rgba(37, 99, 235, 0.42)" stroke="#1d4ed8" stroke-width="3.6" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+          ${axesHTML}
+          ${verticesHTML}
+          <circle cx="200" cy="200" r="6.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="2.2"/>
+          <text x="213" y="206" font-size="18" font-weight="900" fill="#1e3a8a">O</text>
+        `;
+      }
+
+      function foldAxis(idx) {
+        if (timer) clearTimeout(timer);
+        revealedSet.add(idx);
+        activeAxis = idx;
+        folded = false;
+        render();
+        SoundFX.click();
+        setTimeout(() => {
+          folded = true;
+          const flap = document.getElementById('s3-fold-flap-group');
+          if (flap) flap.style.transform = 'scaleX(-1)';
+        }, 60);
+        timer = setTimeout(() => {
+          folded = false;
+          const flap = document.getElementById('s3-fold-flap-group');
+          if (flap) flap.style.transform = 'scaleX(1)';
+        }, 1800);
+      }
+
+      function revealAll() {
+        revealedSet = new Set([0, 1, 2]);
+        if (activeAxis < 0) activeAxis = 0;
+        folded = false;
+        render();
+      }
+
+      function reset() {
+        if (timer) clearTimeout(timer);
+        revealedSet = new Set();
+        activeAxis = -1;
+        folded = false;
+        render();
+      }
+
+      render();
+      return { foldAxis, revealAll, reset };
+    })();
+
+    // 2. Group 2: Axes through opposite concave inner vertices (#svg-axes-group2)
+    const Group2Demo = (() => {
+      let revealedSet = new Set();
+      let activeAxis = -1;
+      let folded = false;
+      let timer = null;
+      const axisColors = ['#0284c7', '#7c3aed', '#059669'];
+
+      function render() {
+        const svg = document.getElementById('svg-axes-group2');
+        if (!svg) return;
+        const polyStr = pointsToPolygonString(getStarPoints());
+
+        if (revealedSet.size === 0) {
+          svg.innerHTML = `
+            <polygon points="${polyStr}" fill="#FDF0C2" stroke="#D97706" stroke-width="4.2" stroke-linejoin="round"/>
+            <circle cx="200" cy="200" r="6.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="2.2"/>
+            <text x="213" y="206" font-size="18" font-weight="900" fill="#1e3a8a">O</text>
+          `;
+          return;
+        }
+
+        const foldAngle = 30 + (activeAxis >= 0 ? activeAxis : 0) * 60;
+
+        let axesHTML = '';
+        [0, 1, 2].forEach((idx) => {
+          if (!revealedSet.has(idx)) return;
+          const ang = 30 + idx * 60;
+          const p1 = polarToCartesian(CX, CY, 180, ang);
+          const p2 = polarToCartesian(CX, CY, 180, ang + 180);
+          axesHTML += `
+            <line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}"
+              stroke="${axisColors[idx]}" stroke-width="${idx === activeAxis ? 4.4 : 3.2}" stroke-dasharray="10,6"
+              stroke-linecap="round" class="s3-axis-draw"/>
+          `;
+        });
+
+        let concaveHTML = '';
+        for (let i = 0; i < 6; i++) {
+          const pairIdx = i % 3;
+          if (!revealedSet.has(pairIdx)) continue;
+          const p = polarToCartesian(CX, CY, R_INNER, 30 + i * 60);
+          concaveHTML += `
+            <circle cx="${p.x}" cy="${p.y}" r="8" fill="${axisColors[pairIdx]}" stroke="#ffffff" stroke-width="2.5" class="s3-vertex-highlight"/>
+          `;
+        }
+
+        svg.innerHTML = `
+          <defs>
+            <clipPath id="s4-left-clip"><rect x="0" y="0" width="200" height="400"/></clipPath>
+            <clipPath id="s4-right-clip"><rect x="200" y="0" width="200" height="400"/></clipPath>
+          </defs>
+          <polygon points="${polyStr}" fill="rgba(226, 232, 240, 0.35)" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5" stroke-linejoin="round"/>
+          <g transform="rotate(${foldAngle}, 200, 200)">
+            <g clip-path="url(#s4-left-clip)">
+              <g transform="rotate(${-foldAngle}, 200, 200)">
+                <polygon points="${polyStr}" fill="rgba(56, 189, 248, 0.34)" stroke="#0284c7" stroke-width="3.6" stroke-linejoin="round"/>
+              </g>
+            </g>
+            <g id="s4-fold-flap-group" class="s3-fold-flap" clip-path="url(#s4-right-clip)" style="transform: ${folded ? 'scaleX(-1)' : 'scaleX(1)'};">
+              <g transform="rotate(${-foldAngle}, 200, 200)">
+                <polygon points="${polyStr}" fill="rgba(245, 158, 11, 0.44)" stroke="#d97706" stroke-width="3.6" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+          ${axesHTML}
+          ${concaveHTML}
+          <circle cx="200" cy="200" r="6.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="2.2"/>
+          <text x="213" y="206" font-size="18" font-weight="900" fill="#1e3a8a">O</text>
+        `;
+      }
+
+      function foldAxis(idx) {
+        if (timer) clearTimeout(timer);
+        revealedSet.add(idx);
+        activeAxis = idx;
+        folded = false;
+        render();
+        SoundFX.click();
+        setTimeout(() => {
+          folded = true;
+          const flap = document.getElementById('s4-fold-flap-group');
+          if (flap) flap.style.transform = 'scaleX(-1)';
+        }, 60);
+        timer = setTimeout(() => {
+          folded = false;
+          const flap = document.getElementById('s4-fold-flap-group');
+          if (flap) flap.style.transform = 'scaleX(1)';
+        }, 1800);
+      }
+
+      function revealAll() {
+        revealedSet = new Set([0, 1, 2]);
+        if (activeAxis < 0) activeAxis = 0;
+        folded = false;
+        render();
+      }
+
+      function reset() {
+        if (timer) clearTimeout(timer);
+        revealedSet = new Set();
+        activeAxis = -1;
+        folded = false;
+        render();
+      }
+
+      render();
+      return { foldAxis, revealAll, reset };
+    })();
+
+    // 3. Fold Demo: Axes appear only when selected/folded, and all 6 glow after answer (#svg-fold)
+    const FoldDemo = (() => {
+      const axesConfig = [
+        { label: 'Trục d₁ (0°)', shortLabel: 'd₁', angle: 0, type: 'vertex' },
+        { label: 'Trục d₂ (60°)', shortLabel: 'd₂', angle: 60, type: 'vertex' },
+        { label: 'Trục d₃ (120°)', shortLabel: 'd₃', angle: 120, type: 'vertex' },
+        { label: 'Trục d₄ (30°)', shortLabel: 'd₄', angle: 30, type: 'concave' },
+        { label: 'Trục d₅ (90°)', shortLabel: 'd₅', angle: 90, type: 'concave' },
+        { label: 'Trục d₆ (150°)', shortLabel: 'd₆', angle: 150, type: 'concave' }
+      ];
+      let selectedIdx = -1;
+      let isFolded = false;
+      let allGlowMode = false;
+
+      const grid = document.getElementById('s5-axis-grid');
+      grid.innerHTML = axesConfig.map((ax, i) =>
+        `<button type="button" class="s5-axis-btn" data-ax="${i}" onclick="FoldDemo.select(${i})">${ax.label}</button>`
+      ).join('');
+
+      function updateBtns() {
+        grid.querySelectorAll('.s5-axis-btn').forEach((b, i) => b.classList.toggle('active', i === selectedIdx));
+        const bf = document.getElementById('s5-btn-fold');
+        const bu = document.getElementById('s5-btn-unfold');
+        if (bf) bf.disabled = (selectedIdx < 0 || isFolded);
+        if (bu) bu.disabled = (selectedIdx < 0 || !isFolded);
+      }
+
+      function render() {
+        const svg = document.getElementById('svg-fold');
+        if (!svg) return;
+        const polyStr = pointsToPolygonString(getStarPoints());
+
+        if (allGlowMode) {
+          const orderedByAngle = [
+            { shortLabel: 'd₁', angle: 0, col: '#dc2626' },
+            { shortLabel: 'd₄', angle: 30, col: '#0284c7' },
+            { shortLabel: 'd₂', angle: 60, col: '#dc2626' },
+            { shortLabel: 'd₅', angle: 90, col: '#0284c7' },
+            { shortLabel: 'd₃', angle: 120, col: '#dc2626' },
+            { shortLabel: 'd₆', angle: 150, col: '#0284c7' }
+          ];
+          const allLines = orderedByAngle.map((ax, i) => {
+            const p1 = polarToCartesian(CX, CY, 174, ax.angle);
+            const p2 = polarToCartesian(CX, CY, 174, ax.angle + 180);
+            const lbl = polarToCartesian(CX, CY, 190, ax.angle);
+            const delay = (i * 0.38).toFixed(2);
+            return `
+              <line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}"
+                stroke="${ax.col}" stroke-width="3.6" stroke-dasharray="10,6" stroke-linecap="round"
+                class="s5-axis-seq-glow" style="animation-delay: ${delay}s;"/>
+              <text x="${lbl.x}" y="${lbl.y + 5}" text-anchor="middle" font-size="15" font-weight="900" fill="${ax.col}">${ax.shortLabel}</text>
+            `;
+          }).join('');
+          svg.innerHTML = `
+            <polygon points="${polyStr}" fill="rgba(251, 191, 36, 0.42)" stroke="#d97706" stroke-width="3.8" stroke-linejoin="round"/>
+            ${allLines}
+            <circle cx="200" cy="200" r="6.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="2.2"/>
+            <text x="213" y="206" font-size="18" font-weight="900" fill="#1e3a8a">O</text>
+          `;
+          return;
+        }
+
+        // Before selecting any axis, show clean star only
+        if (selectedIdx < 0) {
+          svg.innerHTML = `
+            <polygon points="${polyStr}" fill="#FDF0C2" stroke="#D97706" stroke-width="4.2" stroke-linejoin="round"/>
+            <circle cx="200" cy="200" r="6.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="2.2"/>
+            <text x="213" y="206" font-size="18" font-weight="900" fill="#1e3a8a">O</text>
+          `;
+          updateBtns();
+          return;
+        }
+
+        const currentAxis = axesConfig[selectedIdx];
+        const angle = currentAxis.angle;
+        const selP1 = polarToCartesian(CX, CY, 178, angle);
+        const selP2 = polarToCartesian(CX, CY, 178, angle + 180);
+        const selLbl = polarToCartesian(CX, CY, 192, angle);
+
+        svg.innerHTML = `
+          <defs>
+            <clipPath id="left-clip"><rect x="0" y="0" width="200" height="400"/></clipPath>
+            <clipPath id="right-clip"><rect x="200" y="0" width="200" height="400"/></clipPath>
+          </defs>
+          <polygon points="${polyStr}" fill="rgba(226, 232, 240, 0.32)" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5,5" stroke-linejoin="round"/>
+          <g transform="rotate(${angle}, 200, 200)">
+            <g clip-path="url(#left-clip)">
+              <g transform="rotate(${-angle}, 200, 200)">
+                <polygon points="${polyStr}" fill="rgba(251, 191, 36, 0.56)" stroke="#d97706" stroke-width="3.6" stroke-linejoin="round"/>
+              </g>
+            </g>
+            <g id="fold-flap-group" class="fold-half" clip-path="url(#right-clip)" style="transform: ${isFolded ? 'scaleX(-1)' : 'scaleX(1)'};">
+              <g transform="rotate(${-angle}, 200, 200)">
+                <polygon points="${polyStr}" fill="rgba(37, 99, 235, 0.46)" stroke="#1d4ed8" stroke-width="3.6" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+          <line x1="${selP1.x}" y1="${selP1.y}" x2="${selP2.x}" y2="${selP2.y}" stroke="#dc2626" stroke-width="4.2" stroke-dasharray="10,6" stroke-linecap="round" class="s3-axis-draw"/>
+          <text x="${selLbl.x}" y="${selLbl.y + 5}" text-anchor="middle" font-size="16" font-weight="900" fill="#dc2626">${currentAxis.shortLabel}</text>
+          <circle cx="200" cy="200" r="6.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="2.2"/>
+          <text x="213" y="206" font-size="18" font-weight="900" fill="#1e3a8a">O</text>
+        `;
+        updateBtns();
+      }
+
+      return {
+        select: (idx) => { allGlowMode = false; selectedIdx = idx; isFolded = false; SoundFX.click(); render(); },
+        fold: () => { if (selectedIdx < 0) selectedIdx = 0; allGlowMode = false; isFolded = true; SoundFX.click(); const fEl = document.getElementById('fold-flap-group'); if (fEl) fEl.style.transform = 'scaleX(-1)'; updateBtns(); },
+        unfold: () => { isFolded = false; SoundFX.click(); const fEl = document.getElementById('fold-flap-group'); if (fEl) fEl.style.transform = 'scaleX(1)'; updateBtns(); },
+        showAllGlow: () => { allGlowMode = true; render(); },
+        reset: () => { allGlowMode = false; selectedIdx = -1; isFolded = false; render(); }
+      };
+    })();
+
+    // 4. Rotation Demo: Clean star initially; effects run only when rotating/testing (#svg-rotation)
+    const RotDemo = (() => {
+      let currentAngle = 0;
+      let hasInteracted = false;
+      let animId = null;
+
+      function cancelAnim() {
+        if (animId) { cancelAnimationFrame(animId); animId = null; }
+      }
+
+      function applyAngleDOM(deg) {
+        const rounded = Math.round(deg);
+        const grp = document.getElementById('rot-star-group');
+        if (grp) grp.setAttribute('transform', `rotate(${deg.toFixed(2)}, 200, 200)`);
+        const sl = document.getElementById('rot-slider');
+        if (sl) sl.value = rounded;
+        const rd = document.getElementById('rot-angle-val');
+        if (rd) rd.textContent = rounded + '°';
+        const bg = document.getElementById('s6-svg-angle-badge');
+        if (bg) bg.textContent = `Góc quay: ${rounded}°`;
+      }
+
+      function render() {
+        const svg = document.getElementById('svg-rotation');
+        if (!svg) return;
+        const poly = pointsToPolygonString(getStarPoints());
+
+        if (!hasInteracted && currentAngle === 0) {
+          svg.innerHTML = `
+            <polygon points="${poly}" fill="#FDF0C2" stroke="#D97706" stroke-width="4.2" stroke-linejoin="round"/>
+            <circle cx="200" cy="200" r="6.5" fill="#1e3a8a" stroke="#ffffff" stroke-width="2.2"/>
+            <text x="215" y="206" font-size="19" font-weight="900" fill="#1e3a8a">O</text>
+          `;
+          [60, 120, 180, 0].forEach((ang) => {
+            const b = document.getElementById('s6-btn-rot-' + ang);
+            if (b) b.classList.remove('active');
+          });
+          return;
+        }
+
+        const topV = polarToCartesian(CX, CY, R_OUTER, 0);
+        const botV = polarToCartesian(CX, CY, R_OUTER, 180);
+        const is180 = (currentAngle === 180);
+
+        let oppositeMatchHTML = '';
+        if (is180) {
+          const pairColors = ['#dc2626', '#7c3aed', '#059669'];
+          for (let i = 0; i < 3; i++) {
+            const p1 = polarToCartesian(CX, CY, R_OUTER, i * 60);
+            const p2 = polarToCartesian(CX, CY, R_OUTER, i * 60 + 180);
+            const col = pairColors[i];
+            oppositeMatchHTML += `
+              <line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${col}" stroke-width="2.5" stroke-dasharray="7,5" opacity="0.78"/>
+              <circle cx="${p1.x}" cy="${p1.y}" r="8.5" fill="${col}" stroke="#ffffff" stroke-width="2.5" class="s3-vertex-highlight"/>
+              <circle cx="${p2.x}" cy="${p2.y}" r="8.5" fill="${col}" stroke="#ffffff" stroke-width="2.5" class="s3-vertex-highlight"/>
+            `;
+          }
+        }
+
+        const starFill = is180 ? 'rgba(22, 163, 74, 0.34)' : 'rgba(245, 158, 11, 0.44)';
+        const starStroke = is180 ? '#15803d' : '#d97706';
+
+        svg.innerHTML = `
+          <g transform="translate(14, 14)">
+            <rect x="0" y="0" width="142" height="36" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+            <text id="s6-svg-angle-badge" x="71" y="23" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1e3a8a">Góc quay: ${currentAngle}°</text>
+          </g>
+          <polygon points="${poly}" fill="rgba(226, 232, 240, 0.45)" stroke="#64748b" stroke-width="2.6" stroke-dasharray="7,5" stroke-linejoin="round"/>
+          <circle cx="${topV.x}" cy="${topV.y}" r="5.5" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+          <circle cx="${botV.x}" cy="${botV.y}" r="5.5" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="3,2"/>
+          <g id="rot-star-group" transform="rotate(${currentAngle}, 200, 200)">
+            <polygon points="${poly}" fill="${starFill}" stroke="${starStroke}" stroke-width="3.8" stroke-linejoin="round"/>
+            <circle cx="${topV.x}" cy="${topV.y}" r="8" fill="#dc2626" stroke="#ffffff" stroke-width="2.2"/>
+            <circle cx="${botV.x}" cy="${botV.y}" r="8" fill="#2563eb" stroke="#ffffff" stroke-width="2.2"/>
+          </g>
+          ${oppositeMatchHTML}
+          <g class="${is180 ? 's6-center-glow' : ''}">
+            ${is180 ? `<circle cx="200" cy="200" r="15" fill="rgba(245, 158, 11, 0.32)"/>` : ''}
+            <circle cx="200" cy="200" r="8" fill="${is180 ? '#f59e0b' : '#1e3a8a'}" stroke="#ffffff" stroke-width="2.5"/>
+          </g>
+          <text x="215" y="206" font-size="19" font-weight="900" fill="#1e3a8a">O</text>
+        `;
+
+        [60, 120, 180, 0].forEach((ang) => {
+          const b = document.getElementById('s6-btn-rot-' + ang);
+          if (b) b.classList.toggle('active', currentAngle === ang);
+        });
+      }
+
+      function animateTo(targetAngle) {
+        cancelAnim();
+        hasInteracted = true;
+        SoundFX.click();
+        const startAngle = currentAngle;
+        const diff = targetAngle - startAngle;
+        if (Math.abs(diff) < 0.5) { currentAngle = targetAngle; render(); applyAngleDOM(currentAngle); return; }
+        render();
+        const duration = Math.min(820, Math.max(400, Math.abs(diff) * 3.6));
+        const startTime = performance.now();
+        function tick(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          const val = startAngle + diff * eased;
+          currentAngle = Math.round(val);
+          applyAngleDOM(val);
+          if (t < 1) { animId = requestAnimationFrame(tick); }
+          else { currentAngle = targetAngle; animId = null; applyAngleDOM(currentAngle); render(); }
+        }
+        animId = requestAnimationFrame(tick);
+      }
+
+      function setAngle(val) {
+        cancelAnim();
+        hasInteracted = true;
+        currentAngle = parseInt(val, 10) || 0;
+        render();
+        applyAngleDOM(currentAngle);
+      }
+
+      function reset() {
+        cancelAnim();
+        currentAngle = 0;
+        hasInteracted = false;
+        const sl = document.getElementById('rot-slider');
+        if (sl) sl.value = 0;
+        const rd = document.getElementById('rot-angle-val');
+        if (rd) rd.textContent = '0°';
+        render();
+      }
+
+      render();
+      return { animateTo, setAngle, reset };
+    })();
+
+    /* =====================================================================
+     * TAB S: GIẢI BÀI (KHÓA BƯỚC CHẶT CHẼ – KHÔNG MỞ TẮT KHI CLICK KHOẢNG TRỐNG)
+     * ===================================================================== */
+    const TabS = (() => {
+      let unlockedCount = 1;
+      let activeInput = null;
+      const stage = document.getElementById('s-solve-stage');
+      const stepCards = stage.querySelectorAll('[data-s-step]');
+      const finalBanner = document.getElementById('s-final-banner');
+
+      const HINTS = [
+        'Gợi ý tư duy: Đếm số cặp đỉnh nhọn đối diện nhau qua tâm O (hoặc bấm gấp thử các trục).',
+        'Gợi ý tư duy: Đếm số cặp góc lõm đối diện nhau qua tâm O (hoặc bấm gấp thử các trục).',
+        'Gợi ý tư duy: Cộng số trục qua đỉnh nhọn và số trục qua góc lõm (3 + 3).',
+        'Gợi ý tư duy: Nửa vòng quay bằng 180°, và hình có tâm đối xứng O.'
+      ];
+
+      function updateVisible() {
+        stepCards.forEach((c, i) => c.classList.toggle('is-shown', i < unlockedCount));
+        finalBanner.classList.toggle('is-shown', unlockedCount > stepCards.length);
+      }
+      updateVisible();
+
+      function normalizeVN(str) {
+        return (str || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+      }
+
+      function isInputValid(inp) {
+        const raw = inp.value.trim();
+        if (!raw) return false;
+        if (inp.dataset.ans) {
+          const num = parseFloat(raw.replace(',', '.'));
+          return Number.isFinite(num) && Math.abs(num - parseFloat(inp.dataset.ans)) < 1e-6;
+        }
+        if (inp.dataset.ansText) {
+          const norm = normalizeVN(raw);
+          return norm === 'co' || norm === 'yes' || norm === '1';
+        }
+        return false;
+      }
+
+      function validateSingleInput(inp, triggerSound = true) {
+        const stepIdx = parseInt(inp.dataset.step, 10);
+        const fbEl = document.getElementById(`s-fb-${stepIdx}`);
+        if (!inp.value.trim()) { inp.classList.remove('is-ok', 'is-err'); return false; }
+
+        if (isInputValid(inp)) {
+          inp.classList.remove('is-err');
+          inp.classList.add('is-ok');
+          if (triggerSound) SoundFX.ok();
+          checkStepCompletion(stepIdx);
+          return true;
+        } else {
+          inp.classList.remove('is-ok');
+          inp.classList.add('is-err');
+          if (triggerSound) SoundFX.err();
+          if (fbEl) { fbEl.className = 'step-fb is-err'; fbEl.textContent = HINTS[stepIdx]; }
+          return false;
+        }
+      }
+
+      function checkStepCompletion(stepIdx) {
+        const card = stepCards[stepIdx];
+        const inputs = Array.from(card.querySelectorAll('.inline-input'));
+        const allOk = inputs.every((i) => i.classList.contains('is-ok'));
+        const fbEl = document.getElementById(`s-fb-${stepIdx}`);
+        card.classList.toggle('is-complete', allOk);
+
+        if (allOk && fbEl) {
+          fbEl.className = 'step-fb is-ok';
+          fbEl.textContent = stepIdx === stepCards.length - 1
+            ? '✓ Chính xác! Em đã hoàn thành toàn bộ bài khám phá!'
+            : '✓ Chính xác! Bước tiếp theo đã tự động mở.';
+
+          if (stepIdx === 0) Group1Demo.revealAll();
+          if (stepIdx === 1) Group2Demo.revealAll();
+          if (stepIdx === 2) FoldDemo.showAllGlow();
+          if (stepIdx === 3) RotDemo.animateTo(180);
+
+          if (unlockedCount === stepIdx + 1) {
+            unlockedCount += 1;
+            setTimeout(() => {
+              updateVisible();
+              if (unlockedCount <= stepCards.length) {
+                const nextCard = stepCards[unlockedCount - 1];
+                nextCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                const ni = nextCard.querySelector('.inline-input');
+                if (ni) ni.focus();
+              } else {
+                finalBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+              }
+            }, 320);
+          }
+        }
+      }
+
+      stage.querySelectorAll('.inline-input').forEach((inp) => {
+        let t = null;
+        inp.addEventListener('focus', () => { activeInput = inp; });
+        inp.addEventListener('blur', () => { if (inp.value.trim()) validateSingleInput(inp, true); });
+        inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); validateSingleInput(inp, true); } });
+        inp.addEventListener('input', () => {
+          inp.classList.remove('is-ok', 'is-err');
+          if (t) clearTimeout(t);
+          t = setTimeout(() => { if (isInputValid(inp)) validateSingleInput(inp, true); }, 320);
+        });
+      });
+
+      document.getElementById('s-keypad').addEventListener('click', (e) => {
+        const btn = e.target.closest('.key-btn');
+        if (!btn) return;
+        if (!activeInput) {
+          const curCard = stepCards[Math.min(unlockedCount - 1, stepCards.length - 1)];
+          activeInput = curCard.querySelector('.inline-input:not(.is-ok)') || curCard.querySelector('.inline-input');
+        }
+        if (!activeInput) return;
+        if (btn.dataset.action === 'backspace') activeInput.value = activeInput.value.slice(0, -1);
+        else if (btn.dataset.action === 'clear') activeInput.value = '';
+        else if (typeof btn.dataset.key === 'string') {
+          if (btn.dataset.key === 'Có' || btn.dataset.key === 'Không') activeInput.value = btn.dataset.key;
+          else activeInput.value += btn.dataset.key;
+        }
+        activeInput.dispatchEvent(new Event('input'));
+        activeInput.focus();
+      });
+
+      return {
+        reset: () => {
+          unlockedCount = 1;
+          updateVisible();
+          stage.querySelectorAll('.inline-input').forEach((i) => { i.value = ''; i.classList.remove('is-ok', 'is-err'); });
+          stepCards.forEach((c, idx) => {
+            c.classList.remove('is-complete');
+            const fb = document.getElementById(`s-fb-${idx}`);
+            if (fb) { fb.className = 'step-fb'; fb.textContent = ''; }
+          });
+          Group1Demo.reset();
+          Group2Demo.reset();
+          FoldDemo.reset();
+          RotDemo.reset();
+          SoundFX.click();
+        },
+        toggleKeypad: () => document.getElementById('s-keypad').classList.toggle('is-open'),
+        openRedo: () => {
+          document.getElementById('s-solve-stage').style.display = 'none';
+          document.getElementById('s-redo-stage').classList.remove('is-hidden');
+          document.getElementById('s-redo-btn').style.display = 'none';
+          document.getElementById('s-keypad-toggle').style.display = 'none';
+          document.getElementById('s-reset-btn').style.display = 'none';
+          document.getElementById('s-back-btn').style.display = 'inline-flex';
+          setTimeout(() => BoardS.resize(), 60);
+        },
+        backToSolve: () => {
+          document.getElementById('s-redo-stage').classList.add('is-hidden');
+          document.getElementById('s-solve-stage').style.display = 'flex';
+          document.getElementById('s-redo-btn').style.display = 'inline-flex';
+          document.getElementById('s-keypad-toggle').style.display = 'inline-flex';
+          document.getElementById('s-reset-btn').style.display = 'inline-flex';
+          document.getElementById('s-back-btn').style.display = 'none';
+        }
+      };
+    })();
+
+    /* =====================================================================
+     * TAB C: KIỂM TRA LẠI & SO SÁNH NGÔI SAO 5 CÁNH VS 6 CÁNH
+     * ===================================================================== */
+    const TabC = (() => {
+      let step = 0;
+      const MAX_STEP = 5;
+      let rot180Active = false;
+
+      const PROMPTS = [
+        'Bước 1: Nhấp chuột để đối chiếu số cánh của hai ngôi sao đều.',
+        'Bước 2: Nhấp chuột để kiểm tra số trục đối xứng (quan sát các trục phát sáng).',
+        'Bước 3: Nhấp chuột để quay cả hai ngôi sao 180° quanh tâm và kiểm tra tâm đối xứng.',
+        'Bước 4: Nhấp chuột để đối chiếu góc quay nhỏ nhất giúp mỗi hình trùng khít.',
+        'Bước 5: Nhấp chuột để mở quy tắc ghi nhớ tổng quát.',
+        '✓ Đã kiểm chứng xong: Ngôi sao 6 cánh đều có 6 trục đối xứng và có tâm đối xứng O.'
+      ];
+
+      function renderStars() {
+        const svg5 = document.getElementById('svg-star5');
+        const svg6 = document.getElementById('svg-star6-comp');
+        if (!svg5 || !svg6) return;
+
+        const pts5 = pointsToPolygonString(getStar5Points(120, 125, 88, 34));
+        const pts6 = pointsToPolygonString(getStarPoints(120, 125, 88, 88 / Math.sqrt(3)));
+
+        let axes5HTML = '';
+        if (step >= 2) {
+          for (let i = 0; i < 5; i++) {
+            const ang = i * 72;
+            const p1 = polarToCartesian(120, 125, 102, ang);
+            const p2 = polarToCartesian(120, 125, 102, ang + 180);
+            axes5HTML += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4" class="s7-axis-glow" style="animation-delay:${(i * 0.16).toFixed(2)}s;"/>`;
+          }
+        }
+
+        let axes6HTML = '';
+        if (step >= 2) {
+          for (let i = 0; i < 6; i++) {
+            const ang = i * 30;
+            const p1 = polarToCartesian(120, 125, 102, ang);
+            const p2 = polarToCartesian(120, 125, 102, ang + 180);
+            const col = i % 2 === 0 ? '#dc2626' : '#0284c7';
+            axes6HTML += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${col}" stroke-width="2.5" stroke-dasharray="6,4" class="s7-axis-glow" style="animation-delay:${(i * 0.14).toFixed(2)}s;"/>`;
+          }
+        }
+
+        const rotDeg = rot180Active ? 180 : 0;
+
+        svg5.innerHTML = `
+          <polygon points="${pts5}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4" stroke-linejoin="round"/>
+          <g class="s7-star-rot-group" transform="rotate(${rotDeg}, 120, 125)">
+            <polygon points="${pts5}" fill="rgba(245, 158, 11, 0.36)" stroke="#d97706" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+          ${axes5HTML}
+          <circle cx="120" cy="125" r="4.5" fill="#1e3a8a" stroke="#fff" stroke-width="1.5"/>
+          <text x="129" y="122" font-size="13" font-weight="800" fill="#1e3a8a">O</text>
+        `;
+
+        svg6.innerHTML = `
+          <polygon points="${pts6}" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4" stroke-linejoin="round"/>
+          <g class="s7-star-rot-group" transform="rotate(${rotDeg}, 120, 125)">
+            <polygon points="${pts6}" fill="${rot180Active ? 'rgba(22, 163, 74, 0.34)' : 'rgba(37, 99, 235, 0.28)'}" stroke="${rot180Active ? '#15803d' : '#2563eb'}" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+          ${axes6HTML}
+          <circle cx="120" cy="125" r="4.5" fill="#1e3a8a" stroke="#fff" stroke-width="1.5"/>
+          <text x="129" y="122" font-size="13" font-weight="800" fill="#1e3a8a">O</text>
+        `;
+      }
+
+      function updateUI() {
+        document.getElementById('s7-question-display').textContent = PROMPTS[step];
+        document.getElementById('s7-star5-title').textContent = step >= 1 ? 'Ngôi sao 5 cánh đều (5 cánh)' : 'Ngôi sao đều thứ nhất';
+        document.getElementById('s7-star6-title').textContent = step >= 1 ? 'Ngôi sao 6 cánh đều (6 cánh)' : 'Ngôi sao đều thứ hai';
+
+        document.getElementById('s7-star5-sub').textContent = step >= 3
+          ? (rot180Active ? 'Quay 180°: Không trùng khít!' : 'Số cánh lẻ (5)')
+          : '';
+        document.getElementById('s7-star6-sub').textContent = step >= 3
+          ? (rot180Active ? 'Quay 180°: Trùng khít hoàn toàn!' : 'Số cánh chẵn (6)')
+          : '';
+
+        document.getElementById('s7-cell-axes-5').innerHTML = step >= 2
+          ? '<strong style="color:#B45309;">5 trục đối xứng</strong>'
+          : '<span class="s7-cell-placeholder">•••</span>';
+        document.getElementById('s7-cell-axes-6').innerHTML = step >= 2
+          ? '<strong style="color:#15803D;">6 trục đối xứng</strong>'
+          : '<span class="s7-cell-placeholder">•••</span>';
+
+        document.getElementById('s7-cell-center-5').innerHTML = step >= 3
+          ? '<strong style="color:#BE123C;">Không có</strong>'
+          : '<span class="s7-cell-placeholder">•••</span>';
+        document.getElementById('s7-cell-center-6').innerHTML = step >= 3
+          ? '<strong style="color:#15803D;">Có (Tâm O)</strong>'
+          : '<span class="s7-cell-placeholder">•••</span>';
+
+        document.getElementById('s7-cell-angle-5').innerHTML = step >= 4
+          ? '<span style="font-family:\'STIX Two Text\',serif; font-weight:700;">360° : 5 = 72°</span>'
+          : '<span class="s7-cell-placeholder">•••</span>';
+        document.getElementById('s7-cell-angle-6').innerHTML = step >= 4
+          ? '<span style="font-family:\'STIX Two Text\',serif; font-weight:700;">360° : 6 = 60°</span>'
+          : '<span class="s7-cell-placeholder">•••</span>';
+
+        const rotBtn = document.getElementById('s7-inline-rot-btn');
+        rotBtn.style.display = step >= 3 ? 'inline-flex' : 'none';
+        rotBtn.textContent = rot180Active ? '⏮ Về góc 0°' : '🔄 Quay lại 180°';
+
+        document.getElementById('s7-tip-box').classList.toggle('visible', step >= 5);
+        renderStars();
+      }
+
+      updateUI();
+
+      return {
+        nextStep: () => {
+          if (step < MAX_STEP) {
+            step += 1;
+            if (step === 3) rot180Active = true;
+            SoundFX.click();
+            updateUI();
+          }
+        },
+        triggerRot180: (e) => {
+          if (e) e.stopPropagation();
+          rot180Active = !rot180Active;
+          SoundFX.click();
+          updateUI();
+        },
+        reset: () => { step = 0; rot180Active = false; updateUI(); },
+        revealAll: () => { step = MAX_STEP; rot180Active = true; SoundFX.click(); updateUI(); }
+      };
+    })();
+
+    /* =====================================================================
+     * TAB R: ÔN TẬP TUẦN TỰ – MỖI LẦN CHỈ HIỆN 1 THẺ / 1 CÂU HỎI,
+     * TRẢ LỜI XONG NHẤP CHUỘT LÀ MẤT ĐI (KHÔNG RỐI BỐ CỤC)
+     * ===================================================================== */
+    const TabR = (() => {
+      const ITEMS = [
+        {
+          type: 'summary',
+          tag: 'Tóm tắt 1 • Trục đối xứng',
+          title: 'Hình ngôi sao 6 cánh đều có 6 trục đối xứng',
+          body: 'Gồm 3 trục đi qua các cặp đỉnh nhọn đối diện và 3 trục đi qua các cặp góc lõm đối diện (tất cả đều đi qua tâm O).'
+        },
+        {
+          type: 'summary',
+          tag: 'Tóm tắt 2 • Tâm đối xứng',
+          title: 'Hình ngôi sao 6 cánh đều có tâm đối xứng O',
+          body: 'Khi quay hình ngôi sao 6 cánh đều quanh tâm O một góc 180° (nửa vòng), hình mới trùng khít hoàn toàn với hình ban đầu.'
+        },
+        {
+          type: 'ccq',
+          tag: 'Câu hỏi nhanh 1',
+          q: 'Ngôi sao 8 cánh đều có bao nhiêu trục đối xứng và có tâm đối xứng không?',
+          ans: 'Có <strong>8 trục đối xứng</strong> (vì có 8 cánh) và <strong>CÓ tâm đối xứng</strong> (vì 8 là số chẵn).'
+        },
+        {
+          type: 'ccq',
+          tag: 'Câu hỏi nhanh 2',
+          q: 'Vì sao ngôi sao 5 cánh đều lại KHÔNG có tâm đối xứng?',
+          ans: 'Vì 5 là số lẻ: khi quay 180° quanh tâm <span class="math-var">O</span>, đỉnh nhọn hướng lên trên quay xuống vị trí góc lõm nên không trùng khít.'
+        },
+        {
+          type: 'quiz',
+          tag: 'Luyện tập 1 / 4',
+          q: 'Ngôi sao 6 cánh đều có tất cả bao nhiêu trục đối xứng?',
+          opts: ['3 trục đối xứng', '4 trục đối xứng', '6 trục đối xứng', '12 trục đối xứng'],
+          ans: 2,
+          exp: 'Chính xác! Có 3 trục qua cặp đỉnh nhọn đối diện và 3 trục qua cặp góc lõm đối diện (3 + 3 = 6 trục).',
+          mode: 'axes6'
+        },
+        {
+          type: 'quiz',
+          tag: 'Luyện tập 2 / 4',
+          q: 'Khi quay ngôi sao 6 cánh đều quanh tâm O một góc bao nhiêu độ thì hình mới trùng khít với hình ban đầu?',
+          opts: ['45°', '90°', '180°', '270°'],
+          ans: 2,
+          exp: 'Đúng rồi! Quay 180° quanh tâm O thì ngôi sao 6 cánh trùng khít với chính nó.',
+          mode: 'centerO'
+        },
+        {
+          type: 'quiz',
+          tag: 'Luyện tập 3 / 4',
+          q: 'Hình nào dưới đây vừa có trục đối xứng, vừa có tâm đối xứng?',
+          opts: ['Ngôi sao 5 cánh đều', 'Ngôi sao 6 cánh đều', 'Tam giác đều', 'Ngũ giác đều'],
+          ans: 1,
+          exp: 'Tuyệt vời! Ngôi sao 6 cánh đều có số cánh chẵn (6) nên có cả 6 trục đối xứng và 1 tâm đối xứng O.',
+          mode: 'both'
+        },
+        {
+          type: 'quiz',
+          tag: 'Luyện tập 4 / 4',
+          q: 'Ngôi sao 8 cánh đều có bao nhiêu trục đối xứng và có tâm đối xứng không?',
+          opts: ['8 trục, không có tâm', '4 trục, có tâm đối xứng', '8 trục, có tâm đối xứng', '16 trục, có tâm đối xứng'],
+          ans: 2,
+          exp: 'Xuất sắc! Ngôi sao đều 8 cánh có 8 trục đối xứng và vì 8 là số chẵn nên có tâm đối xứng.',
+          mode: 'star8'
+        }
+      ];
+
+      let idx = 0;
+      let revealed = false;
+      let quizScore = 0;
+      let busy = false;
+
+      const stage = document.getElementById('r-single-stage');
+      const card = document.getElementById('r-focus-card');
+      const pill = document.getElementById('r-progress-pill');
+      const scorePill = document.getElementById('r-score-pill');
+      const dotsWrap = document.getElementById('r-dots');
+
+      dotsWrap.innerHTML = ITEMS.map((_, i) => `<span class="u-dot ${i === 0 ? 'is-active' : ''}"></span>`).join('');
+      const dots = dotsWrap.querySelectorAll('.u-dot');
+
+      function getQuizVisualSVG(mode) {
+        const poly6 = pointsToPolygonString(getStarPoints());
+        if (mode === 'axes6') {
+          let lines = '';
+          for (let i = 0; i < 6; i++) {
+            const p1 = polarToCartesian(CX, CY, 175, i * 30);
+            const p2 = polarToCartesian(CX, CY, 175, i * 30 + 180);
+            lines += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="${i % 2 === 0 ? '#dc2626' : '#0284c7'}" stroke-width="3" stroke-dasharray="8,5"/>`;
+          }
+          return `<polygon points="${poly6}" fill="rgba(251,191,36,0.4)" stroke="#d97706" stroke-width="3.5"/>${lines}<circle cx="200" cy="200" r="6" fill="#1e3a8a"/>`;
+        } else if (mode === 'centerO' || mode === 'both') {
+          return `
+            <polygon points="${poly6}" fill="rgba(22,163,74,0.3)" stroke="#15803d" stroke-width="3.5"/>
+            <circle cx="200" cy="200" r="16" fill="rgba(245,158,11,0.3)" class="s6-center-glow"/>
+            <circle cx="200" cy="200" r="8" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+            <text x="215" y="206" font-size="18" font-weight="900" fill="#1e3a8a">O</text>
+          `;
+        } else {
+          const pts8 = [];
+          for (let i = 0; i < 16; i++) {
+            pts8.push(polarToCartesian(200, 200, i % 2 === 0 ? 150 : 75, i * 22.5));
+          }
+          return `<polygon points="${pointsToPolygonString(pts8)}" fill="rgba(37,99,235,0.28)" stroke="#1d4ed8" stroke-width="3.5"/><circle cx="200" cy="200" r="7" fill="#f59e0b"/>`;
+        }
+      }
+
+      function render() {
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === idx));
+
+        if (idx >= ITEMS.length) {
+          pill.textContent = 'Hoàn tất ôn tập';
+          scorePill.style.display = 'inline-block';
+          scorePill.textContent = `Điểm trắc nghiệm: ${quizScore} / 4`;
+          card.classList.remove('is-leaving');
+          void card.offsetWidth;
+          card.innerHTML = `
+            <span class="r-card-tag">Hoàn thành phần ôn tập</span>
+            <div class="r-card-title">Tuyệt vời! Em đã nắm vững tính đối xứng của ngôi sao 6 cánh đều.</div>
+            <div class="r-card-body">Điểm luyện tập nhanh: <strong>${quizScore} / 4 câu đúng</strong></div>
+            <div style="margin-top:22px;">
+              <button type="button" class="btn-primary" onclick="event.stopPropagation(); TabR.reset();">↺ Ôn tập lại từ đầu</button>
+            </div>
+          `;
+          return;
+        }
+
+        const item = ITEMS[idx];
+        pill.textContent = `Thẻ ${idx + 1} / ${ITEMS.length}`;
+        scorePill.style.display = item.type === 'quiz' ? 'inline-block' : 'none';
+        scorePill.textContent = `Điểm: ${quizScore} / 4`;
+
+        card.classList.remove('is-leaving');
+        void card.offsetWidth;
+
+        if (item.type === 'summary') {
+          card.innerHTML = `
+            <span class="r-card-tag">${item.tag}</span>
+            <div class="r-card-title">${item.title}</div>
+            <div class="r-card-body">${item.body}</div>
+          `;
+        } else if (item.type === 'ccq') {
+          card.innerHTML = `
+            <span class="r-card-tag is-quiz">${item.tag}</span>
+            <div class="r-card-title">${item.q}</div>
+            <div class="r-ccq-ans ${revealed ? 'is-shown' : ''}" id="r-ccq-ans">${item.ans}</div>
+          `;
+        } else if (item.type === 'quiz') {
+          const letters = ['A', 'B', 'C', 'D'];
+          card.innerHTML = `
+            <div class="r-quiz-split">
+              <div>
+                <span class="r-card-tag is-quiz">${item.tag}</span>
+                <div class="r-card-title" style="font-size:clamp(20px, 2.2vw, 26px);">${item.q}</div>
+                <div class="quiz-options" id="r-quiz-opts">
+                  ${item.opts.map((opt, i) => `
+                    <button type="button" class="quiz-opt" onclick="event.stopPropagation(); TabR.pickQuiz(${i})">
+                      <span class="badge-letter">${letters[i]}</span>
+                      <span>${opt}</span>
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="r-quiz-feedback" id="r-quiz-fb"></div>
+              </div>
+              <div class="svg-stage-box" style="min-height:250px;">
+                <svg viewBox="0 0 400 400" width="230" height="230">${getQuizVisualSVG(item.mode)}</svg>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      function transitionNext() {
+        if (busy) return;
+        busy = true;
+        SoundFX.click();
+        card.classList.add('is-leaving');
+        setTimeout(() => {
+          idx += 1;
+          revealed = false;
+          busy = false;
+          render();
+        }, 210);
+      }
+
+      function advance() {
+        if (busy || idx >= ITEMS.length) return;
+        const item = ITEMS[idx];
+        if (item.type === 'summary') {
+          transitionNext();
+        } else if (item.type === 'ccq') {
+          if (!revealed) {
+            revealed = true;
+            SoundFX.ok();
+            const ansEl = document.getElementById('r-ccq-ans');
+            if (ansEl) ansEl.classList.add('is-shown');
+          } else {
+            transitionNext();
+          }
+        } else if (item.type === 'quiz') {
+          if (revealed) {
+            transitionNext();
+          }
+        }
+      }
+
+      function pickQuiz(choice) {
+        if (busy || idx >= ITEMS.length) return;
+        const item = ITEMS[idx];
+        if (item.type !== 'quiz' || revealed) return;
+        revealed = true;
+
+        const btns = document.querySelectorAll('#r-quiz-opts .quiz-opt');
+        btns.forEach((b, i) => {
+          b.disabled = true;
+          if (i === item.ans) b.classList.add('correct');
+          else if (i === choice) b.classList.add('wrong');
+        });
+
+        const fb = document.getElementById('r-quiz-fb');
+        if (choice === item.ans) {
+          quizScore += 1;
+          SoundFX.ok();
+          fb.className = 'r-quiz-feedback is-ok';
+          fb.textContent = '✓ ' + item.exp;
+        } else {
+          SoundFX.err();
+          fb.className = 'r-quiz-feedback is-err';
+          fb.textContent = '✕ Chưa chính xác. ' + item.exp;
+        }
+        scorePill.textContent = `Điểm: ${quizScore} / 4`;
+      }
+
+      function reset() {
+        idx = 0;
+        revealed = false;
+        quizScore = 0;
+        busy = false;
+        render();
+      }
+
+      render();
+      return { advance, pickQuiz, reset };
+    })();
+
+    /* =====================================================================
+     * LESSON APP CONTROLLER
+     * ===================================================================== */
+    const LessonApp = (() => {
+      function switchTab(key) {
+        document.querySelectorAll('.udscr-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === key));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('is-active', p.id === `panel-${key}`));
+        SoundFX.click();
+        SidebarDock.close();
+        if (key === 'U') setTimeout(() => BoardU.resize(), 60);
+        if (key === 'S') setTimeout(() => BoardS.resize(), 60);
+      }
+      return {
+        switchTab,
+        toggleSound: () => { const on = SoundFX.toggle(); document.getElementById('sound-btn').textContent = on ? '🔊 Âm' : '🔇 Tắt'; },
+        toggleFullscreen: () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); else document.exitFullscreen?.().catch(() => {}); }
+      };
+    })();
+  </script>
+</body>
+</html>
