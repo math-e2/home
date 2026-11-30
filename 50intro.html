@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>SPARKLE – Đấu trường não nhanh: Giải mã x</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=STIX+Two+Text:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --fern-bg: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bgG%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2272%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231D3822%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%230E2013%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23061009%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh1%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220.28%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh2%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220.22%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafL%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234A7A3A%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23284A24%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23142914%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafBright%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2376A84C%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%233B642D%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231B3418%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3Cg%20id%3D%22frond%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-12%20420%2C-4%22%20stroke%3D%22%235A8A40%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafL%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%22-22%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2045%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2045%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%22%20cy%3D%22-26%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%28-36%2095%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%22%20cy%3D%2224%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%2836%2095%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%22-28%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-34%20150%20-28%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%2225%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2834%20150%2025%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%22-26%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%28-32%20205%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%2224%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%2832%20205%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%22-23%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%28-30%20258%20-23%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%2830%20258%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%22-19%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%28-28%20308%20-19%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%2216%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%2828%20308%2016%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%22-14%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-25%20352%20-14%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%2211%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%2825%20352%2011%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%22-8%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20390%20-8%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%226%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20390%206%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cg%20id%3D%22frondBright%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-10%20410%2C-2%22%20stroke%3D%22%2389BA5A%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafBright%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%22-22%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2050%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%2220%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2050%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%22-26%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-35%20105%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2835%20105%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%22-27%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-33%20165%20-27%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2833%20165%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%22-24%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-30%20222%20-24%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%2221%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2830%20222%2021%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%22-20%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%28-28%20275%20-20%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%2217%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%2828%20275%2017%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%22-15%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-24%20325%20-15%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%2212%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%2824%20325%2012%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%22-10%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20368%20-10%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%228%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20368%208%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cfilter%20id%3D%22softBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22/%3E%3C/filter%3E%0A%20%20%20%20%3Cfilter%20id%3D%22midBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%222.5%22/%3E%3C/filter%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22url%28%23bgG%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22220%22%20r%3D%22240%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%221260%22%20cy%3D%22760%22%20r%3D%22300%22%20fill%3D%22url%28%23bokeh2%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22880%22%20cy%3D%22340%22%20r%3D%22260%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Cg%20filter%3D%22url%28%23softBlur%29%22%20opacity%3D%220.65%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-40%2C140%29%20rotate%2822%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281640%2C80%29%20rotate%28148%29%20scale%281.75%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281620%2C880%29%20rotate%28205%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-60%2C860%29%20rotate%28-28%29%20scale%281.7%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28560%2C-30%29%20rotate%2868%29%20scale%281.45%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28980%2C1040%29%20rotate%28-112%29%20scale%281.55%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20filter%3D%22url%28%23midBlur%29%22%20opacity%3D%220.82%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C360%29%20rotate%28-14%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281630%2C380%29%20rotate%28196%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28180%2C980%29%20rotate%28-52%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281320%2C960%29%20rotate%28-132%29%20scale%281.35%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20opacity%3D%220.92%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-20%2C-20%29%20rotate%2836%29%20scale%281.25%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C-10%29%20rotate%28142%29%20scale%281.22%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C1010%29%20rotate%28-38%29%20scale%281.28%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C1010%29%20rotate%28-146%29%20scale%281.25%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22rgba%286%2C16%2C9%2C0.28%29%22/%3E%0A%3C/svg%3E");
+ --darkglass:linear-gradient(155deg,rgba(18,34,21,.86),rgba(10,22,13,.94));
+ --lemon:#E3DE62;--green:#1B5E20;--green-dark:#134618;
+ --ink:#0B1215;--muted:#475569;--milky:rgba(255,255,255,.94);
+ --line:rgba(15,35,20,.16);--ok:#DCFCE7;--okink:#14532D;
+ --bad:#FFE4E6;--badink:#9F1239;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;min-height:100dvh;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));font-family:'Be Vietnam Pro',-apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink);background:#08140C;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:#08140C var(--fern-bg) center/cover no-repeat;transform:translateZ(0)}
+button{font:inherit;touch-action:manipulation;cursor:pointer}
+.shell{width:min(1200px,100%);margin:auto;display:grid;gap:16px}
+.glass{background:var(--darkglass);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:22px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 16px 36px #0005}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{background:var(--lemon);color:#142618;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;letter-spacing:.03em}
+.brand-title{font-weight:800;font-size:clamp(16px,2vw,21px)}
+.stats{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.stat{border:1px solid #e3de6280;background:#0a160da8;color:#e7e9d2;border-radius:13px;padding:9px 13px;font-weight:700;font-size:14px}
+.stat strong{color:var(--lemon);font-size:17px}
+.sound{min-height:42px;border:1px solid #ffffff55;background:#ffffff18;color:white;border-radius:12px;padding:8px 13px;font-weight:700}
+.progress{padding:12px 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pstep{min-height:42px;display:grid;place-items:center;border:1px solid #ffffff30;background:#ffffff12;color:#d5e2cf;border-radius:12px;font-size:13px;font-weight:800}
+.pstep.active{background:#e3de6230;border-color:var(--lemon);color:#fff}
+.pstep.done{background:#22c55e30;border-color:#4ade80;color:#dcfce7}
+.main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);gap:16px}
+.card{background:var(--milky);border:1px solid #ffffffef;border-radius:24px;box-shadow:0 18px 40px #06100955;padding:clamp(18px,3vw,30px);min-width:0}
+.play-card{display:flex;flex-direction:column;gap:20px}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--green-dark);font-size:14px;font-weight:800;background:#e8f5e9;border-radius:999px;padding:8px 13px;width:max-content;max-width:100%}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.2;margin:0;color:#102116}
+.intro{font-size:clamp(15px,2vw,18px);line-height:1.6;color:#334155;margin:0}
+.question-wrap{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:clamp(18px,3vw,28px);display:grid;gap:14px;text-align:center}
+.q-label{color:var(--green-dark);font-size:14px;font-weight:800;letter-spacing:.05em}
+.question{font-family:'STIX Two Text','Cambria Math',Georgia,serif;font-size:clamp(34px,5.2vw,54px);font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.question sup{font-size:.58em;vertical-align:super;line-height:0;position:relative;top:-.1em}
+.prompt{font-size:clamp(16px,2vw,19px);font-weight:700;color:#263238}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice{min-height:62px;border:2px solid #cbd5e1;border-radius:16px;background:#fff;color:#17212b;font-size:clamp(19px,2.5vw,24px);font-weight:800;padding:12px;transition:.15s}
+.choice:active{transform:scale(.98)}
+.choice:disabled{cursor:default;opacity:1}
+.choice.correct{background:var(--ok);border-color:#22a05a;color:var(--okink)}
+.choice.wrong{background:var(--bad);border-color:#fb7185;color:var(--badink)}
+.feedback{min-height:52px;border-radius:14px;padding:12px 15px;background:#f1f5f9;color:#334155;font-weight:700;line-height:1.5;display:flex;align-items:center}
+.feedback.good{background:var(--ok);color:var(--okink)}
+.feedback.nope{background:var(--bad);color:var(--badink)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.primary{flex:1;min-height:54px;border:0;border-radius:15px;background:linear-gradient(135deg,#2e6f30,#1f5123);color:#fff;font-size:16px;font-weight:800;padding:13px 18px;box-shadow:0 8px 18px #13461844}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.side{display:flex;flex-direction:column;gap:16px}
+.side h2{font-size:20px;margin:0 0 8px;color:#102116}
+.side p{margin:0;color:#334155;line-height:1.6}
+.rule-list{display:grid;gap:12px;margin-top:14px}
+.rule{display:flex;gap:11px;align-items:flex-start;font-weight:600;line-height:1.45;color:#263238}
+.rule b{flex:0 0 30px;height:30px;display:grid;place-items:center;background:#e8f5e9;color:var(--green-dark);border-radius:9px}
+.timerbar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.timerfill{height:100%;width:100%;background:linear-gradient(90deg,#65a30d,#eab308);border-radius:99px;transition:width .25s linear}
+.timerrow{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;color:#334155}
+.timerrow strong{font-size:20px;color:var(--green-dark);font-variant-numeric:tabular-nums}
+.hidden{display:none!important}
+.result{text-align:center;display:grid;justify-items:center;gap:14px}
+.trophy{font-size:62px}
+.scorebig{font-size:clamp(48px,8vw,76px);font-weight:800;color:var(--green-dark);line-height:1}
+.scorelabel{font-weight:800;color:#475569}
+.resultline{font-size:18px;line-height:1.6;color:#334155;max-width:680px}
+.review{width:100%;display:grid;gap:8px;text-align:left}
+.review-item{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-weight:700}
+@media(max-width:960px){.main{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.progress{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:600px){body{padding:10px}.top{padding:12px}.side{grid-template-columns:1fr}.answers{gap:9px}.choice{min-height:58px}.progress{gap:5px;padding:9px}.pstep{font-size:11px;min-height:38px}.card{border-radius:19px}}
+@media(orientation:landscape) and (max-height:650px){.main{grid-template-columns:minmax(0,1.2fr) minmax(250px,.8fr)}.card{padding:16px}.play-card{gap:12px}.question-wrap{padding:12px}.question{font-size:clamp(30px,4vw,42px)}}
+
+.home-screen{min-height:min(690px,calc(100dvh - 130px));display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:clamp(24px,5vw,58px);background:rgba(255,255,255,.96);color:var(--ink)}
+.home-visual{font-size:clamp(58px,9vw,92px);line-height:1;filter:drop-shadow(0 10px 12px #1b5e2030);animation:brainFloat 2.4s ease-in-out infinite}
+@keyframes brainFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.home-title{font-size:clamp(30px,5vw,54px);font-weight:800;letter-spacing:.015em;color:#153b1b;line-height:1.14}
+.home-subtitle{font-size:clamp(15px,2.2vw,21px);font-weight:800;color:#b45309;letter-spacing:.08em;margin:0}
+.home-desc{max-width:760px;font-size:clamp(15px,2vw,19px);line-height:1.7;color:#334155;margin:0}
+.home-facts{display:grid;grid-template-columns:repeat(3,minmax(100px,150px));gap:12px;width:min(100%,500px);margin:4px 0}
+.home-facts>div{background:#edf7ee;border:1px solid #cfe8d1;border-radius:16px;padding:13px 10px;display:grid;gap:3px}
+.home-facts strong{font-size:clamp(25px,3vw,34px);color:#1b5e20}
+.home-facts span{font-size:13px;font-weight:700;color:#475569}
+.home-ready{font-size:clamp(18px,2.5vw,23px);font-weight:800;color:#173e1c}
+.home-start{width:min(440px,100%);min-height:64px;font-size:clamp(17px,2vw,21px);letter-spacing:.02em;background:linear-gradient(135deg,#f97316,#ea580c);box-shadow:0 10px 24px #ea580c45}
+.home-note{font-size:13px;color:#64748b;font-weight:600;margin:0}
+@media(max-width:600px){.home-screen{min-height:calc(100dvh - 130px);gap:14px;padding:24px 17px}.home-facts{gap:7px}.home-facts>div{padding:11px 6px}.home-facts span{font-size:11px}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="glass top">
+    <div class="brand"><span class="pill">SPARKLE • WARM-UP</span><span class="brand-title">KHỞI ĐỘNG ĐẦU GIỜ – GIẢI MÃ x</span></div>
+    <div class="stats">
+      <div class="stat">Điểm: <strong id="score">0</strong>/10</div>
+      <div class="stat">Chuỗi đúng: <strong id="streak">0</strong> 🔥</div>
+      <button class="sound" id="soundBtn" type="button">🔊 Âm thanh: Bật</button>
+    </div>
+  </header>
+
+  <section class="card home-screen" id="homeScreen">
+    <div class="home-visual">🧠⚡</div>
+    <div class="kicker"></div>
+    <h1 class="home-title">KHỞI ĐỘNG ĐẦU GIỜ</h1>
+    <div class="home-facts">
+      <div><strong>05</strong><span>Thử thách</span></div>
+      <div><strong>15s</strong><span>Mỗi câu</span></div>
+      <div><strong>10</strong><span>Điểm tối đa</span></div>
+    </div>
+    <div class="home-ready">🌟 Em đã sẵn sàng chưa?</div>
+    <button class="primary home-start" id="startBtn" type="button">SẴN SÀNG – BẮT ĐẦU! 🚀</button>
+  </section>
+
+  <nav class="glass progress hidden" id="progress" aria-label="Tiến độ trò chơi"></nav>
+
+  <main class="main hidden" id="game">
+    <section class="card play-card">
+      <div class="kicker" id="roundTag">⚡ VÒNG 1 / 5 • KHỞI ĐỘNG</div>
+      <div>
+        <h1>Đánh thức bộ não!</h1>
+        
+      </div>
+      <div class="timerrow"><span>⏱ Thời gian còn lại</span><strong id="time">15 giây</strong></div>
+      <div class="timerbar"><div class="timerfill" id="timerFill"></div></div>
+      <div class="question-wrap">
+        <div class="q-label" id="qLabel">THỬ THÁCH 1</div>
+        <div class="question" id="question">5<sup>3</sup> : 5 = ?</div>
+        <div class="prompt" id="prompt">Tính nhanh giá trị biểu thức.</div>
+      </div>
+      <div class="answers" id="answers"></div>
+      <div class="feedback" id="feedback" aria-live="polite">Chọn một đáp án để ghi điểm nhé!</div>
+      <div class="actions"><button class="primary" id="nextBtn" disabled type="button">Câu tiếp theo →</button></div>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <h2>🧠 Luật chơi</h2>
+        <div class="rule-list">
+          <div class="rule"><b>1</b><span>5 thử thách ngắn về lũy thừa, thứ tự thực hiện phép tính và tìm x.</span></div>
+          <div class="rule"><b>2</b><span>Mỗi câu có 15 giây. Chọn một đáp án duy nhất.</span></div>
+          <div class="rule"><b>3</b><span>Trả lời đúng được 2 điểm; trả lời sai hoặc hết giờ được 0 điểm.</span></div>
+          <div class="rule"><b>4</b><span>Cố gắng tạo chuỗi trả lời đúng liên tiếp để trở thành “Siêu não Toán học”.</span></div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <section class="card result hidden" id="result">
+    <div class="trophy" id="trophy">🏆</div>
+    <div class="kicker">HOÀN THÀNH KHỞI ĐỘNG</div>
+    <h1 id="resultTitle">Siêu não Toán học!</h1>
+    <div class="scorebig"><span id="finalScore">0</span><span style="font-size:25px">/10</span></div>
+    <div class="scorelabel">ĐIỂM KHỞI ĐỘNG</div>
+    <p class="resultline" id="resultLine"></p>
+    <div class="review" id="review"></div>
+    <button class="primary" id="restartBtn" type="button" style="max-width:320px">🔁 Chơi lại</button>
+  </section>
+</div>
+<script>
+'use strict';
+const rounds = [
+ {q:'5<sup>3</sup> : 5 = ?',p:'Áp dụng quy tắc chia hai lũy thừa cùng cơ số.',a:['5','25','125','625'],correct:1,explain:'5³ : 5 = 5³ : 5¹ = 5² = 25.'},
+ {q:'12 − 3<sup>2</sup> = ?',p:'Nhớ thực hiện lũy thừa trước phép trừ.',a:['9','3','81','27'],correct:1,explain:'3² = 9, sau đó 12 − 9 = 3.'},
+ {q:'150 : 6 = ?',p:'Tính nhẩm phép chia để tìm số còn thiếu.',a:['15','20','25','30'],correct:2,explain:'150 : 6 = 25.'},
+ {q:'25 − (x − 3) = 25. Giá trị x là?',p:'Tìm x bằng cách suy nghĩ ngược từ trong ngoặc.',a:['−3','0','3','6'],correct:2,explain:'25 − (x − 3) = 25 nên x − 3 = 0, suy ra x = 3.'},
+ {q:'500 − 100 = 20 · (x − 2). x = ?',p:'Rút gọn vế trái rồi chia hai vế cho 20.',a:['20','22','25','27'],correct:1,explain:'400 = 20(x − 2), suy ra x − 2 = 20 và x = 22.'}
+];
+let index=0, score=0, streak=0, answered=false, remaining=15, timer=null, soundOn=true, history=[];
+const $=id=>document.getElementById(id);
+function renderProgress(){
+ $('progress').innerHTML=rounds.map((_,i)=>`<div class="pstep ${i<index?'done':i===index?'active':''}">${i<index?'✓':`VÒNG ${i+1}`}</div>`).join('');
+}
+function tone(freq=660,dur=.12){
+ if(!soundOn)return;
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!window._sparkCtx)window._sparkCtx=new C();const c=window._sparkCtx;const o=c.createOscillator(),g=c.createGain();o.frequency.value=freq;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur)}catch(e){}
+}
+function startTimer(){
+ clearInterval(timer);remaining=15;updateTimer();
+ timer=setInterval(()=>{remaining--;updateTimer();if(remaining<=0){clearInterval(timer);if(!answered)timeUp()}},1000);
+}
+function updateTimer(){$('time').textContent=remaining+' giây';$('timerFill').style.width=(remaining/15*100)+'%';$('timerFill').style.background=remaining<=5?'#e11d48':'linear-gradient(90deg,#65a30d,#eab308)'}
+function loadRound(){
+ answered=false;renderProgress();const r=rounds[index];
+ $('roundTag').textContent=`⚡ VÒNG ${index+1} / ${rounds.length} • KHỞI ĐỘNG`;
+ $('qLabel').textContent=`THỬ THÁCH ${index+1}`;
+ $('question').innerHTML=r.q;$('prompt').textContent=r.p;
+ $('feedback').className='feedback';$('feedback').textContent='Chọn một đáp án để ghi điểm nhé!';
+ $('nextBtn').disabled=true;$('nextBtn').textContent=index===rounds.length-1?'Xem kết quả 🏁':'Câu tiếp theo →';
+ $('answers').innerHTML=r.a.map((a,i)=>`<button type="button" class="choice" data-i="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join('');
+ $('answers').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>choose(Number(b.dataset.i))));
+ startTimer();
+}
+function choose(i){
+ if(answered)return;answered=true;clearInterval(timer);
+ const r=rounds[index],correct=i===r.correct;
+ $('answers').querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(j===r.correct)b.classList.add('correct');if(j===i&&!correct)b.classList.add('wrong')});
+ if(correct){score+=2;streak++;tone(820,.18);$('feedback').className='feedback good';$('feedback').textContent='Chính xác! '+r.explain}
+ else{streak=0;tone(180,.22);$('feedback').className='feedback nope';$('feedback').textContent='Chưa chính xác. '+r.explain}
+ history.push({q:r.q,choice:r.a[i],correct:r.a[r.correct],ok:correct});
+ $('score').textContent=score;$('streak').textContent=streak;$('nextBtn').disabled=false;
+}
+function timeUp(){
+ answered=true;streak=0;const r=rounds[index];
+ $('answers').querySelectorAll('button').forEach((b,j)=>{b.disabled=true;if(j===r.correct)b.classList.add('correct')});
+ $('feedback').className='feedback nope';$('feedback').textContent='Hết giờ mất rồi! '+r.explain;
+ history.push({q:r.q,choice:'Hết giờ',correct:r.a[r.correct],ok:false});
+ $('streak').textContent=streak;$('nextBtn').disabled=false;
+}
+function next(){
+ if(!answered)return;
+ if(index<rounds.length-1){index++;loadRound()}else finish();
+}
+function finish(){
+ clearInterval(timer);$('game').classList.add('hidden');$('progress').classList.add('hidden');$('result').classList.remove('hidden');
+ $('finalScore').textContent=score;
+ let title='Cố lên, lần sau nhanh hơn nhé!',trophy='🧠',line='Em đã hoàn thành 5 thử thách. Hãy xem lại những phép tính cần luyện thêm.';
+ if(score>=8){title='Siêu não Toán học!';trophy='🏆';line='Tuyệt vời! Em đã khởi động tư duy rất nhanh và chính xác.'}
+ else if(score>=6){title='Chiến binh tư duy!';trophy='🥇';line='Rất khá! Em đã nắm được nhiều quy tắc quan trọng.'}
+ else if(score>=4){title='Nhà thám hiểm Toán học!';trophy='🚀';line='Em đã có khởi đầu tốt. Hãy chú ý thứ tự thực hiện phép tính nhé.'}
+ $('resultTitle').textContent=title;$('trophy').textContent=trophy;$('resultLine').textContent=line;
+ $('review').innerHTML=history.map((h,i)=>`<div class="review-item"><span>Câu ${i+1}: ${h.ok?'✓ Đúng':'✗ Chưa đúng'}</span><span>${h.correct}</span></div>`).join('');
+ try{parent.postMessage({type:'SPARKLE_COMPLETE',score:score,summary:{activity:'Warm-up – Đấu trường não nhanh: Giải mã x',correct:history.filter(h=>h.ok).length,total:5}},'*')}catch(e){}
+}
+$('nextBtn').addEventListener('click',next);
+function beginGame(){
+ index=0;score=0;streak=0;history=[];clearInterval(timer);
+ $('score').textContent='0';$('streak').textContent='0';
+ $('homeScreen').classList.add('hidden');
+ $('result').classList.add('hidden');
+ $('game').classList.remove('hidden');
+ $('progress').classList.remove('hidden');
+ loadRound();
+}
+$('startBtn').addEventListener('click',beginGame);
+$('restartBtn').addEventListener('click',beginGame);
+$('soundBtn').addEventListener('click',()=>{soundOn=!soundOn;$('soundBtn').textContent=soundOn?'🔊 Âm thanh: Bật':'🔇 Âm thanh: Tắt'});
+</script>
+</body>
+</html>
