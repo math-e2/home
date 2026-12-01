@@ -1122,6 +1122,16 @@
         </div>
       </div>
 
+      <div style="width:100%; background:#F8FAFC; border:1.5px solid #CBD5E1; border-radius:16px; padding:14px 16px; text-align:left; display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:13.5px; font-weight:800; color:#134618;">☁️ Cấu hình lưu tự động về Google Drive (Google Apps Script Web App)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="tb-gdrive-url" class="field-control" type="url" placeholder="Dán link Google Apps Script Web App (https://script.google.com/macros/s/.../exec)" style="flex:2; min-width:260px; font-size:13.5px; min-height:42px;" />
+          <input id="tb-gdrive-folder" class="field-control" type="text" placeholder="ID thư mục Google Drive (tùy chọn)" style="flex:1; min-width:180px; font-size:13.5px; min-height:42px;" />
+          <button type="button" class="btn-primary" style="min-height:42px; min-width:130px; padding:8px 14px; font-size:13.5px;" onclick="TeacherBoard.saveDriveConfig()">💾 Lưu link Drive</button>
+        </div>
+        <div id="tb-gdrive-status" style="font-size:12px; color:#475569;"></div>
+      </div>
+
       <div style="width:100%; display:flex; gap:10px; flex-wrap:wrap;">
         <input id="tb-filter-class" class="field-control" type="text" placeholder="Lọc theo lớp (VD: 6A1)..." oninput="TeacherBoard.renderRows()" style="max-width:240px; font-size:15px;" />
         <input id="tb-filter-name" class="field-control" type="text" placeholder="Tìm tên học sinh..." oninput="TeacherBoard.renderRows()" style="max-width:280px; font-size:15px;" />
@@ -1167,8 +1177,11 @@
     'use strict';
 
     const HOMEWORK_ID = 'btvn-lesson-49';
-    const STORAGE_KEY = 'SPARKLE_BTVN_BAI49_V4_STATE';
-    const LOCAL_RECORDS_KEY = 'SPARKLE_BTVN_BAI49_V4_RECORDS';
+    const STORAGE_KEY = 'SPARKLE_BTVN_BAI49_V6_STATE';
+    const LOCAL_RECORDS_KEY = 'SPARKLE_BTVN_BAI49_V6_RECORDS';
+    // Dán URL Web App từ Google Apps Script của bạn vào đây để tự động lưu điểm & ảnh bài làm về Google Drive:
+    const GOOGLE_DRIVE_WEBAPP_URL = '';
+    const GOOGLE_DRIVE_FOLDER_ID = '';
 
     /* =====================================================================
      * SUPABASE CLOUD STORAGE ADAPTER (TỰ ĐỘNG LƯU ĐIỂM BTVN LÊN SERVER)
@@ -1203,9 +1216,48 @@
         } catch (e) {}
       }
 
-      async function saveSubmission(record) {
+      async function saveToGoogleDrive(record, gridImages) {
+        const customUrl = (localStorage.getItem('SPARKLE_GDRIVE_WEBAPP_URL') || GOOGLE_DRIVE_WEBAPP_URL || '').trim();
+        const customFolder = (localStorage.getItem('SPARKLE_GDRIVE_FOLDER_ID') || GOOGLE_DRIVE_FOLDER_ID || '').trim();
+        if (!customUrl) return { ok: false, reason: 'no_url' };
+        try {
+          const payload = {
+            action: 'submit',
+            homeworkId: HOMEWORK_ID,
+            homeworkTitle: document.title,
+            folderId: customFolder,
+            record,
+            gridImages: gridImages || []
+          };
+          await fetch(customUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          return { ok: true };
+        } catch (e) {
+          return { ok: false, reason: 'fetch_error' };
+        }
+      }
+
+      async function deleteFromGoogleDrive(recordId) {
+        const customUrl = (localStorage.getItem('SPARKLE_GDRIVE_WEBAPP_URL') || GOOGLE_DRIVE_WEBAPP_URL || '').trim();
+        if (!customUrl || !recordId) return;
+        try {
+          await fetch(customUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action: 'delete', homeworkId: HOMEWORK_ID, recordId })
+          });
+        } catch (e) {}
+      }
+
+      async function saveSubmission(record, gridImages = []) {
         saveLocalRecord(record);
-        if (!client) return { ok: false, reason: 'offline' };
+        const driveRes = await saveToGoogleDrive(record, gridImages);
+        if (!client) return { ok: driveRes.ok, driveOk: driveRes.ok, supabaseOk: false };
 
         // Lưu vào bảng homework_submissions (nếu đã tạo) hoặc fallback sang student_submissions
         try {
@@ -1222,7 +1274,7 @@
             submitted_at: record.submittedAtIso
           };
           const res1 = await client.from('homework_submissions').upsert(hwPayload, { onConflict: 'id' });
-          if (!res1.error) return { ok: true, table: 'homework_submissions' };
+          if (!res1.error) return { ok: true, driveOk: driveRes.ok, supabaseOk: true, table: 'homework_submissions' };
         } catch (e) {}
 
         // Fallback an toàn vào bảng student_submissions sẵn có trên Supabase của SPARKLE
@@ -1246,14 +1298,15 @@
             status: 'submitted'
           };
           const res2 = await client.from('student_submissions').upsert(fallbackPayload, { onConflict: 'id' });
-          if (!res2.error) return { ok: true, table: 'student_submissions' };
+          if (!res2.error) return { ok: true, driveOk: driveRes.ok, supabaseOk: true, table: 'student_submissions' };
         } catch (e) {}
 
-        return { ok: false, reason: 'local_only' };
+        return { ok: driveRes.ok, driveOk: driveRes.ok, supabaseOk: false, reason: 'local_only' };
       }
 
       async function deleteSubmission(id) {
         removeLocalRecord(id);
+        await deleteFromGoogleDrive(id);
         if (!client || !id) return;
         try { await client.from('homework_submissions').delete().eq('id', id); } catch (e) {}
         try { await client.from('student_submissions').delete().eq('id', id); } catch (e) {}
@@ -2379,6 +2432,50 @@
         requestAnimationFrame(() => syncCanvasSize());
       }
 
+      function exportGridSnapshots() {
+        const snapshots = [];
+        const prevIdx = currentQIdx;
+        QUESTIONS.forEach((q, idx) => {
+          if (!q.gridSpec) return;
+          const edges = gridEdgesByQ[idx] || [];
+          if (edges.length === 0) return;
+          const off = document.createElement('canvas');
+          off.width = q.gridSpec.cols * 50;
+          off.height = q.gridSpec.rows * 50;
+          const octx = off.getContext('2d');
+          // Render grid + edges cleanly
+          const savedCtx = ctx;
+          currentQIdx = idx;
+          octx.fillStyle = '#FFFDF7';
+          octx.fillRect(0, 0, off.width, off.height);
+          const cw = off.width / q.gridSpec.cols, ch = off.height / q.gridSpec.rows;
+          octx.strokeStyle = '#CBD5E1'; octx.lineWidth = 1.2;
+          for (let c = 0; c <= q.gridSpec.cols; c++) { octx.beginPath(); octx.moveTo(c*cw,0); octx.lineTo(c*cw,off.height); octx.stroke(); }
+          for (let r = 0; r <= q.gridSpec.rows; r++) { octx.beginPath(); octx.moveTo(0,r*ch); octx.lineTo(off.width,r*ch); octx.stroke(); }
+          if (q.gridSpec.givenPolygon) {
+            octx.beginPath();
+            q.gridSpec.givenPolygon.forEach(([gx,gy], i) => { if (i===0) octx.moveTo(gx*cw,gy*ch); else octx.lineTo(gx*cw,gy*ch); });
+            octx.closePath(); octx.fillStyle='rgba(59,130,246,0.13)'; octx.fill(); octx.strokeStyle='#1E293B'; octx.lineWidth=3; octx.stroke();
+          }
+          if (q.gridSpec.givenPolyline) {
+            octx.beginPath();
+            q.gridSpec.givenPolyline.forEach(([gx,gy], i) => { if (i===0) octx.moveTo(gx*cw,gy*ch); else octx.lineTo(gx*cw,gy*ch); });
+            octx.strokeStyle='#1E293B'; octx.lineWidth=3; octx.stroke();
+          }
+          if (q.gridSpec.axis) {
+            octx.setLineDash([8,6]); octx.strokeStyle='#DC2626'; octx.lineWidth=3;
+            octx.beginPath(); octx.moveTo(q.gridSpec.axis.x1*cw, q.gridSpec.axis.y1*ch); octx.lineTo(q.gridSpec.axis.x2*cw, q.gridSpec.axis.y2*ch); octx.stroke(); octx.setLineDash([]);
+          }
+          edges.forEach(seg => {
+            octx.strokeStyle = seg.color || '#1D4ED8'; octx.lineWidth = 3.5;
+            octx.beginPath(); octx.moveTo(seg.a[0]*cw, seg.a[1]*ch); octx.lineTo(seg.b[0]*cw, seg.b[1]*ch); octx.stroke();
+          });
+          snapshots.push({ qId: q.id, dataUrl: off.toDataURL('image/png') });
+        });
+        currentQIdx = prevIdx;
+        return snapshots;
+      }
+
       function exportEdges() {
         return JSON.parse(JSON.stringify(gridEdgesByQ));
       }
@@ -2405,7 +2502,7 @@
       }
       window.addEventListener('resize', syncCanvasSize);
 
-      return { setMode, undo, clear, loadForQuestion, evaluateGridDrawing, resetAll, syncCanvasSize, exportEdges, importEdges };
+      return { setMode, undo, clear, loadForQuestion, evaluateGridDrawing, resetAll, syncCanvasSize, exportEdges, importEdges, exportGridSnapshots };
     })();
 
     /* =====================================================================
@@ -2810,10 +2907,17 @@
             }))
           };
 
-          const cloudRes = await CloudBTVN.saveSubmission(record);
-          cloudSyncStatus = cloudRes.ok
-            ? 'Đã đồng bộ điểm trực tiếp lên hệ thống Supabase của giáo viên!'
-            : 'Đã lưu điểm trên thiết bị này (chưa có kết nối mạng tới Supabase).';
+          const gridImages = GridBoard.exportGridSnapshots();
+          const cloudRes = await CloudBTVN.saveSubmission(record, gridImages);
+          if (cloudRes.driveOk && cloudRes.supabaseOk) {
+            cloudSyncStatus = 'Đã lưu điểm & ảnh bài vẽ về Google Drive + Supabase của giáo viên!';
+          } else if (cloudRes.driveOk) {
+            cloudSyncStatus = 'Đã lưu điểm & ảnh bài vẽ về Google Drive của giáo viên!';
+          } else if (cloudRes.supabaseOk) {
+            cloudSyncStatus = 'Đã đồng bộ điểm trực tiếp lên Supabase của giáo viên!';
+          } else {
+            cloudSyncStatus = 'Đã lưu điểm trên thiết bị này.';
+          }
 
           persistLocalState();
           SoundFX.complete();
@@ -2971,6 +3075,7 @@
         document.getElementById('summary-screen').classList.remove('is-visible');
         document.getElementById('teacher-board-screen').classList.add('is-visible');
 
+        loadDriveConfigUI();
         await refresh();
       }
 
@@ -2983,6 +3088,30 @@
         } else {
           document.getElementById('student-intro-screen').style.display = 'flex';
         }
+      }
+
+      function loadDriveConfigUI() {
+        const urlInp = document.getElementById('tb-gdrive-url');
+        const fldInp = document.getElementById('tb-gdrive-folder');
+        const stEl = document.getElementById('tb-gdrive-status');
+        const savedUrl = localStorage.getItem('SPARKLE_GDRIVE_WEBAPP_URL') || GOOGLE_DRIVE_WEBAPP_URL || '';
+        const savedFld = localStorage.getItem('SPARKLE_GDRIVE_FOLDER_ID') || GOOGLE_DRIVE_FOLDER_ID || '';
+        if (urlInp) urlInp.value = savedUrl;
+        if (fldInp) fldInp.value = savedFld;
+        if (stEl) {
+          stEl.textContent = savedUrl
+            ? '✅ Đã kết nối Google Drive Web App: điểm và ảnh vẽ của học sinh sẽ tự động lưu về Drive khi nộp bài.'
+            : 'ℹ️ Chưa gắn link Google Apps Script Web App (hiện đang lưu về Supabase & Xuất Excel CSV).';
+        }
+      }
+
+      function saveDriveConfig() {
+        const u = (document.getElementById('tb-gdrive-url')?.value || '').trim();
+        const f = (document.getElementById('tb-gdrive-folder')?.value || '').trim();
+        localStorage.setItem('SPARKLE_GDRIVE_WEBAPP_URL', u);
+        localStorage.setItem('SPARKLE_GDRIVE_FOLDER_ID', f);
+        loadDriveConfigUI();
+        alert(u ? 'Đã lưu cấu hình kết nối Google Drive!' : 'Đã xóa link Google Drive.');
       }
 
       async function refresh() {
@@ -3037,8 +3166,9 @@
         URL.revokeObjectURL(url);
       }
 
-      return { openPinModal, closePinModal, verifyPin, openBoard, close, refresh, renderRows, exportCSV };
+      return { openPinModal, closePinModal, verifyPin, openBoard, close, refresh, renderRows, exportCSV, saveDriveConfig };
     })();
   </script>
 </body>
 </html>
+Analyzing
