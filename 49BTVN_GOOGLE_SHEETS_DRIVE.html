@@ -1,0 +1,3093 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>BTVN Bài 49 – Luyện tập chung: Hình có trục đối xứng, tâm đối xứng | Thang điểm 10</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,600;0,700;0,800;1,600&family=STIX+Two+Text:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+     * SPARKLE HOMEWORK EDITION V4 (BOTANICAL FERN + MILKY WHITE + GOOGLE SHEETS)
+     * ===================================================================== */
+    :root {
+      --bg-dark: #08140C;
+      --banner-glass-dark: linear-gradient(155deg, rgba(18, 34, 21, 0.80) 0%, rgba(10, 22, 13, 0.90) 100%);
+      --banner-text-muted: #D5E2CF;
+      --accent-lemon: #E3DE62;
+
+      --text-main: #0B1215;
+      --text-secondary: #334155;
+      --accent-green: #1B5E20;
+      --accent-green-dark: #134618;
+      --accent-soft: #E8F5E9;
+      --accent-gold-bg: #FEF3C7;
+      --accent-gold-border: #D97706;
+
+      --milky-outer: rgba(255, 255, 255, 0.88);
+      --milky-card: rgba(255, 255, 255, 0.97);
+      --milky-border: rgba(255, 255, 255, 0.94);
+      --card-border: rgba(15, 35, 20, 0.15);
+
+      --olive-grad: linear-gradient(135deg, #2E6F30 0%, #1F5123 100%);
+      --olive-grad-hover: linear-gradient(135deg, #368038 0%, #246029 100%);
+
+      --ok-color: #15803D;
+      --ok-bg: #DCFCE7;
+      --err-color: #BE123C;
+      --err-bg: #FFE4E6;
+
+      --fern-bg-img: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bgG%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2272%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231D3822%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%230E2013%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23061009%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh1%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220.28%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh2%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220.22%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafL%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234A7A3A%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23284A24%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23142914%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafBright%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2376A84C%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%233B642D%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231B3418%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3Cg%20id%3D%22frond%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-12%20420%2C-4%22%20stroke%3D%22%235A8A40%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafL%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%22-22%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2045%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2045%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%22%20cy%3D%22-26%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%28-36%2095%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%22%20cy%3D%2224%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%2836%2095%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%22-28%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-34%20150%20-28%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%2225%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2834%20150%2025%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%22-26%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%28-32%20205%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%2224%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%2832%20205%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%22-23%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%28-30%20258%20-23%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%2830%20258%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%22-19%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%28-28%20308%20-19%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%2216%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%2828%20308%2016%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%22-14%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-25%20352%20-14%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%2211%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%2825%20352%2011%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%22-8%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20390%20-8%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%226%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20390%206%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cg%20id%3D%22frondBright%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-10%20410%2C-2%22%20stroke%3D%22%2389BA5A%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafBright%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%22-22%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2050%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%2220%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2050%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%22-26%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-35%20105%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2835%20105%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%22-27%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-33%20165%20-27%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2833%20165%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%22-24%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-30%20222%20-24%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%2221%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2830%20222%2021%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%22-20%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%28-28%20275%20-20%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%2217%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%2828%20275%2017%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%22-15%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-24%20325%20-15%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%2212%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%2824%20325%2012%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%22-10%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20368%20-10%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%228%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20368%208%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cfilter%20id%3D%22softBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22/%3E%3C/filter%3E%0A%20%20%20%20%3Cfilter%20id%3D%22midBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%222.5%22/%3E%3C/filter%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22url%28%23bgG%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22220%22%20r%3D%22240%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%221260%22%20cy%3D%22760%22%20r%3D%22300%22%20fill%3D%22url%28%23bokeh2%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22880%22%20cy%3D%22340%22%20r%3D%22260%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Cg%20filter%3D%22url%28%23softBlur%29%22%20opacity%3D%220.65%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-40%2C140%29%20rotate%2822%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281640%2C80%29%20rotate%28148%29%20scale%281.75%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281620%2C880%29%20rotate%28205%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-60%2C860%29%20rotate%28-28%29%20scale%281.7%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28560%2C-30%29%20rotate%2868%29%20scale%281.45%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28980%2C1040%29%20rotate%28-112%29%20scale%281.55%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20filter%3D%22url%28%23midBlur%29%22%20opacity%3D%220.82%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C360%29%20rotate%28-14%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281630%2C380%29%20rotate%28196%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28180%2C980%29%20rotate%28-52%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281320%2C960%29%20rotate%28-132%29%20scale%281.35%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20opacity%3D%220.92%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-20%2C-20%29%20rotate%2836%29%20scale%281.25%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C-10%29%20rotate%28142%29%20scale%281.22%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C1010%29%20rotate%28-38%29%20scale%281.28%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C1010%29%20rotate%28-146%29%20scale%281.25%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22rgba%286%2C16%2C9%2C0.28%29%22/%3E%0A%3C/svg%3E");
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-color: var(--bg-dark);
+      background-image: var(--fern-bg-img);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transform: translateZ(0);
+    }
+
+    button, input, select {
+      touch-action: manipulation;
+    }
+
+    .app-shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* =====================================================================
+     * TOP HEADER & STEPPER BANNER (GIỮ MÀU KÍNH XANH TỐI GỐC)
+     * ===================================================================== */
+    .banner-dark {
+      background: var(--banner-glass-dark);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
+      border: 1.25px solid rgba(255, 255, 255, 0.28);
+      border-radius: 24px;
+      box-shadow: 0 18px 40px -14px rgba(3, 12, 6, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+    }
+
+    .topbar {
+      padding: 14px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pill-room {
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: var(--accent-lemon);
+      color: #142618;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .room-title {
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .student-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      font-size: 13px;
+      font-weight: 700;
+      color: #E2E8F0;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 7px 14px;
+      border-radius: 14px;
+      background: rgba(10, 22, 13, 0.65);
+      border: 1.25px solid rgba(227, 222, 98, 0.60);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--banner-text-muted);
+    }
+
+    .score-pill strong {
+      color: var(--accent-lemon);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .saved-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 7px 14px;
+      border-radius: 14px;
+      background: rgba(34, 197, 94, 0.24);
+      border: 1px solid rgba(74, 222, 128, 0.70);
+      color: #DCFCE7;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-icon {
+      min-height: 42px;
+      padding: 8px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 150ms ease;
+    }
+
+    .btn-icon:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-submit-top {
+      min-height: 42px;
+      padding: 8px 16px;
+      border-radius: 14px;
+      background: var(--accent-lemon);
+      border: 1.5px solid #FFFFFF;
+      color: #0B1215;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 150ms ease;
+    }
+
+    .btn-submit-top:hover {
+      background: #EFEA76;
+      transform: translateY(-1px);
+    }
+
+    /* Stepper cho phép chọn bất kỳ câu nào */
+    .stepper {
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .step-item {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 8px 6px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #E2E8F0;
+      cursor: pointer;
+      transition: all 160ms ease;
+      user-select: none;
+    }
+
+    .step-item:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .step-item.is-active {
+      background: rgba(227, 222, 98, 0.24);
+      border-color: var(--accent-lemon);
+      color: #FFFFFF;
+      box-shadow: 0 0 0 2px rgba(227, 222, 98, 0.32);
+    }
+
+    .step-item.is-done {
+      background: rgba(34, 197, 94, 0.26);
+      border-color: rgba(74, 222, 128, 0.75);
+      color: #DCFCE7;
+    }
+
+    .step-item.is-done.is-active {
+      box-shadow: 0 0 0 2.5px var(--accent-lemon);
+    }
+
+    .step-badge-pts {
+      font-size: 11px;
+      opacity: 0.90;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+     * KHUNG NỘI DUNG TRẮNG ĐỤC (CHỮ ĐEN TO RÕ, TƯƠNG PHẢN CAO)
+     * ===================================================================== */
+    .milky-wrapper {
+      background: var(--milky-outer);
+      backdrop-filter: blur(18px) saturate(135%);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      border: 1.5px solid var(--milky-border);
+      border-radius: 26px;
+      box-shadow: 0 20px 44px -14px rgba(3, 14, 6, 0.52);
+    }
+
+    /* Màn hình nhập Họ tên + Lớp của học sinh trước khi làm BTVN */
+    .intro-card {
+      max-width: 560px;
+      margin: 24px auto;
+      padding: 32px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .intro-title {
+      font-size: clamp(22px, 2.8vw, 28px);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .intro-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .intro-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+      background: var(--milky-card);
+      padding: 20px;
+      border-radius: 20px;
+      border: 1.5px solid var(--card-border);
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .problem-card {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-qnum {
+      padding: 7px 16px;
+      border-radius: 12px;
+      background: var(--accent-green);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .badge-level {
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: #FFFFFF;
+      border: 1.5px solid var(--card-border);
+      color: var(--text-main);
+    }
+
+    .badge-level.is-challenge {
+      background: var(--accent-gold-bg);
+      border-color: var(--accent-gold-border);
+      color: #92400E;
+    }
+
+    .attempt-info {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .equation-box {
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: var(--milky-card);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 10px 24px -10px rgba(10, 25, 14, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-title-text {
+      font-size: 17.5px;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+      line-height: 1.4;
+    }
+
+    .q-desc-text {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .q-sublist {
+      margin-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .diagram-stage {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 10px;
+    }
+
+    .diagram-stage svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .answer-panel {
+      background: var(--milky-card);
+      border: 1.5px solid var(--card-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .answer-panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+    }
+
+    .sub-input-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .field-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .field-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .field-control {
+      min-height: 48px;
+      width: 100%;
+      background: #FFFFFF;
+      border: 2px solid #475569;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      outline: none;
+      transition: all 150ms ease;
+    }
+
+    .field-control:focus {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.20);
+    }
+
+    .field-control:disabled {
+      border-color: var(--ok-color);
+      background: var(--ok-bg);
+      color: #14532D;
+    }
+
+    .field-control.is-field-err {
+      border-color: var(--err-color);
+      background: #FFF1F2;
+    }
+
+    .analysis-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+
+    .analysis-table th, .analysis-table td {
+      border: 1.5px solid #CBD5E1;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .analysis-table th {
+      background: var(--accent-soft);
+      color: var(--accent-green-dark);
+      font-weight: 800;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      flex: 1.3;
+      min-width: 190px;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--olive-grad);
+      border: 1.5px solid var(--accent-green-dark);
+      color: #FFFFFF;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 10px 22px -8px rgba(18, 48, 16, 0.45);
+      transition: all 160ms ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--olive-grad-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-nav {
+      min-height: 54px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #FFFFFF;
+      border: 1.5px solid #94A3B8;
+      color: var(--text-main);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 150ms ease;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      background: #F1F5F9;
+      border-color: var(--accent-green);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-finish {
+      flex: 1;
+      min-width: 160px;
+      min-height: 54px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--accent-lemon);
+      border: 2px solid var(--accent-green-dark);
+      color: #0B1215;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 10px 22px -8px rgba(15, 45, 18, 0.30);
+      transition: all 160ms ease;
+    }
+
+    .btn-finish:hover {
+      background: #EFEA76;
+      transform: translateY(-1px);
+    }
+
+    .feedback-box {
+      display: none;
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.45;
+    }
+
+    .feedback-box.is-ok {
+      display: flex;
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok-color);
+      color: #14532D;
+    }
+
+    .feedback-box.is-err {
+      display: flex;
+      background: var(--err-bg);
+      border: 1.5px solid var(--err-color);
+      color: #881337;
+      animation: shake 320ms ease;
+    }
+
+    /* =====================================================================
+     * BẢNG VẼ LƯỚI Ô VUÔNG TƯƠNG TÁC
+     * ===================================================================== */
+    .scratch-card {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scratch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .scratch-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .scratch-tools {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .color-swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2.5px solid rgba(15, 35, 20, 0.25);
+      cursor: pointer;
+      transition: transform 140ms ease;
+    }
+
+    .color-swatch.is-active {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.28);
+      transform: scale(1.12);
+    }
+
+    .tool-btn {
+      min-height: 40px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(15, 35, 20, 0.22);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .tool-btn.is-active {
+      background: var(--accent-green);
+      color: #FFFFFF;
+      border-color: var(--accent-green-dark);
+    }
+
+    .scratch-hint-bar {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-green-dark);
+      background: var(--accent-soft);
+      border: 1px solid rgba(27, 94, 32, 0.25);
+      border-radius: 12px;
+      padding: 9px 13px;
+      line-height: 1.45;
+    }
+
+    .grid-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #F59E0B;
+    }
+
+    .grid-status-pill.is-done {
+      background: #DCFCE7;
+      color: #14532D;
+      border-color: #22C55E;
+    }
+
+    .canvas-stage-outer {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F1F5F9;
+      border-radius: 18px;
+      border: 2px solid rgba(15, 35, 20, 0.20);
+      padding: 8px;
+      min-height: 400px;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 12 / 10;
+      max-height: 460px;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #FCFDFC;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      touch-action: none;
+    }
+
+    .canvas-wrap.is-free-scratch {
+      aspect-ratio: auto;
+      height: 100%;
+      min-height: 400px;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.16) 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+    }
+
+    #scratch-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* =====================================================================
+     * MÀN HÌNH TỔNG KẾT & BẢNG ĐIỂM GIÁO VIÊN (GOOGLE SHEETS + DRIVE)
+     * ===================================================================== */
+    .summary-card, .teacher-board-card {
+      display: none;
+      padding: 30px 26px;
+      flex-direction: column;
+      gap: 18px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .summary-card.is-visible, .teacher-board-card.is-visible {
+      display: flex;
+      animation: popIn 280ms ease forwards;
+    }
+
+    .summary-title {
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .saved-banner {
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: var(--ok-bg);
+      border: 1.5px solid var(--ok-color);
+      color: #14532D;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .saved-banner.is-warn {
+      background: var(--accent-gold-bg);
+      border-color: var(--accent-gold-border);
+      color: #92400E;
+    }
+
+    .summary-score-circle {
+      width: 164px;
+      height: 164px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 4px solid var(--accent-green);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 28px rgba(27, 94, 32, 0.18);
+    }
+
+    .summary-score-num {
+      font-size: 44px;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+      line-height: 1;
+    }
+
+    .summary-score-max {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .summary-score-line {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+    }
+
+    .summary-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 18px;
+      border: 1.5px solid var(--card-border);
+      background: var(--milky-card);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      text-align: left;
+      color: var(--text-main);
+    }
+
+    .summary-table th,
+    .summary-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(15, 35, 20, 0.12);
+    }
+
+    .summary-table th {
+      background: var(--accent-soft);
+      color: var(--accent-green-dark);
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .summary-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .summary-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* Modal PIN Giáo viên */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(6, 16, 9, 0.72);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .stepper {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar {
+        padding: 12px 14px;
+      }
+      .problem-card,
+      .scratch-card {
+        padding: 16px 14px 18px;
+      }
+      .stepper {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="banner-dark topbar">
+      <div class="brand-group">
+        <span class="pill-room">BTVN Bài 49</span>
+        <span class="room-title">Hình có trục đối xứng, tâm đối xứng</span>
+        <span class="student-chip" id="header-student-chip" style="display:none;"></span>
+      </div>
+      <div class="topbar-right">
+        <div class="score-pill" id="live-score-badge" style="display:none;">
+          Điểm: <strong id="score-val">0 / 10</strong>
+        </div>
+        <div class="saved-badge" id="saved-status-pill" style="display:none;"></div>
+        <button type="button" class="btn-submit-top" id="top-submit-btn" style="display:none;" onclick="PracticeApp.submitHomework()">
+          📤 Nộp bài
+        </button>
+        <button type="button" class="btn-icon" id="top-reset-btn" style="display:none;" onclick="PracticeApp.confirmRestart()">
+          🔄 Làm lại
+        </button>
+        <button type="button" class="btn-icon" onclick="TeacherBoard.openPinModal()">
+          👩‍🏫 Bảng điểm GV
+        </button>
+        <button type="button" class="btn-icon" id="sound-toggle-btn" onclick="PracticeApp.toggleSound()">🔊 Âm thanh</button>
+      </div>
+    </header>
+
+    <!-- STEP 0: Student Name & Class Intro Card -->
+    <section class="milky-wrapper intro-card" id="student-intro-screen">
+      <div>
+        <span class="pill-room">BÀI TẬP VỀ NHÀ • THANG ĐIỂM 10</span>
+        <h1 class="intro-title" style="margin-top:10px;">BTVN Bài 49: Luyện tập chung</h1>
+        <p class="intro-desc" style="margin-top:6px;">
+          Em hãy nhập <strong>Họ và tên</strong> cùng <strong>Lớp</strong> để bắt đầu làm bài. Hệ thống sẽ tự động lưu điểm lên bảng điểm của giáo viên khi em bấm <strong>Nộp bài</strong>.
+        </p>
+      </div>
+      <form class="intro-form" onsubmit="PracticeApp.startHomework(event)">
+        <div>
+          <label class="field-label" for="stu-fullname">Họ và tên học sinh <span style="color:#BE123C;">*</span></label>
+          <input id="stu-fullname" class="field-control" type="text" required placeholder="VD: Nguyễn Minh Anh" style="margin-top:5px;" />
+        </div>
+        <div>
+          <label class="field-label" for="stu-class">Lớp / Nhóm học <span style="color:#BE123C;">*</span></label>
+          <input id="stu-class" class="field-control" type="text" required placeholder="VD: 6A1 hoặc F5.M" style="margin-top:5px;" />
+        </div>
+        <button type="submit" class="btn-primary" style="width:100%; margin-top:4px;">
+          BẮT ĐẦU LÀM BÀI TẬP VỀ NHÀ →
+        </button>
+      </form>
+    </section>
+
+    <!-- Free-Choice Stepper -->
+    <nav class="banner-dark stepper" id="stepper-bar" style="display:none;" aria-label="Chọn câu hỏi làm bài"></nav>
+
+    <!-- Active Practice Workspace -->
+    <main class="workspace-grid" id="practice-workspace" style="display:none;">
+      <section class="milky-wrapper problem-card">
+        <div class="q-header">
+          <div class="q-badges">
+            <span class="badge-qnum" id="q-num-badge">Câu 1 / 7</span>
+            <span class="badge-level" id="q-level-badge">Dựng hình • 1,25 điểm</span>
+          </div>
+          <span class="attempt-info" id="attempt-info">Lần thử: 0</span>
+        </div>
+
+        <div class="equation-box" id="question-statement"></div>
+        <div class="answer-panel" id="answer-panel"></div>
+        <div class="feedback-box" id="feedback-box" role="status" aria-live="polite"></div>
+
+        <div class="actions-row">
+          <button type="button" class="btn-nav" id="prev-btn" onclick="PracticeApp.prevQuestion()">
+            ← Câu trước
+          </button>
+          <button type="button" class="btn-primary" id="submit-btn" onclick="PracticeApp.checkAnswer()">
+            KIỂM TRA ĐÁP ÁN &amp; HÌNH VẼ
+          </button>
+          <button type="button" class="btn-nav" id="next-btn" onclick="PracticeApp.nextQuestion()">
+            Câu sau →
+          </button>
+          <button type="button" class="btn-finish" id="finish-btn" onclick="PracticeApp.submitHomework()">
+            📤 Nộp bài &amp; Lưu điểm
+          </button>
+        </div>
+      </section>
+
+      <aside class="milky-wrapper scratch-card">
+        <div class="scratch-head">
+          <span class="scratch-title" id="scratch-title">📐 Lưới ô vuông dựng hình</span>
+          <div class="scratch-tools" id="scratch-tools">
+            <button type="button" class="color-swatch is-active" style="background:#111827;" data-color="#111827" title="Đen"></button>
+            <button type="button" class="color-swatch" style="background:#1D4ED8;" data-color="#1D4ED8" title="Xanh dương"></button>
+            <button type="button" class="color-swatch" style="background:#DC2626;" data-color="#DC2626" title="Đỏ"></button>
+            <button type="button" class="color-swatch" style="background:#15803D;" data-color="#15803D" title="Xanh lá"></button>
+            <button type="button" class="tool-btn is-active" id="tool-pen" onclick="GridBoard.setMode('pen')">Bút</button>
+            <button type="button" class="tool-btn" id="tool-line" onclick="GridBoard.setMode('line')">Thước</button>
+            <button type="button" class="tool-btn" id="tool-eraser" onclick="GridBoard.setMode('eraser')">Tẩy</button>
+            <button type="button" class="tool-btn" id="tool-undo" onclick="GridBoard.undo()" title="Hoàn tác nét vừa vẽ">↩ Hoàn tác</button>
+            <button type="button" class="tool-btn" id="tool-clear" onclick="GridBoard.clear()">Xóa</button>
+          </div>
+        </div>
+        <div class="scratch-hint-bar" id="scratch-hint-bar"></div>
+        <div id="grid-status-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span class="grid-status-pill" id="grid-status-pill">⏳ Chưa hoàn thành hình dựng trên lưới</span>
+          <span style="font-size:12.5px; color:#475569; font-weight:600;" id="snap-note">Tự động bắt điểm nút lưới ô vuông</span>
+        </div>
+        <div class="canvas-stage-outer">
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas id="scratch-canvas"></canvas>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Completion Summary & Saved Score Screen -->
+    <section class="milky-wrapper summary-card" id="summary-screen">
+      <span class="pill-room">BẢNG ĐIỂM BTVN ĐÃ LƯU</span>
+      <h1 class="summary-title" id="summary-student-heading">KẾT QUẢ BTVN BÀI 49</h1>
+      <div class="saved-banner" id="saved-banner-msg">
+        ✅ Hệ thống đã lưu điểm thành công!
+      </div>
+      <div class="summary-score-circle">
+        <div class="summary-score-num" id="final-score-num">10</div>
+        <div class="summary-score-max">/ 10 điểm</div>
+      </div>
+      <div id="final-score-line" class="summary-score-line">
+        TỔNG ĐIỂM ĐÃ LƯU: 10/10
+      </div>
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>Câu</th>
+              <th>Nội dung bài tập</th>
+              <th>Trạng thái</th>
+              <th>Số lần thử</th>
+              <th>Điểm đạt</th>
+            </tr>
+          </thead>
+          <tbody id="summary-tbody"></tbody>
+        </table>
+      </div>
+      <div class="summary-actions">
+        <button type="button" class="btn-nav" style="min-width:200px;" onclick="PracticeApp.backToReview()">
+          ← Xem lại bài đã nộp
+        </button>
+        <button type="button" class="btn-primary" style="max-width:260px;" onclick="PracticeApp.confirmRestart()">
+          🔄 Làm lại từ đầu (Reset điểm)
+        </button>
+      </div>
+    </section>
+
+    <!-- Teacher Scoreboard View (Google Sheets + Drive) -->
+    <section class="milky-wrapper teacher-board-card" id="teacher-board-screen">
+      <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+        <div style="text-align:left;">
+          <span class="pill-room">DÀNH CHO GIÁO VIÊN</span>
+          <h2 class="summary-title" style="margin-top:6px;">BẢNG ĐIỂM NỘP BTVN BÀI 49</h2>
+          <p style="font-size:13.5px; color:#334155;" id="teacher-board-sub">Tổng hợp kết quả học sinh nộp từ Google Sheets và ảnh bài làm trên Google Drive</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-nav" onclick="TeacherBoard.refresh()">🔄 Tải mới</button>
+          <button type="button" class="btn-primary" style="min-width:150px;" onclick="TeacherBoard.exportCSV()">📥 Xuất Excel (CSV)</button>
+          <button type="button" class="btn-nav" onclick="TeacherBoard.close()">✕ Đóng</button>
+        </div>
+      </div>
+
+      <div style="width:100%; background:#F8FAFC; border:1.5px solid #CBD5E1; border-radius:16px; padding:14px 16px; text-align:left; display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:13.5px; font-weight:800; color:#134618;">☁️ Cấu hình lưu tự động về Google Drive (Google Apps Script Web App)</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="tb-gdrive-url" class="field-control" type="url" placeholder="Dán link Google Apps Script Web App (https://script.google.com/macros/s/.../exec)" style="flex:2; min-width:260px; font-size:13.5px; min-height:42px;" />
+          <input id="tb-gdrive-folder" class="field-control" type="text" placeholder="ID thư mục Drive (không bắt buộc)" style="flex:1; min-width:180px; font-size:13.5px; min-height:42px;" />
+          <input id="tb-gdrive-key" class="field-control" type="password" autocomplete="off" placeholder="Mã truy cập bảng điểm giáo viên" style="flex:1; min-width:220px; font-size:13.5px; min-height:42px;" />
+          <button type="button" class="btn-primary" style="min-height:42px; min-width:130px; padding:8px 14px; font-size:13.5px;" onclick="TeacherBoard.saveDriveConfig()">💾 Lưu link Drive</button>
+        </div>
+        <div id="tb-gdrive-status" style="font-size:12px; color:#475569;"></div>
+      </div>
+
+      <div style="width:100%; display:flex; gap:10px; flex-wrap:wrap;">
+        <input id="tb-filter-class" class="field-control" type="text" placeholder="Lọc theo lớp (VD: 6A1)..." oninput="TeacherBoard.renderRows()" style="max-width:240px; font-size:15px;" />
+        <input id="tb-filter-name" class="field-control" type="text" placeholder="Tìm tên học sinh..." oninput="TeacherBoard.renderRows()" style="max-width:280px; font-size:15px;" />
+      </div>
+
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Họ và tên học sinh</th>
+              <th>Lớp</th>
+              <th>Số câu đúng</th>
+              <th>Tổng điểm</th>
+              <th>Thời gian nộp</th>
+              <th>Nguồn lưu</th>
+            </tr>
+          </thead>
+          <tbody id="teacher-board-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Teacher PIN Modal -->
+  <div class="modal-backdrop" id="teacher-pin-modal">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 style="font-size:18px; font-weight:800; color:#0B1215;">👩‍🏫 Mở Bảng điểm Giáo viên</h3>
+        <button type="button" onclick="TeacherBoard.closePinModal()" style="border:none; background:none; font-size:20px; cursor:pointer; color:#64748B;">✕</button>
+      </div>
+      <p style="font-size:14px; color:#334155;">Nhập mã giáo viên để xem danh sách học sinh đã nộp BTVN Bài 49:</p>
+      <input id="teacher-pin-input" class="field-control" type="password" placeholder="Nhập mã giáo viên..." onkeydown="if(event.key==='Enter') TeacherBoard.verifyPin()" />
+      <div id="teacher-pin-err" style="display:none; font-size:13px; color:#BE123C; font-weight:700;">Mã giáo viên không chính xác!</div>
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:4px;">
+        <button type="button" class="btn-nav" style="min-height:44px; padding:8px 16px;" onclick="TeacherBoard.closePinModal()">Hủy</button>
+        <button type="button" class="btn-primary" style="min-height:44px; min-width:130px; padding:8px 16px;" onclick="TeacherBoard.verifyPin()">Xem bảng điểm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    const HOMEWORK_ID = 'btvn-lesson-49';
+    const STORAGE_KEY = 'SPARKLE_BTVN_BAI49_V6_STATE';
+    const LOCAL_RECORDS_KEY = 'SPARKLE_BTVN_BAI49_V6_RECORDS';
+    // QUAN TRỌNG: Dán URL Web App /exec tại đây trước khi phát hành cho học sinh.
+    // localStorage cấu hình trên máy giáo viên KHÔNG tự truyền sang thiết bị học sinh.
+    const GOOGLE_DRIVE_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbzkOnP7piHXqtOigGUpqJLNRIqqMabUzsJppI0vuQnv8f5_5pC0POWyQOzVj84wTo7mbg/exec'; // Web App đã được cấu hình cho học sinh
+    const GOOGLE_DRIVE_FOLDER_ID = '';
+
+    /* =====================================================================
+     * GOOGLE SHEETS + DRIVE ADAPTER (CLOUD BACKEND DUY NHẤT)
+     * ===================================================================== */
+    const CloudBTVN = (() => {
+      function getConfig() {
+        return {
+          url: (GOOGLE_DRIVE_WEBAPP_URL || localStorage.getItem('SPARKLE_GDRIVE_WEBAPP_URL') || '').trim(),
+          folderId: (localStorage.getItem('SPARKLE_GDRIVE_FOLDER_ID') || GOOGLE_DRIVE_FOLDER_ID || '').trim(),
+          teacherKey: (localStorage.getItem('SPARKLE_GDRIVE_TEACHER_KEY') || '').trim()
+        };
+      }
+      function saveLocalRecord(rec) {
+        try {
+          const list = JSON.parse(localStorage.getItem(LOCAL_RECORDS_KEY) || '[]');
+          const idx = list.findIndex(x => x.id === rec.id);
+          if (idx >= 0) list[idx] = rec; else list.unshift(rec);
+          localStorage.setItem(LOCAL_RECORDS_KEY, JSON.stringify(list));
+        } catch (e) {}
+      }
+      function removeLocalRecord(id) {
+        try {
+          const list = JSON.parse(localStorage.getItem(LOCAL_RECORDS_KEY) || '[]');
+          localStorage.setItem(LOCAL_RECORDS_KEY, JSON.stringify(list.filter(x => x.id !== id)));
+        } catch (e) {}
+      }
+      function jsonp(params, timeoutMs = 15000) {
+        return new Promise((resolve, reject) => {
+          const cfg = getConfig();
+          if (!cfg.url) return reject(new Error('Chưa cấu hình URL Google Apps Script.'));
+          const callbackName = '__sparkleBtvnJsonp_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+          const script = document.createElement('script');
+          const query = new URLSearchParams({ ...params, callback: callbackName });
+          let timer;
+          const cleanup = () => {
+            clearTimeout(timer); delete window[callbackName]; script.remove();
+          };
+          window[callbackName] = data => { cleanup(); resolve(data); };
+          script.onerror = () => { cleanup(); reject(new Error('Không đọc được phản hồi từ Google Apps Script. Kiểm tra URL và quyền triển khai Web App.')); };
+          timer = setTimeout(() => { cleanup(); reject(new Error('Google Apps Script phản hồi quá thời gian.')); }, timeoutMs);
+          script.src = cfg.url + (cfg.url.includes('?') ? '&' : '?') + query.toString();
+          document.head.appendChild(script);
+        });
+      }
+      async function post(payload) {
+        const cfg = getConfig();
+        if (!cfg.url) return { ok: false, reason: 'no_url' };
+        try {
+          await fetch(cfg.url, {
+            method: 'POST', mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          return { ok: true };
+        } catch (e) { return { ok: false, reason: 'fetch_error', error: String(e) }; }
+      }
+      async function saveSubmission(record, gridImages = []) {
+        saveLocalRecord(record);
+        const cfg = getConfig();
+        if (!cfg.url) return { ok: false, driveOk: false, reason: 'no_url' };
+        const sent = await post({
+          action: 'submit', homeworkId: HOMEWORK_ID, homeworkTitle: document.title,
+          folderId: cfg.folderId, record, gridImages: gridImages || []
+        });
+        if (!sent.ok) return { ok: false, driveOk: false, reason: sent.reason };
+        // no-cors hides the POST response. Confirm that the record actually exists in Sheets.
+        for (let attempt = 0; attempt < 10; attempt++) {
+          if (attempt) await new Promise(r => setTimeout(r, 900));
+          try {
+            const status = await jsonp({ action: 'status', homeworkId: HOMEWORK_ID, recordId: record.id }, 10000);
+            if (status && status.ok && status.found) return { ok: true, driveOk: true, sheetsOk: true, imageCount: Number(status.imageCount || 0) };
+          } catch (e) { if (attempt === 9) return { ok: false, driveOk: false, reason: 'status_unavailable', error: e.message }; }
+        }
+        return { ok: false, driveOk: false, reason: 'not_confirmed' };
+      }
+      async function deleteSubmission(id) {
+        removeLocalRecord(id);
+        if (!id) return;
+        await post({ action: 'delete', homeworkId: HOMEWORK_ID, recordId: id });
+      }
+      async function fetchAllSubmissions() {
+        const cfg = getConfig();
+        if (!cfg.url || !cfg.teacherKey) {
+          const local = JSON.parse(localStorage.getItem(LOCAL_RECORDS_KEY) || '[]');
+          return local.map(x => ({ ...x, sourceLabel: 'Chỉ trên thiết bị', images: [] }));
+        }
+        const data = await jsonp({ action: 'list', homeworkId: HOMEWORK_ID, teacherKey: cfg.teacherKey });
+        if (!data || !data.ok || !Array.isArray(data.records)) throw new Error(data?.error || 'Không lấy được danh sách từ Google Sheets.');
+        return data.records.map(row => ({
+          ...row,
+          score: Number(row.score || 0),
+          solvedCount: Number(row.solvedCount || 0),
+          totalQuestions: Number(row.totalQuestions || QUESTIONS.length),
+          sourceLabel: 'Google Sheets + Drive'
+        }));
+      }
+      return { saveSubmission, deleteSubmission, fetchAllSubmissions, getConfig };
+    })();
+
+    /* =====================================================================
+     * SVG ILLUSTRATIONS FOR NON-GRID QUESTIONS (Q4 - Q7)
+     * ===================================================================== */
+    const SVG_Q4_STAR = (() => {
+      const cx = 160, cy = 145, R = 68;
+      const hexPts = [];
+      const outerPts = [];
+      for (let i = 0; i < 6; i++) {
+        const a1 = (i * 60 - 120) * Math.PI / 180;
+        const a2 = ((i + 1) * 60 - 120) * Math.PI / 180;
+        const p1 = [cx + R * Math.cos(a1), cy + R * Math.sin(a1)];
+        const midA = (a1 + a2) / 2;
+        const tip = [cx + R * Math.sqrt(3) * Math.cos(midA), cy + R * Math.sqrt(3) * Math.sin(midA)];
+        hexPts.push(p1.join(','));
+        outerPts.push(p1.join(','), tip.join(','));
+      }
+      return `<svg viewBox="0 0 320 290" width="240" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="${outerPts.join(' ')}" fill="#FEF3C7" stroke="#EA580C" stroke-width="3.5" stroke-linejoin="round"/>
+        <polygon points="${hexPts.join(' ')}" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="4,4"/>
+        <circle cx="${cx}" cy="${cy}" r="4" fill="#DC2626"/>
+        <text x="${cx + 8}" y="${cy + 5}" fill="#DC2626" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="15">O</text>
+      </svg>`;
+    })();
+
+    const SVG_Q5_FOUR_SHAPES = (() => {
+      const s1cx = 95, s1cy = 115, half = 28, hTri = 28 * Math.sqrt(3);
+      const octPts = Array.from({length: 8}, (_, i) => {
+        const a = (i * 45 + 22.5) * Math.PI / 180;
+        return `${275 + 62 * Math.cos(a)},${115 + 62 * Math.sin(a)}`;
+      }).join(' ');
+      const t4x = 570, t4y = 152, side = 52, th = side * Math.sqrt(3) / 2;
+      return `<svg viewBox="0 0 700 215" xmlns="http://www.w3.org/2000/svg">
+        <text x="95" y="22" text-anchor="middle" fill="#7C2D12" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="15">Hình 1</text>
+        <polygon points="${s1cx-half},${s1cy-half} ${s1cx},${s1cy-half-hTri} ${s1cx+half},${s1cy-half} ${s1cx+half+hTri},${s1cy} ${s1cx+half},${s1cy+half} ${s1cx},${s1cy+half+hTri} ${s1cx-half},${s1cy+half} ${s1cx-half-hTri},${s1cy}"
+                 fill="#CCFBF1" stroke="#0F766E" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="${s1cx-half}" y="${s1cy-half}" width="${half*2}" height="${half*2}" fill="#DBEAFE" stroke="#0F766E" stroke-width="2.5"/>
+
+        <text x="275" y="22" text-anchor="middle" fill="#7C2D12" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="15">Hình 2</text>
+        <polygon points="${octPts}" fill="#F3E8FF" stroke="#7E22CE" stroke-width="3" stroke-linejoin="round"/>
+
+        <text x="445" y="22" text-anchor="middle" fill="#7C2D12" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="15">Hình 3</text>
+        <g transform="translate(445,115)">
+          ${[0, 90, 180, 270].map(deg => `
+            <path d="M0,0 C0,-38 22,-55 52,-52 C55,-22 38,0 0,0 Z"
+                  fill="#DCFCE7" stroke="#15803D" stroke-width="2.5" transform="rotate(${deg})"/>
+          `).join('')}
+        </g>
+
+        <text x="615" y="22" text-anchor="middle" fill="#7C2D12" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="15">Hình 4</text>
+        <polygon points="${t4x},${t4y} ${t4x+side},${t4y} ${t4x+side/2},${t4y-th}" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.5"/>
+        <polygon points="${t4x+side},${t4y} ${t4x+2*side},${t4y} ${t4x+1.5*side},${t4y-th}" fill="#FFEDD5" stroke="#EA580C" stroke-width="2.5"/>
+        <polygon points="${t4x+side/2},${t4y-th} ${t4x+1.5*side},${t4y-th} ${t4x+side},${t4y}" fill="#FEF3C7" stroke="#EA580C" stroke-width="2.5"/>
+      </svg>`;
+    })();
+
+    const SVG_Q6_DIGITS = (() => {
+      function segDigit(x, y, active) {
+        const segs = {
+          a: `<rect x="${x+12}" y="${y+6}" width="44" height="10" rx="4"/>`,
+          b: `<rect x="${x+56}" y="${y+16}" width="10" height="42" rx="4"/>`,
+          c: `<rect x="${x+56}" y="${y+68}" width="10" height="42" rx="4"/>`,
+          d: `<rect x="${x+12}" y="${y+110}" width="44" height="10" rx="4"/>`,
+          e: `<rect x="${x+2}" y="${y+68}" width="10" height="42" rx="4"/>`,
+          f: `<rect x="${x+2}" y="${y+16}" width="10" height="42" rx="4"/>`,
+          g: `<rect x="${x+12}" y="${y+58}" width="44" height="10" rx="4"/>`
+        };
+        return active.map(k => segs[k]).join('');
+      }
+      return `<svg viewBox="0 0 460 165" width="360" xmlns="http://www.w3.org/2000/svg">
+        <rect x="25" y="10" width="110" height="145" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="3"/>
+        <g fill="#1E3A8A">${segDigit(46, 20, ['a','b','g','e','d'])}</g>
+        <rect x="175" y="10" width="110" height="145" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="3"/>
+        <g fill="#1E3A8A">${segDigit(196, 20, ['a','f','g','c','d'])}</g>
+        <rect x="325" y="10" width="110" height="145" rx="16" fill="#EFF6FF" stroke="#3B82F6" stroke-width="3"/>
+        <g fill="#1E3A8A">${segDigit(346, 20, ['a','b','c','d','e','f'])}</g>
+      </svg>`;
+    })();
+
+    const SVG_Q7_HEX_SQUARES = (() => {
+      const cx = 160, cy = 145, R = 52;
+      let squares = '';
+      const hexPts = [];
+      for (let i = 0; i < 6; i++) {
+        const a1 = (i * 60 - 120) * Math.PI / 180;
+        const a2 = ((i + 1) * 60 - 120) * Math.PI / 180;
+        const x1 = cx + R * Math.cos(a1), y1 = cy + R * Math.sin(a1);
+        const x2 = cx + R * Math.cos(a2), y2 = cy + R * Math.sin(a2);
+        hexPts.push(`${x1},${y1}`);
+        const dx = x2 - x1, dy = y2 - y1;
+        const nx = dy, ny = -dx;
+        squares += `<polygon points="${x1},${y1} ${x2},${y2} ${x2+nx},${y2+ny} ${x1+nx},${y1+ny}"
+                             fill="#DBEAFE" stroke="#1D4ED8" stroke-width="2.5" stroke-linejoin="round"/>`;
+      }
+      return `<svg viewBox="0 0 320 290" width="240" xmlns="http://www.w3.org/2000/svg">
+        ${squares}
+        <polygon points="${hexPts.join(' ')}" fill="#FFEDD5" stroke="#EA580C" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="${cx}" cy="${cy}" r="5" fill="#DC2626"/>
+        <text x="${cx + 9}" y="${cy - 6}" fill="#DC2626" font-family="Be Vietnam Pro, sans-serif" font-weight="800" font-size="16">O</text>
+      </svg>`;
+    })();
+
+    /* =====================================================================
+     * 7 QUESTIONS DATA (TỔNG = 10 ĐIỂM)
+     * ===================================================================== */
+    const QUESTIONS = [
+      {
+        id: 1,
+        level: 'Dựng hình trục đối xứng',
+        isChallenge: false,
+        maxPoints: 1.25,
+        shortTitle: 'Hoàn thiện hình chiếc lá qua trục d',
+        gridSpec: {
+          cols: 12,
+          rows: 10,
+          givenPolygon: [[6,1], [4,2], [2,4], [3,6], [5,8], [6,9]],
+          axis: { x1: 6, y1: 0, x2: 6, y2: 10, label: 'd', lx: 6.25, ly: 0.65 },
+          givenPoints: [
+            { lbl: 'A', x: 6, y: 1, dx: 10, dy: -8 },
+            { lbl: 'B', x: 4, y: 2, dx: -20, dy: -8 },
+            { lbl: 'C', x: 2, y: 4, dx: -22, dy: -4 },
+            { lbl: 'D', x: 3, y: 6, dx: -22, dy: 6 },
+            { lbl: 'E', x: 5, y: 8, dx: -20, dy: 10 },
+            { lbl: 'F', x: 6, y: 9, dx: 10, dy: 14 }
+          ],
+          requiredEdges: [
+            [[6,1], [8,2]],
+            [[8,2], [10,4]],
+            [[10,4], [9,6]],
+            [[9,6], [7,8]],
+            [[7,8], [6,9]]
+          ],
+          targetLabels: [
+            { lbl: "B'", x: 8, y: 2, dx: 8, dy: -8 },
+            { lbl: "C'", x: 10, y: 4, dx: 8, dy: -4 },
+            { lbl: "D'", x: 9, y: 6, dx: 8, dy: 6 },
+            { lbl: "E'", x: 7, y: 8, dx: 8, dy: 10 }
+          ]
+        },
+        scratchHint: '<strong>Cách vẽ:</strong> Nhấn vào nút lưới (hoặc kéo chuột từ điểm này sang điểm kia) để nối lần lượt <strong>A → B\' → C\' → D\' → E\' → F</strong> bên phải trục <strong>d</strong>.',
+        statementHtml: `
+          <div class="q-title-text">Câu 1. Hoàn thiện hình qua trục đối xứng</div>
+          <div class="q-desc-text">Cho nửa hình chiếc lá trên lưới ô vuông và trục đối xứng <strong>d</strong> thẳng đứng. Em hãy <strong>vẽ hoàn thiện nửa còn lại trên lưới bên phải</strong> và điền khoảng cách các đỉnh đến trục <strong>d</strong>:</div>
+          <ul class="q-sublist">
+            <li><strong>a) &amp; b)</strong> Đếm khoảng cách (theo cạnh ô vuông) từ từng đỉnh A, B, C, D, E, F đến trục <strong>d</strong>.</li>
+            <li><strong>c) &amp; d)</strong> Vẽ các điểm đối xứng B', C', D', E' qua trục <strong>d</strong> và nối các đoạn thẳng hoàn thiện chiếc lá trên bảng lưới bên phải.</li>
+          </ul>
+        `,
+        fields: [
+          { id: 'distA', label: 'Khoảng cách A đến trục d (ô):', type: 'number', expected: '0', placeholder: '0' },
+          { id: 'distB', label: 'Khoảng cách B đến trục d (ô):', type: 'number', expected: '2', placeholder: 'Số ô...' },
+          { id: 'distC', label: 'Khoảng cách C đến trục d (ô):', type: 'number', expected: '4', placeholder: 'Số ô...' },
+          { id: 'distD', label: 'Khoảng cách D đến trục d (ô):', type: 'number', expected: '3', placeholder: 'Số ô...' },
+          { id: 'distE', label: 'Khoảng cách E đến trục d (ô):', type: 'number', expected: '1', placeholder: 'Số ô...' },
+          { id: 'distF', label: 'Khoảng cách F đến trục d (ô):', type: 'number', expected: '0', placeholder: '0' }
+        ]
+      },
+      {
+        id: 2,
+        level: 'Dựng hình trục ngang',
+        isChallenge: false,
+        maxPoints: 1.25,
+        shortTitle: 'Hoàn thiện nửa dưới cánh diều qua trục d',
+        gridSpec: {
+          cols: 12,
+          rows: 8,
+          givenPolygon: [[2,4], [5,1], [10,4]],
+          axis: { x1: 0, y1: 4, x2: 12, y2: 4, label: 'd', lx: 11.3, ly: 3.72 },
+          givenPoints: [
+            { lbl: 'M', x: 2, y: 4, dx: -22, dy: -10 },
+            { lbl: 'N', x: 5, y: 1, dx: -7, dy: -12 },
+            { lbl: 'P', x: 10, y: 4, dx: 10, dy: -10 }
+          ],
+          requiredEdges: [
+            [[2,4], [5,7]],
+            [[5,7], [10,4]]
+          ],
+          targetLabels: [
+            { lbl: "N'", x: 5, y: 7, dx: -7, dy: 20 }
+          ]
+        },
+        scratchHint: '<strong>Cách vẽ:</strong> Xác định điểm <strong>N\'</strong> đối xứng với N qua trục ngang <strong>d</strong> (cách trục d 3 ô phía dưới), sau đó kéo nối <strong>M → N\'</strong> và <strong>N\' → P</strong> trên lưới!',
+        statementHtml: `
+          <div class="q-title-text">Câu 2. Đối xứng qua trục ngang</div>
+          <div class="q-desc-text">Cho nửa trên MNP của một hình cánh diều và trục đối xứng <strong>d</strong> nằm ngang trên lưới ô vuông. Hãy <strong>vẽ phần còn lại phía dưới của hình cánh diều</strong> trên bảng lưới bên phải và trả lời:</div>
+          <ul class="q-sublist">
+            <li><strong>a) &amp; b)</strong> Xác định điểm đối xứng của M, N, P qua trục <strong>d</strong> và vẽ nửa dưới của hình cánh diều trên lưới.</li>
+            <li><strong>c)</strong> Giải thích vì sao hai nửa hình đối xứng nhau qua trục <strong>d</strong>.</li>
+          </ul>
+        `,
+        fields: [
+          {
+            id: 'symM',
+            label: 'Điểm đối xứng với M qua trục d là:',
+            type: 'select',
+            expected: 'M',
+            options: [
+              { value: '', text: '-- Chọn đáp án --' },
+              { value: 'M', text: 'Chính điểm M (vì M nằm trên trục d)' },
+              { value: 'P', text: 'Điểm P' },
+              { value: '2', text: 'Điểm cách trục d 2 ô phía dưới' }
+            ]
+          },
+          {
+            id: 'distN',
+            label: 'Điểm N\' đối xứng với N nằm phía dưới và cách trục d mấy ô?',
+            type: 'number',
+            expected: '3',
+            placeholder: 'Nhập số ô...'
+          },
+          {
+            id: 'symP',
+            label: 'Điểm đối xứng với P qua trục d là:',
+            type: 'select',
+            expected: 'P',
+            options: [
+              { value: '', text: '-- Chọn đáp án --' },
+              { value: 'P', text: 'Chính điểm P (vì P nằm trên trục d)' },
+              { value: 'M', text: 'Điểm M' },
+              { value: '3', text: 'Điểm cách trục d 3 ô phía dưới' }
+            ]
+          },
+          {
+            id: 'reason',
+            label: 'Vì sao hai nửa hình đối xứng nhau qua trục d?',
+            type: 'select',
+            expected: 'fold',
+            options: [
+              { value: '', text: '-- Chọn giải thích đúng --' },
+              { value: 'fold', text: 'Khi gấp theo trục d, nửa trên chồng khít lên nửa dưới (d là đường trung trực của NN\')' },
+              { value: 'rot', text: 'Vì quay hình 90° quanh điểm M thì hai nửa trùng nhau' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 3,
+        level: 'Dựng hình tâm đối xứng',
+        isChallenge: false,
+        maxPoints: 1.25,
+        shortTitle: 'Dựng đường gấp khúc đối xứng ABCD qua tâm O',
+        gridSpec: {
+          cols: 12,
+          rows: 10,
+          givenPolyline: [[1,1], [5,1], [4,4], [2,3]],
+          centerO: { x: 6, y: 5, lbl: 'O' },
+          givenPoints: [
+            { lbl: 'A', x: 1, y: 1, dx: -18, dy: -8 },
+            { lbl: 'B', x: 5, y: 1, dx: 8, dy: -8 },
+            { lbl: 'C', x: 4, y: 4, dx: 10, dy: 6 },
+            { lbl: 'D', x: 2, y: 3, dx: -20, dy: 8 }
+          ],
+          requiredEdges: [
+            [[11,9], [7,9]],
+            [[7,9], [8,6]],
+            [[8,6], [10,7]]
+          ],
+          targetLabels: [
+            { lbl: "A'", x: 11, y: 9, dx: 8, dy: 14 },
+            { lbl: "B'", x: 7, y: 9, dx: -16, dy: 16 },
+            { lbl: "C'", x: 8, y: 6, dx: -22, dy: -4 },
+            { lbl: "D'", x: 10, y: 7, dx: 8, dy: 4 }
+          ]
+        },
+        scratchHint: '<strong>Cách vẽ:</strong> Lấy đối xứng từng điểm qua tâm <strong>O</strong> rồi kéo nối lần lượt <strong>A\' → B\' → C\' → D\'</strong> trên lưới ô vuông!',
+        statementHtml: `
+          <div class="q-title-text">Câu 3. Dựng hình qua tâm O</div>
+          <div class="q-desc-text">Cho đường gấp khúc ABCD và tâm đối xứng O trên lưới ô vuông. Hãy <strong>vẽ đường gấp khúc A'B'C'D' đối xứng với ABCD qua tâm O</strong> trên bảng lưới bên phải và trả lời:</div>
+          <ul class="q-sublist">
+            <li><strong>a) &amp; b)</strong> Xác định các điểm A', B', C', D' đối xứng với A, B, C, D qua tâm O và vẽ đường gấp khúc A'B'C'D' trên lưới.</li>
+            <li><strong>c)</strong> Nêu mối quan hệ giữa từng cặp điểm tương ứng (A và A', B và B', C và C', D và D') với tâm O.</li>
+          </ul>
+        `,
+        fields: [
+          {
+            id: 'relO',
+            label: 'Mối quan hệ của tâm O đối với mỗi đoạn thẳng AA\', BB\', CC\', DD\' là gì?',
+            type: 'select',
+            expected: 'midpoint',
+            options: [
+              { value: '', text: '-- Chọn câu trả lời chính xác --' },
+              { value: 'midpoint', text: 'Tâm O là trung điểm của mỗi đoạn thẳng AA\', BB\', CC\', DD\'' },
+              { value: 'perp', text: 'Tâm O nằm ngoài và vuông góc với các đoạn thẳng đó' },
+              { value: 'parallel', text: 'Các đoạn thẳng AA\', BB\', CC\', DD\' song song với nhau' }
+            ]
+          },
+          {
+            id: 'rightOfO',
+            label: 'Từ tâm O đi sang phải mấy ô và đi xuống dưới mấy ô để tới điểm C\'? (Nhập dạng: phải,xuống)',
+            type: 'text',
+            expected: '2,1',
+            placeholder: 'VD: 2,1'
+          },
+          {
+            id: 'lenAB',
+            label: 'Đoạn thẳng A\'B\' dài bằng bao nhiêu cạnh ô vuông?',
+            type: 'number',
+            expected: '4',
+            placeholder: 'Nhập số ô...'
+          }
+        ]
+      },
+      {
+        id: 4,
+        level: 'Phân tích đối xứng',
+        isChallenge: false,
+        maxPoints: 1.25,
+        shortTitle: 'Hình ngôi sao 6 cánh',
+        gridSpec: null,
+        scratchHint: 'Bảng nháp tự do: Em có thể phác thảo các trục đối xứng của hình ngôi sao 6 cánh nếu cần.',
+        statementHtml: `
+          <div class="q-title-text">Câu 4. Hình ngôi sao 6 cánh</div>
+          <div class="q-desc-text">Hình ngôi sao 6 cánh được ghép từ một hình lục giác đều ở giữa và 6 tam giác đều bằng nhau ở 6 cạnh xung quanh.</div>
+          <div class="diagram-stage">${SVG_Q4_STAR}</div>
+          <ul class="q-sublist">
+            <li><strong>a)</strong> Hình ngôi sao 6 cánh có bao nhiêu trục đối xứng?</li>
+            <li><strong>b)</strong> Xác định vị trí các trục đối xứng đó.</li>
+            <li><strong>c) &amp; d)</strong> Hình có tâm đối xứng không? Giải thích bằng phép quay 180°.</li>
+          </ul>
+        `,
+        fields: [
+          {
+            id: 'axesCount',
+            label: 'a) Số trục đối xứng của hình ngôi sao 6 cánh:',
+            type: 'number',
+            expected: '6',
+            placeholder: 'Nhập số...'
+          },
+          {
+            id: 'axesPos',
+            label: 'b) Vị trí các trục đối xứng đó:',
+            type: 'select',
+            expected: 'both',
+            options: [
+              { value: '', text: '-- Chọn mô tả đúng --' },
+              { value: 'both', text: '3 đường thẳng đi qua 2 đỉnh cánh đối diện và 3 đường thẳng đi qua trung điểm 2 cạnh đáy đối diện' },
+              { value: 'onlyTips', text: 'Chỉ có 3 đường thẳng đi qua các đỉnh nhọn đối diện' },
+              { value: 'none', text: 'Không có trục đối xứng nào' }
+            ]
+          },
+          {
+            id: 'hasCenter',
+            label: 'c) Hình ngôi sao 6 cánh có tâm đối xứng không?',
+            type: 'select',
+            expected: 'yes',
+            options: [
+              { value: '', text: '-- Chọn Có / Không --' },
+              { value: 'yes', text: 'Có, tâm đối xứng là tâm O của hình lục giác đều ở giữa' },
+              { value: 'no', text: 'Không có tâm đối xứng' }
+            ]
+          },
+          {
+            id: 'rot180',
+            label: 'd) Giải thích bằng phép quay 180° quanh tâm O:',
+            type: 'select',
+            expected: 'match',
+            options: [
+              { value: '', text: '-- Chọn giải thích đúng --' },
+              { value: 'match', text: 'Khi quay hình 180° quanh tâm O, hình thu được chồng khít với chính hình ban đầu' },
+              { value: 'nomatch', text: 'Khi quay 180°, các cánh nhọn hướng ngược lại nên không trùng khít' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 5,
+        level: 'Tổng hợp bảng phân tích',
+        isChallenge: false,
+        maxPoints: 2.0,
+        shortTitle: 'Phân tích 4 hình ghép (Hình 1 – Hình 4)',
+        gridSpec: null,
+        scratchHint: 'Bảng nháp tự do: Quan sát kỹ số đỉnh, số cạnh đều và phép quay 180° của từng hình từ Hình 1 đến Hình 4.',
+        statementHtml: `
+          <div class="q-title-text">Câu 5. Phân tích các hình ghép</div>
+          <div class="q-desc-text">Quan sát 4 hình minh họa dưới đây và hoàn thành bảng xác định số trục đối xứng và tâm đối xứng của mỗi hình:</div>
+          <div class="diagram-stage">${SVG_Q5_FOUR_SHAPES}</div>
+        `,
+        customTableMode: true,
+        fields: [
+          { id: 'h1_ax', label: 'Hình 1 - Số trục đối xứng', type: 'number', expected: '4' },
+          { id: 'h1_ce', label: 'Hình 1 - Tâm đối xứng', type: 'select', expected: 'Có' },
+          { id: 'h2_ax', label: 'Hình 2 - Số trục đối xứng', type: 'number', expected: '8' },
+          { id: 'h2_ce', label: 'Hình 2 - Tâm đối xứng', type: 'select', expected: 'Có' },
+          { id: 'h3_ax', label: 'Hình 3 - Số trục đối xứng', type: 'number', expected: '4' },
+          { id: 'h3_ce', label: 'Hình 3 - Tâm đối xứng', type: 'select', expected: 'Có' },
+          { id: 'h4_ax', label: 'Hình 4 - Số trục đối xứng', type: 'number', expected: '1' },
+          { id: 'h4_ce', label: 'Hình 4 - Tâm đối xứng', type: 'select', expected: 'Không' }
+        ]
+      },
+      {
+        id: 6,
+        level: '★ Câu thử thách',
+        isChallenge: true,
+        maxPoints: 1.5,
+        shortTitle: 'Thử thách thẻ chữ số điện tử 2, 5, 0',
+        gridSpec: null,
+        scratchHint: 'Bảng nháp tự do: Thử viết số gồm 3 chữ số 2, 5, 0 vào bảng nháp rồi xoay ngược 180° để kiểm tra!',
+        statementHtml: `
+          <div class="q-title-text">Câu 6. Thử thách với chữ số điện tử</div>
+          <div class="q-desc-text">Cho 3 thẻ số <strong>2, 5, 0</strong> hiển thị theo kiểu chữ điện tử 7 đoạn (như hình dưới). Mỗi thẻ chỉ dùng một lần để ghép thành số tự nhiên có 3 chữ số khác nhau có tâm đối xứng.</div>
+          <div class="diagram-stage">${SVG_Q6_DIGITS}</div>
+          <ul class="q-sublist">
+            <li><strong>a)</strong> Quan sát sự thay đổi hình dạng của từng chữ số 2, 5, 0 khi quay 180°.</li>
+            <li><strong>b)</strong> Xác định chữ số bắt buộc phải đặt ở vị trí chính giữa (hàng chục).</li>
+            <li><strong>c)</strong> Tìm tất cả các số có 3 chữ số thỏa mãn yêu cầu đề bài.</li>
+          </ul>
+        `,
+        fields: [
+          {
+            id: 'rot25',
+            label: 'a) Khi quay 180°, chữ số điện tử 2 biến thành số mấy?',
+            type: 'number',
+            expected: '5',
+            placeholder: 'Nhập chữ số...'
+          },
+          {
+            id: 'midDigit',
+            label: 'b) Chữ số bắt buộc đặt ở vị trí chính giữa (hàng chục) là:',
+            type: 'number',
+            expected: '0',
+            placeholder: 'Nhập chữ số...'
+          },
+          {
+            id: 'allNums',
+            label: 'c) Tất cả các số có 3 chữ số thỏa mãn đề bài (ngăn cách bằng dấu phẩy):',
+            type: 'text',
+            expectedSet: ['205', '502'],
+            placeholder: 'VD: 205, 502'
+          }
+        ]
+      },
+      {
+        id: 7,
+        level: '★ Bài toán tổng hợp',
+        isChallenge: true,
+        maxPoints: 1.5,
+        shortTitle: 'Hình lục giác đều ghép 6 hình vuông',
+        gridSpec: null,
+        scratchHint: 'Bảng nháp tự do: Dùng bảng nháp bên dưới để kiểm tra các trục đối xứng đi qua tâm O của hình.',
+        statementHtml: `
+          <div class="q-title-text">Câu 7. Bài toán tổng hợp hình học</div>
+          <div class="q-desc-text">Cho một hình phẳng được ghép cân đối quanh tâm O từ một hình lục giác đều ở chính giữa và 6 hình vuông bằng nhau gắn vào 6 cạnh của lục giác đều đó.</div>
+          <div class="diagram-stage">${SVG_Q7_HEX_SQUARES}</div>
+          <ul class="q-sublist">
+            <li><strong>a)</strong> Xác định số trục đối xứng của hình phẳng trên và mô tả vị trí các trục đó.</li>
+            <li><strong>b)</strong> Xác định tâm đối xứng của hình (nếu có).</li>
+            <li><strong>c) &amp; d)</strong> Giải thích bằng phép gấp / phép quay 180° và nêu sự khác nhau giữa trục đối xứng với tâm đối xứng.</li>
+          </ul>
+        `,
+        fields: [
+          {
+            id: 'hexAxes',
+            label: 'a) Số trục đối xứng của hình phẳng trên là:',
+            type: 'number',
+            expected: '6',
+            placeholder: 'Nhập số...'
+          },
+          {
+            id: 'hexAxesDesc',
+            label: 'Vị trí 6 trục đối xứng đó đi qua đâu?',
+            type: 'select',
+            expected: 'all6',
+            options: [
+              { value: '', text: '-- Chọn đáp án đúng --' },
+              { value: 'all6', text: '3 trục đi qua 2 đỉnh đối diện của lục giác đều và 3 trục đi qua tâm 2 hình vuông đối diện' },
+              { value: 'onlySq', text: 'Chỉ đi qua tâm 2 hình vuông đối diện (3 trục)' }
+            ]
+          },
+          {
+            id: 'hexCenter',
+            label: 'b) & c) Tâm đối xứng của hình nằm ở đâu?',
+            type: 'select',
+            expected: 'centerO',
+            options: [
+              { value: '', text: '-- Chọn đáp án đúng --' },
+              { value: 'centerO', text: 'Tại tâm O của hình lục giác đều ở chính giữa (quay 180° quanh O hình chồng khít chính nó)' },
+              { value: 'noCenter', text: 'Hình không có tâm đối xứng' }
+            ]
+          },
+          {
+            id: 'diffConcept',
+            label: 'd) Sự khác nhau cơ bản giữa trục đối xứng và tâm đối xứng:',
+            type: 'select',
+            expected: 'lineVsPoint',
+            options: [
+              { value: '', text: '-- Chọn phát biểu đúng --' },
+              { value: 'lineVsPoint', text: 'Trục đối xứng là một đường thẳng (kiểm tra bằng phép gấp đôi), còn tâm đối xứng là một điểm (kiểm tra bằng phép quay 180°)' },
+              { value: 'same', text: 'Trục đối xứng và tâm đối xứng đều là một điểm nằm ở giữa hình' }
+            ]
+          }
+        ]
+      }
+    ];
+
+    function formatVNScore(val) {
+      const rounded = Math.round(val * 100) / 100;
+      return String(rounded).replace('.', ',');
+    }
+
+    /* =====================================================================
+     * WEB AUDIO FEEDBACK ENGINE
+     * ===================================================================== */
+    const SoundFX = (() => {
+      let enabled = true;
+      let ctx = null;
+
+      function getCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+        return ctx;
+      }
+
+      function playTone(freq, startOffset, duration, type = 'sine', gainPeak = 0.16) {
+        const c = getCtx();
+        if (!c || !enabled) return;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, c.currentTime + startOffset);
+        gain.gain.setValueAtTime(0.001, c.currentTime + startOffset);
+        gain.gain.exponentialRampToValueAtTime(gainPeak, c.currentTime + startOffset + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + startOffset + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(c.currentTime + startOffset);
+        osc.stop(c.currentTime + startOffset + duration + 0.02);
+      }
+
+      return {
+        isEnabled: () => enabled,
+        toggle: () => { enabled = !enabled; return enabled; },
+        correct: () => {
+          playTone(523.25, 0, 0.14, 'triangle', 0.18);
+          playTone(659.25, 0.11, 0.16, 'triangle', 0.18);
+          playTone(783.99, 0.22, 0.26, 'triangle', 0.20);
+        },
+        wrong: () => {
+          playTone(260, 0, 0.16, 'sawtooth', 0.10);
+          playTone(205, 0.14, 0.22, 'sawtooth', 0.10);
+        },
+        snap: () => {
+          playTone(620, 0, 0.06, 'sine', 0.08);
+        },
+        complete: () => {
+          [523.25, 659.25, 783.99, 1046.5].forEach((hz, i) => playTone(hz, i * 0.11, 0.28, 'triangle', 0.20));
+        }
+      };
+    })();
+
+    /* =====================================================================
+     * INTERACTIVE GRID & SCRATCHPAD ENGINE (100% EXACT CURSOR ALIGNMENT)
+     * ===================================================================== */
+    const GridBoard = (() => {
+      const wrap = document.getElementById('canvas-wrap');
+      const canvas = document.getElementById('scratch-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let currentQIdx = 0;
+      let mode = 'pen';
+      let color = '#1D4ED8';
+      let isPointerDown = false;
+      let locked = false;
+
+      const gridEdgesByQ = {};
+      let dragStartNode = null;
+      let hoverNode = null;
+      let currentPointerPx = null;
+
+      const freeStrokesByQ = {};
+      let activeFreeStroke = null;
+
+      function getSpec() {
+        return QUESTIONS[currentQIdx]?.gridSpec || null;
+      }
+
+      function syncCanvasSize() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width < 20 || rect.height < 20) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const targetW = Math.round(rect.width * dpr);
+        const targetH = Math.round(rect.height * dpr);
+        if (canvas.width !== targetW || canvas.height !== targetH) {
+          canvas.width = targetW;
+          canvas.height = targetH;
+        }
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        redraw();
+      }
+
+      function getPointerCssPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top,
+          w: rect.width,
+          h: rect.height
+        };
+      }
+
+      function gridToCss(gx, gy, spec, w, h) {
+        return {
+          x: (gx / spec.cols) * w,
+          y: (gy / spec.rows) * h
+        };
+      }
+
+      function cssToNearestGridNode(px, py, spec, w, h) {
+        const cellW = w / spec.cols;
+        const cellH = h / spec.rows;
+        const gx = Math.round(px / cellW);
+        const gy = Math.round(py / cellH);
+        if (gx < 0 || gx > spec.cols || gy < 0 || gy > spec.rows) return null;
+        const nodePx = gridToCss(gx, gy, spec, w, h);
+        const dist = Math.hypot(px - nodePx.x, py - nodePx.y);
+        if (dist <= Math.max(cellW, cellH) * 0.48) {
+          return { gx, gy, x: nodePx.x, y: nodePx.y };
+        }
+        return null;
+      }
+
+      function edgeKey(a, b) {
+        const p1 = `${a[0]},${a[1]}`;
+        const p2 = `${b[0]},${b[1]}`;
+        return p1 < p2 ? `${p1}|${p2}` : `${p2}|${p1}`;
+      }
+
+      function toggleGridEdge(qIdx, a, b, strokeColor) {
+        if (locked) return;
+        if (a[0] === b[0] && a[1] === b[1]) return;
+        if (!gridEdgesByQ[qIdx]) gridEdgesByQ[qIdx] = [];
+        const key = edgeKey(a, b);
+        const existIdx = gridEdgesByQ[qIdx].findIndex(item => edgeKey(item.a, item.b) === key);
+        if (existIdx >= 0) {
+          if (mode === 'eraser') {
+            gridEdgesByQ[qIdx].splice(existIdx, 1);
+          }
+        } else if (mode !== 'eraser') {
+          gridEdgesByQ[qIdx].push({ a: [...a], b: [...b], color: strokeColor });
+          SoundFX.snap();
+        }
+        updateGridStatusBadge();
+      }
+
+      function evaluateGridDrawing(qIdx) {
+        const spec = QUESTIONS[qIdx]?.gridSpec;
+        if (!spec) return { valid: true, matched: 0, total: 0, extra: 0 };
+
+        const drawn = gridEdgesByQ[qIdx] || [];
+        const requiredKeys = new Set(spec.requiredEdges.map(e => edgeKey(e[0], e[1])));
+        const drawnKeys = new Set(drawn.map(e => edgeKey(e.a, e.b)));
+
+        let matched = 0;
+        requiredKeys.forEach(k => {
+          if (drawnKeys.has(k)) matched++;
+        });
+
+        let extra = 0;
+        drawnKeys.forEach(k => {
+          if (!requiredKeys.has(k)) extra++;
+        });
+
+        return {
+          valid: matched === requiredKeys.size && extra === 0,
+          matched,
+          total: requiredKeys.size,
+          extra
+        };
+      }
+
+      function updateGridStatusBadge() {
+        const spec = getSpec();
+        const statusRow = document.getElementById('grid-status-row');
+        const pill = document.getElementById('grid-status-pill');
+        if (!spec) {
+          statusRow.style.display = 'none';
+          return;
+        }
+        statusRow.style.display = 'flex';
+        const res = evaluateGridDrawing(currentQIdx);
+        if (res.valid) {
+          pill.className = 'grid-status-pill is-done';
+          pill.textContent = `✓ Đã dựng chính xác toàn bộ hình (${res.matched}/${res.total} cạnh)!`;
+        } else if (res.extra > 0) {
+          pill.className = 'grid-status-pill';
+          pill.textContent = `⚠️ Đúng ${res.matched}/${res.total} cạnh (có ${res.extra} đoạn thừa — dùng Tẩy để xóa)`;
+        } else {
+          pill.className = 'grid-status-pill';
+          pill.textContent = `⏳ Đã nối đúng ${res.matched}/${res.total} cạnh trên lưới`;
+        }
+      }
+
+      function drawGridScene(spec, w, h) {
+        ctx.fillStyle = '#FFFDF7';
+        ctx.fillRect(0, 0, w, h);
+
+        const cellW = w / spec.cols;
+        const cellH = h / spec.rows;
+
+        ctx.strokeStyle = '#CBD5E1';
+        ctx.lineWidth = 1.2;
+        for (let c = 0; c <= spec.cols; c++) {
+          const x = c * cellW;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, h);
+          ctx.stroke();
+        }
+        for (let r = 0; r <= spec.rows; r++) {
+          const y = r * cellH;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+
+        ctx.strokeStyle = '#94A3B8';
+        ctx.lineWidth = 2.2;
+        ctx.strokeRect(0, 0, w, h);
+
+        if (spec.givenPolygon) {
+          ctx.save();
+          ctx.beginPath();
+          spec.givenPolygon.forEach(([gx, gy], idx) => {
+            const p = gridToCss(gx, gy, spec, w, h);
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.closePath();
+          ctx.fillStyle = 'rgba(59, 130, 246, 0.13)';
+          ctx.fill();
+          ctx.strokeStyle = '#1E293B';
+          ctx.lineWidth = 3.2;
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (spec.givenPolyline) {
+          ctx.save();
+          ctx.beginPath();
+          spec.givenPolyline.forEach(([gx, gy], idx) => {
+            const p = gridToCss(gx, gy, spec, w, h);
+            if (idx === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          });
+          ctx.strokeStyle = '#1E293B';
+          ctx.lineWidth = 3.2;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (spec.axis) {
+          const p1 = gridToCss(spec.axis.x1, spec.axis.y1, spec, w, h);
+          const p2 = gridToCss(spec.axis.x2, spec.axis.y2, spec, w, h);
+          const pl = gridToCss(spec.axis.lx, spec.axis.ly, spec, w, h);
+          ctx.save();
+          ctx.setLineDash([9, 6]);
+          ctx.strokeStyle = '#DC2626';
+          ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = '#DC2626';
+          ctx.font = '800 20px "Be Vietnam Pro", sans-serif';
+          ctx.fillText(spec.axis.label, pl.x, pl.y);
+          ctx.restore();
+        }
+
+        if (spec.centerO) {
+          const po = gridToCss(spec.centerO.x, spec.centerO.y, spec, w, h);
+          ctx.save();
+          ctx.fillStyle = '#DC2626';
+          ctx.beginPath();
+          ctx.arc(po.x, po.y, 6, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = '800 19px "Be Vietnam Pro", sans-serif';
+          ctx.fillText(spec.centerO.lbl, po.x + 10, po.y - 8);
+          ctx.restore();
+        }
+
+        ctx.save();
+        spec.givenPoints.forEach(pt => {
+          const p = gridToCss(pt.x, pt.y, spec, w, h);
+          ctx.fillStyle = '#0F172A';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 5.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.font = '700 17px "Be Vietnam Pro", sans-serif';
+          ctx.fillText(pt.lbl, p.x + pt.dx, p.y + pt.dy);
+        });
+        ctx.restore();
+
+        const drawn = gridEdgesByQ[currentQIdx] || [];
+        drawn.forEach(seg => {
+          const p1 = gridToCss(seg.a[0], seg.a[1], spec, w, h);
+          const p2 = gridToCss(seg.b[0], seg.b[1], spec, w, h);
+          ctx.save();
+          ctx.strokeStyle = seg.color || '#1D4ED8';
+          ctx.lineWidth = 3.6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.stroke();
+
+          ctx.fillStyle = seg.color || '#1D4ED8';
+          [p1, p2].forEach(pt => {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 5.2, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.restore();
+        });
+
+        const evalRes = evaluateGridDrawing(currentQIdx);
+        if (evalRes.valid && spec.targetLabels) {
+          ctx.save();
+          ctx.fillStyle = '#15803D';
+          ctx.font = '800 17px "Be Vietnam Pro", sans-serif';
+          spec.targetLabels.forEach(tl => {
+            const p = gridToCss(tl.x, tl.y, spec, w, h);
+            ctx.fillText(tl.lbl, p.x + tl.dx, p.y + tl.dy);
+          });
+          ctx.restore();
+        }
+
+        if (!locked && dragStartNode && currentPointerPx) {
+          const endPos = hoverNode ? { x: hoverNode.x, y: hoverNode.y } : currentPointerPx;
+          ctx.save();
+          ctx.setLineDash([6, 5]);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(dragStartNode.x, dragStartNode.y);
+          ctx.lineTo(endPos.x, endPos.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        if (!locked) {
+          const activeNode = hoverNode || dragStartNode;
+          if (activeNode) {
+            ctx.save();
+            ctx.fillStyle = mode === 'eraser' ? 'rgba(220, 38, 38, 0.25)' : 'rgba(29, 78, 216, 0.25)';
+            ctx.beginPath();
+            ctx.arc(activeNode.x, activeNode.y, 12, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = mode === 'eraser' ? '#DC2626' : color;
+            ctx.beginPath();
+            ctx.arc(activeNode.x, activeNode.y, 5.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+      }
+
+      function drawFreeScratchScene(w, h) {
+        ctx.clearRect(0, 0, w, h);
+        const strokes = freeStrokesByQ[currentQIdx] || [];
+        strokes.forEach(st => {
+          if (!st.points || st.points.length === 0) return;
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          if (st.mode === 'eraser') {
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.lineWidth = 24;
+          } else {
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.strokeStyle = st.color;
+            ctx.lineWidth = 3.0;
+          }
+          ctx.beginPath();
+          st.points.forEach((pt, idx) => {
+            const px = pt.nx * w;
+            const py = pt.ny * h;
+            if (idx === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          });
+          ctx.stroke();
+          ctx.restore();
+        });
+      }
+
+      function redraw() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width < 10 || rect.height < 10) return;
+        const spec = getSpec();
+        if (spec) {
+          drawGridScene(spec, rect.width, rect.height);
+        } else {
+          drawFreeScratchScene(rect.width, rect.height);
+        }
+      }
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (locked) return;
+        e.preventDefault();
+        canvas.setPointerCapture?.(e.pointerId);
+        isPointerDown = true;
+        const pos = getPointerCssPos(e);
+        currentPointerPx = pos;
+        const spec = getSpec();
+
+        if (spec) {
+          const node = cssToNearestGridNode(pos.x, pos.y, spec, pos.w, pos.h);
+          if (node) {
+            if (!dragStartNode) {
+              dragStartNode = node;
+            } else {
+              if (dragStartNode.gx !== node.gx || dragStartNode.gy !== node.gy) {
+                toggleGridEdge(currentQIdx, [dragStartNode.gx, dragStartNode.gy], [node.gx, node.gy], color);
+                dragStartNode = null;
+              } else {
+                dragStartNode = null;
+              }
+            }
+          }
+          redraw();
+        } else {
+          if (!freeStrokesByQ[currentQIdx]) freeStrokesByQ[currentQIdx] = [];
+          activeFreeStroke = {
+            mode,
+            color,
+            points: [{ nx: pos.x / pos.w, ny: pos.y / pos.h }]
+          };
+          freeStrokesByQ[currentQIdx].push(activeFreeStroke);
+          redraw();
+        }
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        if (locked) return;
+        const pos = getPointerCssPos(e);
+        currentPointerPx = pos;
+        const spec = getSpec();
+
+        if (spec) {
+          hoverNode = cssToNearestGridNode(pos.x, pos.y, spec, pos.w, pos.h);
+          redraw();
+        } else if (isPointerDown && activeFreeStroke) {
+          e.preventDefault();
+          if (mode === 'line' && activeFreeStroke.points.length > 1) {
+            activeFreeStroke.points[1] = { nx: pos.x / pos.w, ny: pos.y / pos.h };
+          } else {
+            activeFreeStroke.points.push({ nx: pos.x / pos.w, ny: pos.y / pos.h });
+          }
+          redraw();
+        }
+      });
+
+      canvas.addEventListener('pointerup', (e) => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        const pos = getPointerCssPos(e);
+        const spec = getSpec();
+
+        if (spec && dragStartNode) {
+          const endNode = cssToNearestGridNode(pos.x, pos.y, spec, pos.w, pos.h);
+          if (endNode && (endNode.gx !== dragStartNode.gx || endNode.gy !== dragStartNode.gy)) {
+            toggleGridEdge(currentQIdx, [dragStartNode.gx, dragStartNode.gy], [endNode.gx, endNode.gy], color);
+            dragStartNode = null;
+          }
+          redraw();
+        } else {
+          activeFreeStroke = null;
+        }
+      });
+
+      canvas.addEventListener('pointerleave', () => {
+        hoverNode = null;
+        currentPointerPx = null;
+        redraw();
+      });
+
+      document.querySelectorAll('#scratch-tools .color-swatch').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          if (locked) return;
+          color = sw.dataset.color;
+          if (mode === 'eraser') setMode('pen');
+          document.querySelectorAll('#scratch-tools .color-swatch').forEach((x) => x.classList.toggle('is-active', x === sw));
+        });
+      });
+
+      function setMode(m) {
+        if (locked) return;
+        mode = m;
+        document.getElementById('tool-pen').classList.toggle('is-active', m === 'pen');
+        document.getElementById('tool-line').classList.toggle('is-active', m === 'line');
+        document.getElementById('tool-eraser').classList.toggle('is-active', m === 'eraser');
+      }
+
+      function undo() {
+        if (locked) return;
+        const spec = getSpec();
+        if (spec) {
+          if (gridEdgesByQ[currentQIdx]?.length) {
+            gridEdgesByQ[currentQIdx].pop();
+            dragStartNode = null;
+            updateGridStatusBadge();
+            redraw();
+          }
+        } else {
+          if (freeStrokesByQ[currentQIdx]?.length) {
+            freeStrokesByQ[currentQIdx].pop();
+            redraw();
+          }
+        }
+      }
+
+      function clear() {
+        if (locked) return;
+        const spec = getSpec();
+        if (spec) {
+          gridEdgesByQ[currentQIdx] = [];
+          dragStartNode = null;
+          updateGridStatusBadge();
+        } else {
+          freeStrokesByQ[currentQIdx] = [];
+        }
+        redraw();
+      }
+
+      function setLocked(isLocked) {
+        locked = isLocked;
+        ['tool-pen', 'tool-line', 'tool-eraser', 'tool-undo', 'tool-clear'].forEach(id => {
+          const btn = document.getElementById(id);
+          if (btn) btn.disabled = isLocked;
+        });
+        redraw();
+      }
+
+      function loadForQuestion(qIdx, isSolved) {
+        currentQIdx = qIdx;
+        dragStartNode = null;
+        hoverNode = null;
+        locked = !!isSolved;
+        const spec = getSpec();
+        if (spec) {
+          wrap.classList.remove('is-free-scratch');
+          wrap.style.aspectRatio = `${spec.cols} / ${spec.rows}`;
+        } else {
+          wrap.classList.add('is-free-scratch');
+          wrap.style.aspectRatio = 'auto';
+        }
+        setLocked(locked);
+        updateGridStatusBadge();
+        requestAnimationFrame(() => syncCanvasSize());
+      }
+
+      function exportGridSnapshots() {
+        const snapshots = [];
+        const prevIdx = currentQIdx;
+        QUESTIONS.forEach((q, idx) => {
+          if (!q.gridSpec) return;
+          const edges = gridEdgesByQ[idx] || [];
+          if (edges.length === 0) return;
+          const off = document.createElement('canvas');
+          off.width = q.gridSpec.cols * 50;
+          off.height = q.gridSpec.rows * 50;
+          const octx = off.getContext('2d');
+          // Render grid + edges cleanly
+          const savedCtx = ctx;
+          currentQIdx = idx;
+          octx.fillStyle = '#FFFDF7';
+          octx.fillRect(0, 0, off.width, off.height);
+          const cw = off.width / q.gridSpec.cols, ch = off.height / q.gridSpec.rows;
+          octx.strokeStyle = '#CBD5E1'; octx.lineWidth = 1.2;
+          for (let c = 0; c <= q.gridSpec.cols; c++) { octx.beginPath(); octx.moveTo(c*cw,0); octx.lineTo(c*cw,off.height); octx.stroke(); }
+          for (let r = 0; r <= q.gridSpec.rows; r++) { octx.beginPath(); octx.moveTo(0,r*ch); octx.lineTo(off.width,r*ch); octx.stroke(); }
+          if (q.gridSpec.givenPolygon) {
+            octx.beginPath();
+            q.gridSpec.givenPolygon.forEach(([gx,gy], i) => { if (i===0) octx.moveTo(gx*cw,gy*ch); else octx.lineTo(gx*cw,gy*ch); });
+            octx.closePath(); octx.fillStyle='rgba(59,130,246,0.13)'; octx.fill(); octx.strokeStyle='#1E293B'; octx.lineWidth=3; octx.stroke();
+          }
+          if (q.gridSpec.givenPolyline) {
+            octx.beginPath();
+            q.gridSpec.givenPolyline.forEach(([gx,gy], i) => { if (i===0) octx.moveTo(gx*cw,gy*ch); else octx.lineTo(gx*cw,gy*ch); });
+            octx.strokeStyle='#1E293B'; octx.lineWidth=3; octx.stroke();
+          }
+          if (q.gridSpec.axis) {
+            octx.setLineDash([8,6]); octx.strokeStyle='#DC2626'; octx.lineWidth=3;
+            octx.beginPath(); octx.moveTo(q.gridSpec.axis.x1*cw, q.gridSpec.axis.y1*ch); octx.lineTo(q.gridSpec.axis.x2*cw, q.gridSpec.axis.y2*ch); octx.stroke(); octx.setLineDash([]);
+          }
+          edges.forEach(seg => {
+            octx.strokeStyle = seg.color || '#1D4ED8'; octx.lineWidth = 3.5;
+            octx.beginPath(); octx.moveTo(seg.a[0]*cw, seg.a[1]*ch); octx.lineTo(seg.b[0]*cw, seg.b[1]*ch); octx.stroke();
+          });
+          snapshots.push({ qId: q.id, dataUrl: off.toDataURL('image/png') });
+        });
+        currentQIdx = prevIdx;
+        return snapshots;
+      }
+
+      function exportEdges() {
+        return JSON.parse(JSON.stringify(gridEdgesByQ));
+      }
+
+      function importEdges(data) {
+        Object.keys(gridEdgesByQ).forEach(k => delete gridEdgesByQ[k]);
+        if (data && typeof data === 'object') {
+          Object.keys(data).forEach(k => { gridEdgesByQ[k] = data[k]; });
+        }
+      }
+
+      function resetAll() {
+        Object.keys(gridEdgesByQ).forEach(k => delete gridEdgesByQ[k]);
+        Object.keys(freeStrokesByQ).forEach(k => delete freeStrokesByQ[k]);
+        dragStartNode = null;
+        locked = false;
+        updateGridStatusBadge();
+        redraw();
+      }
+
+      if (window.ResizeObserver) {
+        const ro = new ResizeObserver(() => syncCanvasSize());
+        ro.observe(wrap);
+      }
+      window.addEventListener('resize', syncCanvasSize);
+
+      return { setMode, undo, clear, loadForQuestion, evaluateGridDrawing, resetAll, syncCanvasSize, exportEdges, importEdges, exportGridSnapshots };
+    })();
+
+    /* =====================================================================
+     * PRACTICE ROOM APP CONTROLLER (BTVN TỰ DO CHỌN CÂU + LƯU ĐIỂM GOOGLE SHEETS)
+     * ===================================================================== */
+    const PracticeApp = (() => {
+      let studentName = '';
+      let className = '';
+      let currentIdx = 0;
+      let isSubmitted = false;
+      let submittedAtText = null;
+      let submittedRecordId = null;
+      let cloudSyncStatus = '';
+
+      let results = QUESTIONS.map(() => ({
+        solved: false,
+        attempts: 0,
+        earnedPoints: 0,
+        savedValues: {}
+      }));
+
+      const feedbackEl = document.getElementById('feedback-box');
+      const checkBtn = document.getElementById('submit-btn');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.studentName) {
+            studentName = parsed.studentName;
+            className = parsed.className || '';
+            isSubmitted = !!parsed.isSubmitted;
+            submittedAtText = parsed.submittedAtText || null;
+            submittedRecordId = parsed.submittedRecordId || null;
+            if (Array.isArray(parsed.results) && parsed.results.length === QUESTIONS.length) {
+              results = parsed.results;
+            }
+            if (parsed.gridEdges) {
+              GridBoard.importEdges(parsed.gridEdges);
+            }
+          }
+        } catch (e) {}
+      }
+
+      function persistLocalState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            studentName,
+            className,
+            isSubmitted,
+            submittedAtText,
+            submittedRecordId,
+            results,
+            gridEdges: GridBoard.exportEdges()
+          }));
+        } catch (e) {}
+      }
+
+      function startHomework(e) {
+        e.preventDefault();
+        const nameVal = (document.getElementById('stu-fullname')?.value || '').trim();
+        const classVal = (document.getElementById('stu-class')?.value || '').trim();
+        if (!nameVal || !classVal) return;
+
+        studentName = nameVal;
+        className = classVal;
+        persistLocalState();
+        enterWorkspaceUI();
+      }
+
+      function enterWorkspaceUI() {
+        document.getElementById('student-intro-screen').style.display = 'none';
+        document.getElementById('stepper-bar').style.display = 'grid';
+        document.getElementById('live-score-badge').style.display = 'inline-flex';
+        document.getElementById('top-submit-btn').style.display = 'inline-block';
+        document.getElementById('top-reset-btn').style.display = 'inline-block';
+
+        const chip = document.getElementById('header-student-chip');
+        chip.style.display = 'inline-flex';
+        chip.textContent = `👤 ${studentName} • Lớp ${className}`;
+
+        if (isSubmitted) {
+          showSummary();
+        } else {
+          document.getElementById('practice-workspace').style.display = 'grid';
+          renderQuestion();
+        }
+      }
+
+      function computePointsForAttempt(maxPoints, attempts) {
+        const factor = attempts <= 1 ? 1.0 : attempts === 2 ? 0.8 : attempts === 3 ? 0.6 : 0.4;
+        return Math.round(maxPoints * factor * 100) / 100;
+      }
+
+      function getTotalScore() {
+        const sum = results.reduce((acc, r) => acc + r.earnedPoints, 0);
+        return Math.round(sum * 100) / 100;
+      }
+
+      function updateSavedBadgeUI() {
+        const pill = document.getElementById('saved-status-pill');
+        const topSubmitBtn = document.getElementById('top-submit-btn');
+        if (isSubmitted) {
+          pill.style.display = 'inline-flex';
+          pill.textContent = `✅ Đã lưu điểm: ${formatVNScore(getTotalScore())}/10`;
+          topSubmitBtn.textContent = '📊 Xem bảng điểm';
+        } else {
+          pill.style.display = 'none';
+          topSubmitBtn.textContent = '📤 Nộp bài';
+        }
+      }
+
+      function renderStepper() {
+        const bar = document.getElementById('stepper-bar');
+        bar.innerHTML = QUESTIONS.map((q, idx) => {
+          const r = results[idx];
+          const isCur = idx === currentIdx;
+          const cls = [
+            'step-item',
+            r.solved ? 'is-done' : '',
+            isCur ? 'is-active' : ''
+          ].filter(Boolean).join(' ');
+          const icon = r.solved ? '✓' : isCur ? '●' : '○';
+          return `
+            <button type="button" class="${cls}" onclick="PracticeApp.selectQuestion(${idx})" title="Chuyển tới Câu ${q.id}">
+              <span>${icon} Câu ${q.id}</span>
+              <span class="step-badge-pts">(${formatVNScore(q.maxPoints)}đ)</span>
+            </button>`;
+        }).join('');
+      }
+
+      function updateScoreHeader() {
+        document.getElementById('score-val').textContent = `${formatVNScore(getTotalScore())} / 10`;
+        updateSavedBadgeUI();
+      }
+
+      function saveCurrentInputsToState() {
+        const q = QUESTIONS[currentIdx];
+        const r = results[currentIdx];
+        if (!q || r.solved || isSubmitted) return;
+        q.fields.forEach(f => {
+          const el = document.getElementById(`inp-${f.id}`);
+          if (el) r.savedValues[f.id] = el.value;
+        });
+        persistLocalState();
+      }
+
+      function buildAnswerPanelHtml(q, r) {
+        const disabledAttr = (r.solved || isSubmitted) ? 'disabled' : '';
+        if (q.customTableMode) {
+          const rows = [
+            { title: 'Hình 1 (Vuông ghép 4 tam giác đều)', axId: 'h1_ax', ceId: 'h1_ce' },
+            { title: 'Hình 2 (Hình bát giác đều)', axId: 'h2_ax', ceId: 'h2_ce' },
+            { title: 'Hình 3 (Hình cỏ 4 lá)', axId: 'h3_ax', ceId: 'h3_ce' },
+            { title: 'Hình 4 (Hình thang cân ghép 3 tam giác đều)', axId: 'h4_ax', ceId: 'h4_ce' }
+          ];
+          return `
+            <div class="answer-panel-title">Điền kết quả vào bảng phân tích dưới đây:</div>
+            <table class="analysis-table">
+              <thead>
+                <tr>
+                  <th>Hình</th>
+                  <th style="width:120px;">Số trục ĐX</th>
+                  <th style="width:140px;">Tâm đối xứng?</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rows.map(row => {
+                  const axVal = r.savedValues[row.axId] || '';
+                  const ceVal = r.savedValues[row.ceId] || '';
+                  return `
+                    <tr>
+                      <td style="font-weight:700;">${row.title}</td>
+                      <td>
+                        <input id="inp-${row.axId}" class="field-control" type="number" inputmode="numeric"
+                               value="${axVal}" placeholder="Số..." ${disabledAttr} />
+                      </td>
+                      <td>
+                        <select id="inp-${row.ceId}" class="field-control" ${disabledAttr}>
+                          <option value="" ${ceVal === '' ? 'selected' : ''}>-- Chọn --</option>
+                          <option value="Có" ${ceVal === 'Có' ? 'selected' : ''}>Có</option>
+                          <option value="Không" ${ceVal === 'Không' ? 'selected' : ''}>Không</option>
+                        </select>
+                      </td>
+                    </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          `;
+        }
+
+        return `
+          <div class="answer-panel-title">Nhập câu trả lời của em:</div>
+          <div class="sub-input-grid">
+            ${q.fields.map(f => {
+              const val = r.savedValues[f.id] || '';
+              if (f.type === 'select') {
+                return `
+                  <div class="field-item" style="grid-column: 1 / -1;">
+                    <label class="field-label" for="inp-${f.id}">${f.label}</label>
+                    <select id="inp-${f.id}" class="field-control" ${disabledAttr}>
+                      ${f.options.map(opt => `<option value="${opt.value}" ${val === opt.value ? 'selected' : ''}>${opt.text}</option>`).join('')}
+                    </select>
+                  </div>`;
+              }
+              const inputMode = f.type === 'number' ? 'numeric' : 'text';
+              return `
+                <div class="field-item">
+                  <label class="field-label" for="inp-${f.id}">${f.label}</label>
+                  <input id="inp-${f.id}" class="field-control" type="text" inputmode="${inputMode}"
+                         autocomplete="off" value="${val}" placeholder="${f.placeholder || ''}" ${disabledAttr} />
+                </div>`;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderQuestion() {
+        const q = QUESTIONS[currentIdx];
+        const r = results[currentIdx];
+
+        document.getElementById('q-num-badge').textContent = `Câu ${q.id} / ${QUESTIONS.length}`;
+        const lvlBadge = document.getElementById('q-level-badge');
+        lvlBadge.textContent = `${q.level} • ${formatVNScore(q.maxPoints)} điểm`;
+        lvlBadge.className = q.isChallenge ? 'badge-level is-challenge' : 'badge-level';
+
+        document.getElementById('attempt-info').textContent = `Lần thử: ${r.attempts}`;
+        document.getElementById('question-statement').innerHTML = q.statementHtml;
+        document.getElementById('answer-panel').innerHTML = buildAnswerPanelHtml(q, r);
+
+        const scratchTitle = document.getElementById('scratch-title');
+        const scratchHint = document.getElementById('scratch-hint-bar');
+        if (q.gridSpec) {
+          scratchTitle.textContent = `📐 Lưới ô vuông dựng hình (Câu ${q.id})`;
+          checkBtn.textContent = 'KIỂM TRA HÌNH VẼ & ĐÁP ÁN';
+        } else {
+          scratchTitle.textContent = '✏️ Bảng nháp tự do';
+          checkBtn.textContent = 'KIỂM TRA ĐÁP ÁN';
+        }
+        scratchHint.innerHTML = q.scratchHint;
+
+        const lockedState = r.solved || isSubmitted;
+        checkBtn.disabled = lockedState;
+        checkBtn.style.display = lockedState ? 'none' : 'inline-block';
+
+        prevBtn.disabled = currentIdx === 0;
+        nextBtn.disabled = currentIdx === QUESTIONS.length - 1;
+
+        const finishBtn = document.getElementById('finish-btn');
+        finishBtn.textContent = isSubmitted ? '📊 Xem bảng điểm đã lưu' : '📤 Nộp bài & Lưu điểm';
+
+        if (r.solved) {
+          feedbackEl.className = 'feedback-box is-ok';
+          feedbackEl.innerHTML = `<span>✓</span><span>Chính xác! Em đạt <strong>+${formatVNScore(r.earnedPoints)} / ${formatVNScore(q.maxPoints)} điểm</strong> ở câu này.</span>`;
+        } else if (isSubmitted) {
+          feedbackEl.className = 'feedback-box is-err';
+          feedbackEl.innerHTML = `<span>ℹ️</span><span>Bài đã được nộp và lưu điểm (câu này đạt <strong>0 / ${formatVNScore(q.maxPoints)} điểm</strong>). Bấm <strong>Làm lại</strong> nếu muốn làm lại từ đầu.</span>`;
+        } else {
+          feedbackEl.className = 'feedback-box';
+          feedbackEl.innerHTML = '';
+        }
+
+        renderStepper();
+        updateScoreHeader();
+        GridBoard.loadForQuestion(currentIdx, lockedState);
+      }
+
+      function selectQuestion(idx) {
+        if (idx < 0 || idx >= QUESTIONS.length) return;
+        saveCurrentInputsToState();
+        currentIdx = idx;
+        renderQuestion();
+      }
+
+      function prevQuestion() {
+        if (currentIdx > 0) selectQuestion(currentIdx - 1);
+      }
+
+      function nextQuestion() {
+        if (currentIdx < QUESTIONS.length - 1) selectQuestion(currentIdx + 1);
+      }
+
+      function validateSingleField(field, rawVal) {
+        const val = (rawVal || '').trim();
+        if (!val) return false;
+
+        if (field.expectedSet) {
+          const tokens = val.split(/[,;\s]+/).map(x => x.trim()).filter(Boolean);
+          if (tokens.length !== field.expectedSet.length) return false;
+          const sortedIn = [...tokens].sort();
+          const sortedExp = [...field.expectedSet].sort();
+          return sortedIn.every((v, i) => v === sortedExp[i]);
+        }
+
+        if (field.id === 'rightOfO') {
+          const norm = val.replace(/[()]/g, '').replace(/\s+/g, '');
+          return norm === '2,1' || norm === '2;1' || norm === '2-1';
+        }
+
+        return val.toLowerCase() === String(field.expected).toLowerCase();
+      }
+
+      function checkAnswer() {
+        if (isSubmitted) return;
+        const q = QUESTIONS[currentIdx];
+        const r = results[currentIdx];
+        if (r.solved) return;
+
+        let anyEmpty = false;
+        let allFieldsCorrect = true;
+
+        q.fields.forEach(f => {
+          const el = document.getElementById(`inp-${f.id}`);
+          const val = el ? el.value : '';
+          r.savedValues[f.id] = val;
+          el?.classList.remove('is-field-err');
+
+          if (!val.trim()) {
+            anyEmpty = true;
+            el?.classList.add('is-field-err');
+          } else if (!validateSingleField(f, val)) {
+            allFieldsCorrect = false;
+            el?.classList.add('is-field-err');
+          }
+        });
+
+        if (anyEmpty) {
+          SoundFX.wrong();
+          feedbackEl.className = 'feedback-box is-err';
+          feedbackEl.innerHTML = `<span>✕</span><span>Vui lòng điền đầy đủ tất cả các ô trả lời trước khi bấm kiểm tra nhé!</span>`;
+          return;
+        }
+
+        const gridCheck = GridBoard.evaluateGridDrawing(currentIdx);
+        if (q.gridSpec && !gridCheck.valid) {
+          r.attempts += 1;
+          document.getElementById('attempt-info').textContent = `Lần thử: ${r.attempts}`;
+          persistLocalState();
+          SoundFX.wrong();
+          feedbackEl.className = 'feedback-box is-err';
+          if (gridCheck.extra > 0) {
+            feedbackEl.innerHTML = `<span>✕</span><span>Hình vẽ trên lưới đang có <strong>${gridCheck.extra} đoạn thẳng bị thừa hoặc sai vị trí</strong> (lần thử ${r.attempts}). Hãy dùng <strong>Tẩy</strong> hoặc <strong>Hoàn tác</strong> để sửa lại nhé!</span>`;
+          } else {
+            feedbackEl.innerHTML = `<span>✕</span><span>Em mới dựng được <strong>${gridCheck.matched}/${gridCheck.total} cạnh</strong> trên lưới ô vuông (lần thử ${r.attempts}). Hãy vẽ hoàn thiện hình đối xứng trên lưới bên phải nhé!</span>`;
+          }
+          return;
+        }
+
+        r.attempts += 1;
+        document.getElementById('attempt-info').textContent = `Lần thử: ${r.attempts}`;
+
+        if (allFieldsCorrect && gridCheck.valid) {
+          r.solved = true;
+          r.earnedPoints = computePointsForAttempt(q.maxPoints, r.attempts);
+          persistLocalState();
+          SoundFX.correct();
+          renderQuestion();
+        } else {
+          persistLocalState();
+          SoundFX.wrong();
+          feedbackEl.className = 'feedback-box is-err';
+          feedbackEl.innerHTML = `<span>✕</span><span>Hình vẽ đã đúng nhưng câu trả lời ở các ô viền đỏ chưa chính xác (lần thử ${r.attempts}). Em hãy kiểm tra lại nhé!</span>`;
+        }
+      }
+
+      async function submitHomework() {
+        saveCurrentInputsToState();
+
+        if (!isSubmitted) {
+          const solvedCount = results.filter(r => r.solved).length;
+          if (solvedCount < QUESTIONS.length) {
+            const ok = window.confirm(
+              `Em mới hoàn thành đúng ${solvedCount}/${QUESTIONS.length} câu (tổng điểm tạm tính: ${formatVNScore(getTotalScore())}/10).\n\n` +
+              `Khi nộp bài, hệ thống sẽ LƯU ĐIỂM hiện tại lên bảng điểm giáo viên và khóa bài làm. Em có chắc chắn muốn nộp bài không?`
+            );
+            if (!ok) return;
+          }
+
+          isSubmitted = true;
+          const now = new Date();
+          submittedAtText = now.toLocaleString('vi-VN');
+          const slug = `${studentName}_${className}`.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+          submittedRecordId = `${HOMEWORK_ID}__${slug}__${now.getTime()}`;
+
+          const record = {
+            id: submittedRecordId,
+            studentName,
+            className,
+            score: getTotalScore(),
+            solvedCount: results.filter(r => r.solved).length,
+            totalQuestions: QUESTIONS.length,
+            submittedAtText,
+            submittedAtIso: now.toISOString(),
+            details: QUESTIONS.map((q, idx) => ({
+              qId: q.id,
+              solved: results[idx].solved,
+              attempts: results[idx].attempts,
+              earned: results[idx].earnedPoints
+            }))
+          };
+
+          const gridImages = GridBoard.exportGridSnapshots();
+          const cloudRes = await CloudBTVN.saveSubmission(record, gridImages);
+          if (cloudRes.sheetsOk) {
+            cloudSyncStatus = `Đã xác nhận lưu điểm lên Google Sheets và ${cloudRes.imageCount || 0} ảnh lên Google Drive.`;
+          } else if (cloudRes.driveOk) {
+            cloudSyncStatus = `Đã xác nhận lưu điểm và ${cloudRes.imageCount || 0} ảnh lên Google Drive.`;
+          } else {
+            cloudSyncStatus = 'Chưa xác nhận được dữ liệu trên Google Sheets. Bản điểm hiện chỉ còn trên thiết bị này; hãy báo giáo viên kiểm tra cấu hình.';
+          }
+
+          persistLocalState();
+          SoundFX.complete();
+
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage({
+                type: 'SPARKLE_COMPLETE',
+                score: record.score,
+                summary: `BTVN Bài 49 • ${studentName} (${className}) • Điểm: ${record.score}/10`
+              }, '*');
+            }
+          } catch (e) {}
+        }
+
+        showSummary();
+      }
+
+      function showSummary() {
+        document.getElementById('practice-workspace').style.display = 'none';
+        document.getElementById('teacher-board-screen').classList.remove('is-visible');
+        const summaryEl = document.getElementById('summary-screen');
+        summaryEl.classList.add('is-visible');
+
+        const total = getTotalScore();
+        const displayScore = formatVNScore(total);
+        document.getElementById('summary-student-heading').textContent =
+          `KẾT QUẢ BTVN BÀI 49 – ${studentName.toUpperCase()} (${className})`;
+        document.getElementById('final-score-num').textContent = displayScore;
+        document.getElementById('final-score-line').textContent = `TỔNG ĐIỂM ĐÃ LƯU: ${displayScore}/10`;
+
+        const bannerEl = document.getElementById('saved-banner-msg');
+        bannerEl.innerHTML = `✅ Đã lưu điểm của <strong>${studentName} (${className})</strong> lúc <strong>${submittedAtText || 'vừa xong'}</strong>! ${cloudSyncStatus ? `<br/><span style="font-size:13px; font-weight:600;">(${cloudSyncStatus})</span>` : ''}`;
+
+        updateScoreHeader();
+
+        const tbody = document.getElementById('summary-tbody');
+        tbody.innerHTML = QUESTIONS.map((q, idx) => {
+          const r = results[idx];
+          const statusHtml = r.solved
+            ? `<span style="color:#15803D; font-weight:800;">✓ Đã hoàn thành</span>`
+            : `<span style="color:#BE123C; font-weight:700;">Chưa hoàn thành</span>`;
+          return `
+            <tr>
+              <td style="font-weight:800; color:#134618;">Câu ${q.id}</td>
+              <td style="font-weight:600;">${q.shortTitle}</td>
+              <td>${statusHtml}</td>
+              <td>${r.attempts} lần</td>
+              <td style="font-weight:800; color:#15803D;">${formatVNScore(r.earnedPoints)} / ${formatVNScore(q.maxPoints)}</td>
+            </tr>`;
+        }).join('');
+      }
+
+      function backToReview() {
+        document.getElementById('summary-screen').classList.remove('is-visible');
+        document.getElementById('practice-workspace').style.display = 'grid';
+        renderQuestion();
+      }
+
+      function confirmRestart() {
+        const hasProgress = results.some(r => r.solved || r.attempts > 0) || isSubmitted;
+        if (hasProgress) {
+          const ok = window.confirm(
+            'Nếu làm lại từ đầu, toàn bộ điểm số đã lưu và bài làm hiện tại sẽ bị RESET về 0 điểm.\n\nEm có chắc chắn muốn làm lại không?'
+          );
+          if (!ok) return;
+        }
+        restart();
+      }
+
+      async function restart() {
+        if (submittedRecordId) {
+          await CloudBTVN.deleteSubmission(submittedRecordId);
+        }
+        results = QUESTIONS.map(() => ({
+          solved: false,
+          attempts: 0,
+          earnedPoints: 0,
+          savedValues: {}
+        }));
+        currentIdx = 0;
+        isSubmitted = false;
+        submittedAtText = null;
+        submittedRecordId = null;
+        cloudSyncStatus = '';
+        persistLocalState();
+
+        GridBoard.resetAll();
+        document.getElementById('summary-screen').classList.remove('is-visible');
+        document.getElementById('teacher-board-screen').classList.remove('is-visible');
+        document.getElementById('practice-workspace').style.display = 'grid';
+        renderQuestion();
+      }
+
+      function toggleSound() {
+        const on = SoundFX.toggle();
+        document.getElementById('sound-toggle-btn').textContent = on ? '🔊 Âm thanh' : '🔇 Tắt âm';
+      }
+
+      loadSavedState();
+      if (studentName) {
+        enterWorkspaceUI();
+      }
+
+      return {
+        startHomework,
+        selectQuestion,
+        prevQuestion,
+        nextQuestion,
+        checkAnswer,
+        submitHomework,
+        backToReview,
+        confirmRestart,
+        restart,
+        toggleSound
+      };
+    })();
+
+    /* =====================================================================
+     * TEACHER SCOREBOARD CONTROLLER (PIN PROTECTED + GOOGLE SHEETS + CSV EXPORT)
+     * ===================================================================== */
+    function escapeHTML(value) { return String(value ?? '').replace(/[&<>\"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c])); }
+
+    const TeacherBoard = (() => {
+      const VALID_PINS = ['SparkMath8386'];
+      let cachedRows = [];
+      let prevScreenId = 'student-intro-screen';
+
+      function openPinModal() {
+        document.getElementById('teacher-pin-input').value = '';
+        document.getElementById('teacher-pin-err').style.display = 'none';
+        document.getElementById('teacher-pin-modal').classList.add('is-open');
+        setTimeout(() => document.getElementById('teacher-pin-input').focus(), 50);
+      }
+
+      function closePinModal() {
+        document.getElementById('teacher-pin-modal').classList.remove('is-open');
+      }
+
+      function verifyPin() {
+        const pin = (document.getElementById('teacher-pin-input').value || '').trim();
+        if (!VALID_PINS.includes(pin)) {
+          document.getElementById('teacher-pin-err').style.display = 'block';
+          return;
+        }
+        closePinModal();
+        openBoard();
+      }
+
+      async function openBoard() {
+        if (document.getElementById('summary-screen').classList.contains('is-visible')) prevScreenId = 'summary-screen';
+        else if (document.getElementById('practice-workspace').style.display === 'grid') prevScreenId = 'practice-workspace';
+        else prevScreenId = 'student-intro-screen';
+
+        document.getElementById('student-intro-screen').style.display = 'none';
+        document.getElementById('practice-workspace').style.display = 'none';
+        document.getElementById('summary-screen').classList.remove('is-visible');
+        document.getElementById('teacher-board-screen').classList.add('is-visible');
+
+        loadDriveConfigUI();
+        await refresh();
+      }
+
+      function close() {
+        document.getElementById('teacher-board-screen').classList.remove('is-visible');
+        if (prevScreenId === 'summary-screen') {
+          document.getElementById('summary-screen').classList.add('is-visible');
+        } else if (prevScreenId === 'practice-workspace') {
+          document.getElementById('practice-workspace').style.display = 'grid';
+        } else {
+          document.getElementById('student-intro-screen').style.display = 'flex';
+        }
+      }
+
+      function loadDriveConfigUI() {
+        const urlInp = document.getElementById('tb-gdrive-url');
+        const fldInp = document.getElementById('tb-gdrive-folder');
+        const keyInp = document.getElementById('tb-gdrive-key');
+        const stEl = document.getElementById('tb-gdrive-status');
+        const cfg = CloudBTVN.getConfig();
+        if (urlInp) urlInp.value = cfg.url;
+        if (fldInp) fldInp.value = cfg.folderId;
+        if (keyInp) keyInp.value = cfg.teacherKey;
+        if (stEl) stEl.textContent = cfg.url && cfg.teacherKey
+          ? '⚠️ Đã có URL Web App và mã truy cập. Bấm Tải mới để kiểm tra quyền đọc Google Sheets; chỉ khi tải thành công mới xác nhận kết nối.'
+          : 'ℹ️ Cần nhập URL Web App và mã truy cập giáo viên lấy từ setupSparkleBTVN() trong Apps Script.';
+      }
+
+      function saveDriveConfig() {
+        const u = (document.getElementById('tb-gdrive-url')?.value || '').trim();
+        const f = (document.getElementById('tb-gdrive-folder')?.value || '').trim();
+        const k = (document.getElementById('tb-gdrive-key')?.value || '').trim();
+        localStorage.setItem('SPARKLE_GDRIVE_WEBAPP_URL', u);
+        localStorage.setItem('SPARKLE_GDRIVE_FOLDER_ID', f);
+        localStorage.setItem('SPARKLE_GDRIVE_TEACHER_KEY', k);
+        loadDriveConfigUI();
+        alert(u && k ? 'Đã lưu URL và mã truy cập trên trình duyệt này. Hãy bấm Tải mới để kiểm tra kết nối.' : 'Đã lưu cấu hình. Cần có cả URL và mã truy cập để đọc bảng điểm.');
+      }
+
+      async function refresh() {
+        const tbody = document.getElementById('teacher-board-tbody');
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:20px; color:#475569;">Đang đọc danh sách bài nộp từ Google Sheets...</td></tr>`;
+        try {
+          cachedRows = await CloudBTVN.fetchAllSubmissions();
+          const stEl = document.getElementById('tb-gdrive-status');
+          if (stEl && CloudBTVN.getConfig().url && CloudBTVN.getConfig().teacherKey) {
+            stEl.textContent = `✅ Đã đọc được ${cachedRows.length} bản ghi từ Google Sheets. Ảnh bài làm được lưu trong Google Drive.`;
+          }
+          renderRows();
+        } catch (err) {
+          cachedRows = [];
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:#BE123C;">Không đọc được bảng điểm: ${String(err.message || err).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</td></tr>`;
+          const stEl = document.getElementById('tb-gdrive-status');
+          if (stEl) stEl.textContent = '❌ Chưa xác minh được kết nối. Kiểm tra URL / mã truy cập / quyền triển khai Apps Script.';
+        }
+      }
+
+      function renderRows() {
+        const tbody = document.getElementById('teacher-board-tbody');
+        const clsFilter = (document.getElementById('tb-filter-class')?.value || '').trim().toLowerCase();
+        const nameFilter = (document.getElementById('tb-filter-name')?.value || '').trim().toLowerCase();
+
+        const filtered = cachedRows.filter(r => {
+          if (clsFilter && !(r.className || '').toLowerCase().includes(clsFilter)) return false;
+          if (nameFilter && !(r.studentName || '').toLowerCase().includes(nameFilter)) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:#64748B;">Chưa có học sinh nào nộp bài phù hợp bộ lọc.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map((r, i) => `
+          <tr>
+            <td style="font-weight:800;">${i + 1}</td>
+            <td style="font-weight:800; color:#0B1215;">${escapeHTML(r.studentName || '')}</td>
+            <td style="font-weight:700; color:#1B5E20;">${escapeHTML(r.className || '—')}</td>
+            <td>${r.solvedCount} / ${r.totalQuestions} câu</td>
+            <td style="font-weight:800; color:#15803D; font-size:16px;">${formatVNScore(r.score)} / 10</td>
+            <td>${r.submittedAtText || '—'}</td>
+            <td><span style="padding:3px 9px; border-radius:8px; background:#E8F5E9; color:#134618; font-size:12px; font-weight:700;">${escapeHTML(r.sourceLabel || '—')}</span>${Array.isArray(r.images) && r.images.length ? `<div style="margin-top:5px;">${r.images.map((im,ix)=>`<a href="${escapeHTML(im.url || '#')}" target="_blank" rel="noopener" style="font-size:12px; color:#1D4ED8;">Ảnh ${ix+1}</a>`).join(' · ')}</div>` : ''}</td>
+          </tr>
+        `).join('');
+      }
+
+      function exportCSV() {
+        const lines = ['"STT","Ho ten hoc sinh","Lop","So cau dung","Tong diem","Thoi gian nop"'];
+        cachedRows.forEach((r, idx) => {
+          lines.push(`${idx + 1},"${(r.studentName || '').replace(/"/g, '""')}","${(r.className || '').replace(/"/g, '""')}",${r.solvedCount},${r.score},"${r.submittedAtText || ''}"`);
+        });
+        const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Bang_diem_BTVN_Bai_49_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      return { openPinModal, closePinModal, verifyPin, openBoard, close, refresh, renderRows, exportCSV, saveDriveConfig };
+    })();
+  </script>
+</body>
+</html>
+Analyzing
