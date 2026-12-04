@@ -2,11 +2,13 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Practice Room – Bài luyện tập Tìm x | Thang điểm 10</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Practice Room 1 – Thay giá trị y, tìm x | Thang điểm 10</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Inter:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,500;0,600;0,700;0,800;1,600&family=STIX+Two+Text:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
   <style>
     /* =====================================================================
      * BOTANICAL NATURE GLASSMORPHISM THEME (SPARKLE STANDARD)
@@ -471,6 +473,19 @@
       cursor: not-allowed;
     }
 
+
+    .keypad-toggle-row { display:flex; justify-content:flex-start; margin:4px 0 0; }
+    .btn-keypad-toggle {
+      min-height:48px; padding:11px 18px; border-radius:14px;
+      background:#F0FDF4; border:1.5px solid #86A98B; color:#14532D;
+      font:800 14px 'Be Vietnam Pro',Verdana,sans-serif; cursor:pointer;
+      touch-action:manipulation;
+    }
+    .btn-keypad-toggle:hover { background:#DCFCE7; }
+    #math-keypad[hidden] { display:none !important; }
+    #math-keypad:not([hidden]) { margin-top:8px; }
+    .step-row.is-focused { outline:2px solid #86A98B; outline-offset:2px; border-radius:12px; }
+
     /* Action Buttons */
     .actions-row {
       display: flex;
@@ -710,6 +725,183 @@
       from { opacity: 0; transform: translateY(8px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+
+    /* ===== SPARKLE TEMPLATE V2: FROSTED MILKY WHITE CONTENT ===== */
+    :root {
+      --banner-glass-dark: linear-gradient(155deg, rgba(18,34,21,.80), rgba(10,22,13,.90));
+      --text-main: #0B1215;
+      --text-secondary: #334155;
+      --accent-green: #1B5E20;
+      --accent-green-dark: #134618;
+      --accent-soft: #E8F5E9;
+      --milky-outer: rgba(255,255,255,.90);
+      --milky-card: rgba(255,255,255,.97);
+      --milky-border: rgba(255,255,255,.94);
+      --ok-color: #14532D;
+      --ok-bg: #DCFCE7;
+      --err-color: #881337;
+      --err-bg: #FFE4E6;
+    }
+    body {
+      position: relative;
+      isolation: isolate;
+      color: var(--text-main);
+      background: #08140C;
+      padding: 18px 14px 32px;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: var(--fern-bg-img);
+      background-size: cover;
+      background-position: center;
+      transform: translateZ(0);
+    }
+    .app-shell { max-width: 1240px; gap: 16px; }
+    .glass-wrapper, .problem-card, .summary-card {
+      color: #0B1215;
+      background: rgba(255,255,255,.93);
+      border: 1px solid rgba(255,255,255,.96);
+      box-shadow: 0 18px 42px rgba(3,12,6,.24);
+      backdrop-filter: blur(18px) saturate(125%);
+      -webkit-backdrop-filter: blur(18px) saturate(125%);
+    }
+    .glass-panel-dark, .scratch-card {
+      color: #0B1215;
+      background: rgba(255,255,255,.92);
+      border: 1px solid rgba(255,255,255,.96);
+      box-shadow: 0 18px 42px rgba(3,12,6,.22);
+      backdrop-filter: blur(18px) saturate(125%);
+      -webkit-backdrop-filter: blur(18px) saturate(125%);
+    }
+    .topbar, .stepper { background: var(--banner-glass-dark); color:#fff; }
+    .room-title { color:#fff; }
+    .score-pill { color:#D5E2CF; background:rgba(10,22,13,.55); }
+    .score-pill strong { color:#E3DE62; }
+    .btn-icon { min-height:48px; background:rgba(255,255,255,.14); }
+    .stepper { grid-template-columns:repeat(6,minmax(0,1fr)); }
+    .step-item { min-height:48px; cursor:pointer; }
+    .step-item.is-active { color:#fff; }
+    .step-item.is-done { color:#DCFCE7; }
+    .workspace-grid { grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr); gap:18px; }
+    .problem-card { background:rgba(255,255,255,.95); }
+    .q-header { color:#0B1215; }
+    .badge-level { color:#14532D; background:#E8F5E9; border:1px solid #A5D6A7; }
+    .badge-level.is-challenge { color:#854D0E; background:#FEF3C7; border-color:#D97706; }
+    .attempt-info { color:#475569; }
+    .equation-box {
+      background:rgba(255,255,255,.97);
+      border:1px solid #D7E2D8;
+      box-shadow:inset 0 1px 0 #fff;
+    }
+    .equation-prompt { color:#1B5E20; }
+    .math-expr { color:#0B1215; font-family:'STIX Two Text','Cambria Math',Georgia,serif; }
+    .math-expr .math-var { font-style:italic; }
+    .math-op { color:#334155; }
+    .math-paren { color:#334155; }
+    .answer-row { background:#F8FAFC; border:1px solid #CBD5E1; border-radius:16px; }
+    .answer-prefix { color:#0B1215; }
+    .answer-input { color:#0B1215; background:#fff; border:2px solid #94A3B8; min-height:52px; }
+    .answer-input:focus { border-color:#1B5E20; box-shadow:0 0 0 3px rgba(27,94,32,.12); }
+    .live-preview { color:#0B1215; background:#F1F5F9; border:1px solid #CBD5E1; }
+    .input-format-note { color:#475569; }
+    .input-format-note strong { color:#1B5E20 !important; }
+    .keypad { gap:8px; }
+    .key-btn {
+      min-height:52px;
+      color:#0B1215;
+      background:#fff;
+      border:1.5px solid #CBD5E1;
+      box-shadow:0 2px 0 rgba(15,23,42,.08);
+      touch-action:manipulation;
+      -webkit-tap-highlight-color:transparent;
+    }
+    .key-btn:hover:not(:disabled) { background:#F0FDF4; border-color:#4D7C0F; }
+    .key-btn.key-op { color:#14532D; background:#F0FDF4; }
+    .key-btn.key-del { color:#9F1239; background:#FFF1F2; }
+    .btn-primary, .btn-next, .actions-row button {
+      min-height:52px; touch-action:manipulation;
+    }
+    .btn-primary { background:linear-gradient(135deg,#2E6F30,#1F5123); color:#fff; }
+    .btn-next { color:#14532D; background:#ECFDF5; border:1.5px solid #86B88A; }
+    .feedback-box.is-ok { color:#14532D; background:#DCFCE7; border:1px solid #86EFAC; }
+    .feedback-box.is-err { color:#881337; background:#FFE4E6; border:1px solid #FDA4AF; }
+    .scratch-title { color:#0B1215; }
+    .scratch-head { flex-wrap:wrap; }
+    .scratch-tools { flex-wrap:wrap; }
+    .tool-btn { min-height:46px; color:#0B1215; background:#fff; border:1px solid #CBD5E1; }
+    .tool-btn.is-active { color:#14532D; background:#DCFCE7; border-color:#4D7C0F; }
+    .color-swatch { width:48px; min-width:48px; height:48px; min-height:48px; padding:0; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px #94A3B8; }
+    .color-swatch.is-active { box-shadow:0 0 0 3px #1B5E20; }
+    .canvas-wrap {
+      background-color:rgba(255,255,255,.98);
+      background-image:radial-gradient(#CBD5E1 .8px,transparent .8px);
+      background-size:18px 18px;
+      border:1px solid #CBD5E1;
+      min-height:420px;
+    }
+    #scratch-canvas { touch-action:none; }
+    .summary-card { color:#0B1215; }
+    .summary-card h1 { color:#0B1215 !important; }
+    .summary-score-circle { background:#F0FDF4; border-color:#1B5E20; box-shadow:0 0 0 8px rgba(27,94,32,.08); }
+    .summary-score-num { color:#14532D; }
+    .summary-score-max { color:#475569; }
+    #final-score-line { color:#14532D !important; }
+    .summary-table-wrap { background:#fff; border:1px solid #CBD5E1; }
+    .summary-table { color:#0B1215; }
+    .summary-table th { color:#fff; background:#163A20; }
+    .summary-table td { border-bottom:1px solid #E2E8F0; }
+    .summary-table tbody tr:nth-child(even) { background:#F8FAFC; }
+    .pill-room { background:#E3DE62; color:#142618; }
+    .btn-secondary-submit {
+      min-height:52px; padding:12px 18px; border-radius:14px;
+      border:1.5px solid #1B5E20; color:#14532D; background:#F0FDF4;
+      font:700 14px 'Be Vietnam Pro',sans-serif; cursor:pointer;
+    }
+
+    .work-steps-card { padding:14px; border:1px solid #D8E2D8; border-radius:18px; background:#F8FAFC; display:flex; flex-direction:column; gap:12px; }
+    .work-steps-head { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; color:#0B1215; }
+    .work-steps-head strong { font-size:15px; color:#14532D; }
+    .work-steps-head p { color:#64748B; font-size:12px; margin-top:2px; }
+    .btn-add-step { min-height:44px; padding:8px 13px; border:1px solid #86B88A; border-radius:12px; color:#14532D; background:#ECFDF5; font:700 12px 'Be Vietnam Pro',sans-serif; cursor:pointer; }
+    .steps-list { display:flex; flex-direction:column; gap:9px; }
+    .step-row { display:grid; grid-template-columns:68px minmax(100px,1fr) minmax(60px,.65fr) 38px; align-items:center; gap:8px; padding:8px; border:1px solid #E2E8F0; border-radius:13px; background:#fff; }
+    .step-row.is-focused { border-color:#4D7C0F; box-shadow:0 0 0 2px rgba(77,124,15,.10); }
+    .step-label { color:#334155; font-size:12px; font-weight:800; }
+    .step-input { width:100%; min-width:0; min-height:44px; padding:8px 10px; border:1.5px solid #CBD5E1; border-radius:10px; color:#0B1215; background:#fff; font:500 14px 'STIX Two Text',Cambria,serif; }
+    .step-preview { min-height:36px; display:flex; align-items:center; justify-content:center; overflow-x:auto; color:#0B1215; font:600 15px 'STIX Two Text',serif; }
+    .btn-remove-step { width:36px; height:36px; border:1px solid #FDA4AF; border-radius:9px; background:#FFF1F2; color:#9F1239; font-size:20px; cursor:pointer; }
+    .btn-remove-step:disabled, .btn-add-step:disabled { opacity:.4; cursor:not-allowed; }
+    .frac { display:inline-flex; vertical-align:middle; flex-direction:column; align-items:center; line-height:1.05; margin:0 .12em; }
+    .frac .num { padding:0 .18em .08em; border-bottom:1.4px solid currentColor; }
+    .frac .den { padding:.08em .18em 0; }
+    .mixed { display:inline-flex; align-items:center; gap:.12em; vertical-align:middle; }
+    .math-var { font-style:italic; }
+
+    @media (max-width:960px) {
+      body { padding:12px 10px 24px; }
+      .workspace-grid { grid-template-columns:1fr; }
+      .stepper { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .app-shell { max-width:760px; }
+    }
+    @media (max-width:640px) {
+      .topbar { padding:14px; }
+      .room-title { font-size:14px; }
+      .problem-card { padding:17px 14px; }
+      .math-expr { font-size:clamp(22px,6vw,30px); }
+      .keypad { grid-template-columns:repeat(5,minmax(0,1fr)); }
+      .key-btn { min-height:50px; padding:8px 4px; }
+      .canvas-wrap { min-height:340px; }
+      .step-row { grid-template-columns:58px minmax(90px,1fr) 34px; }
+      .step-preview { grid-column:2; justify-content:flex-start; }
+      .btn-remove-step { grid-column:3; grid-row:1; }
+      .actions-row { flex-direction:column; }
+      .actions-row button { width:100%; }
+    }
+
   </style>
 </head>
 <body>
@@ -721,6 +913,7 @@
         <span class="room-title">Bài Luyện Tập: Thay giá trị y, tìm x</span>
       </div>
       <div class="topbar-right">
+        <button type="button" class="btn-icon" id="top-submit-btn" onclick="PracticeApp.submitExam()">📤 Nộp bài</button>
         <div class="score-pill" id="live-score-badge">
           Điểm hiện tại: <strong id="score-val">0 / 10</strong>
         </div>
@@ -728,7 +921,7 @@
       </div>
     </header>
 
-    <!-- Mastery-Gated Stepper -->
+    <!-- Stepper: cho phép chuyển câu tự do -->
     <nav class="glass-panel-dark stepper" id="stepper-bar" aria-label="Tiến độ 6 câu hỏi"></nav>
 
     <!-- Active Practice Workspace -->
@@ -765,8 +958,23 @@
           Chấp nhận số nguyên, phân số (<strong style="color:#E3DE62">a/b</strong>), hỗn số (<strong style="color:#E3DE62">a b/c</strong>) hoặc số thập phân hữu hạn.
         </div>
 
-        <!-- On-Screen Math Keypad -->
-        <div class="keypad" id="math-keypad">
+
+        <section class="work-steps-card" aria-label="Các bước làm">
+          <div class="work-steps-head">
+            <div>
+              <strong>✏️ Bài làm của em</strong>
+              <p>Ghi lại từng bước biến đổi để trình bày lời giải.</p>
+            </div>
+            <button type="button" class="btn-add-step" id="add-step-btn" onclick="PracticeApp.addStep()">＋ Thêm bước</button>
+          </div>
+          <div id="steps-list" class="steps-list"></div>
+        </section>
+
+        <!-- Optional on-screen keypad: opens only when the student requests it -->
+        <div class="keypad-toggle-row">
+          <button type="button" class="btn-keypad-toggle" id="keypad-toggle" aria-expanded="false" aria-controls="math-keypad">⌨️ Mở bàn phím toán học</button>
+        </div>
+        <div class="keypad" id="math-keypad" hidden>
           <button type="button" class="key-btn" data-key="7">7</button>
           <button type="button" class="key-btn" data-key="8">8</button>
           <button type="button" class="key-btn" data-key="9">9</button>
@@ -799,6 +1007,7 @@
           <button type="button" class="btn-next" id="next-btn" onclick="PracticeApp.nextQuestion()">
             Câu tiếp theo →
           </button>
+          <button type="button" class="btn-secondary-submit" id="bottom-submit-btn" onclick="PracticeApp.submitExam()">📤 Nộp bài</button>
         </div>
       </section>
 
@@ -809,6 +1018,10 @@
           <div class="scratch-tools">
             <button type="button" class="tool-btn is-active" id="tool-pen" onclick="Scratchpad.setMode('pen')">Bút viết</button>
             <button type="button" class="tool-btn" id="tool-eraser" onclick="Scratchpad.setMode('eraser')">Tẩy</button>
+            <button type="button" class="color-swatch is-active" data-color="#111827" aria-label="Bút đen" title="Bút đen" style="background:#111827"></button>
+            <button type="button" class="color-swatch" data-color="#2563EB" aria-label="Bút xanh dương" title="Bút xanh dương" style="background:#2563EB"></button>
+            <button type="button" class="color-swatch" data-color="#DC2626" aria-label="Bút đỏ" title="Bút đỏ" style="background:#DC2626"></button>
+            <button type="button" class="color-swatch" data-color="#16A34A" aria-label="Bút xanh lá" title="Bút xanh lá" style="background:#16A34A"></button>
             <button type="button" class="tool-btn" onclick="Scratchpad.clear()">Xóa bảng</button>
           </div>
         </div>
@@ -821,7 +1034,7 @@
     <!-- Completion Summary Screen -->
     <section class="glass-wrapper summary-card" id="summary-screen">
       <span class="pill-room">HOÀN TẤT PHIÊN LUYỆN TẬP</span>
-      <h1 style="font-size:26px; font-weight:800; color:#FFFFFF;">CHÚC MỪNG EM ĐÃ HOÀN THÀNH BÀI LUYỆN TẬP!</h1>
+      <h1 style="font-size:26px; font-weight:800; color:#0B1215;">CHÚC MỪNG EM ĐÃ HOÀN THÀNH BÀI LUYỆN TẬP!</h1>
 
       <div class="summary-score-circle">
         <div class="summary-score-num" id="final-score-num">10</div>
@@ -838,7 +1051,7 @@
             <tr>
               <th>Câu</th>
               <th>Đề bài</th>
-              <th>Đáp án đúng</th>
+              <th>Trạng thái</th>
               <th>Số lần thử</th>
               <th>Điểm đạt</th>
             </tr>
@@ -847,7 +1060,10 @@
         </table>
       </div>
 
-      <button type="button" class="btn-primary" style="max-width:260px;" onclick="PracticeApp.restart()">
+      <button type="button" class="btn-primary" id="retry-wrong-btn" style="max-width:300px; display:none;" onclick="PracticeApp.retryIncorrect()">
+        Làm lại các câu chưa đúng
+      </button>
+      <button type="button" class="btn-secondary-submit" style="max-width:260px;" onclick="PracticeApp.restart()">
         Làm lại từ đầu
       </button>
     </section>
@@ -879,7 +1095,7 @@
         level: 'Cơ bản',
         isChallenge: false,
         maxPoints: 1.5,
-        equationHtml: `${lp()}${v('x')}${op('+')}2${rp()}${lp()}${v('y')}${op('−')}1${rp()}${op('=')}6<span style="display:block;flex-basis:100%;font-family:'Be Vietnam Pro',Verdana,sans-serif;font-size:0.62em;font-weight:600;color:#D5E2CF;">với y = −2</span>`,
+        equationHtml: `${lp()}${v('x')}${op('+')}2${rp()}${lp()}${v('y')}${op('−')}1${rp()}${op('=')}6<span style="display:block;flex-basis:100%;font-family:'Be Vietnam Pro',Verdana,sans-serif;font-size:0.66em;font-weight:800;color:#1B5E20;margin-top:10px;letter-spacing:.01em;">với y = −2</span>`,
         shortText: '(x + 2)(y - 1) = 6 với y = -2',
         ansNum: -4,
         ansDen: 1,
@@ -890,7 +1106,7 @@
         level: 'Cơ bản',
         isChallenge: false,
         maxPoints: 1.5,
-        equationHtml: `3${v('x')}${op('−')}2${v('y')}${op('+')}${v('x')}${v('y')}${op('=')}5<span style="display:block;flex-basis:100%;font-family:'Be Vietnam Pro',Verdana,sans-serif;font-size:0.62em;font-weight:600;color:#D5E2CF;">với y = −4</span>`,
+        equationHtml: `3${v('x')}${op('−')}2${v('y')}${op('+')}${v('x')}${v('y')}${op('=')}5<span style="display:block;flex-basis:100%;font-family:'Be Vietnam Pro',Verdana,sans-serif;font-size:0.66em;font-weight:800;color:#1B5E20;margin-top:10px;letter-spacing:.01em;">với y = −4</span>`,
         shortText: '3x - 2y + xy = 5 với y = -4',
         ansNum: 3,
         ansDen: 1,
@@ -901,7 +1117,7 @@
         level: 'Cơ bản',
         isChallenge: false,
         maxPoints: 1.5,
-        equationHtml: `2${lp()}${v('x')}${op('−')}${v('y')}${rp()}${op('+')}3${op('=')}9<span style="display:block;flex-basis:100%;font-family:'Be Vietnam Pro',Verdana,sans-serif;font-size:0.62em;font-weight:600;color:#D5E2CF;">với y = −2</span>`,
+        equationHtml: `2${lp()}${v('x')}${op('−')}${v('y')}${rp()}${op('+')}3${op('=')}9<span style="display:block;flex-basis:100%;font-family:'Be Vietnam Pro',Verdana,sans-serif;font-size:0.66em;font-weight:800;color:#1B5E20;margin-top:10px;letter-spacing:.01em;">với y = −2</span>`,
         shortText: '2(x - y) + 3 = 9 với y = -2',
         ansNum: 1,
         ansDen: 1,
@@ -912,7 +1128,7 @@
         level: 'Cơ bản',
         isChallenge: false,
         maxPoints: 1.5,
-        equationHtml: `${v('x')}${op('·')}${v('y')}²${op('−')}2${v('x')}${op('=')}4<span style="display:block;flex-basis:100%;font-family:'Be Vietnam Pro',Verdana,sans-serif;font-size:0.62em;font-weight:600;color:#D5E2CF;">với y = 2</span>`,
+        equationHtml: `${v('x')}${op('·')}${v('y')}²${op('−')}2${v('x')}${op('=')}4<span style="display:block;flex-basis:100%;font-family:'Be Vietnam Pro',Verdana,sans-serif;font-size:0.66em;font-weight:800;color:#1B5E20;margin-top:10px;letter-spacing:.01em;">với y = 2</span>`,
         shortText: 'x · y² - 2x = 4 với y = 2',
         ansNum: 2,
         ansDen: 1,
@@ -923,7 +1139,7 @@
         level: '★ Câu thử thách',
         isChallenge: true,
         maxPoints: 2.0,
-        equationHtml: `3${lp()}${v('x')}${op('+')}1${rp()}${op('−')}2${lp()}${v('y')}${op('−')}1${rp()}${op('=')}10<span style="display:block;flex-basis:100%;font-family:'Be Vietnam Pro',Verdana,sans-serif;font-size:0.62em;font-weight:600;color:#D5E2CF;">với y = 2</span>`,
+        equationHtml: `3${lp()}${v('x')}${op('+')}1${rp()}${op('−')}2${lp()}${v('y')}${op('−')}1${rp()}${op('=')}10<span style="display:block;flex-basis:100%;font-family:'Be Vietnam Pro',Verdana,sans-serif;font-size:0.66em;font-weight:800;color:#1B5E20;margin-top:10px;letter-spacing:.01em;">với y = 2</span>`,
         shortText: '3(x + 1) - 2(y - 1) = 10 với y = 2',
         ansNum: 3,
         ansDen: 1,
@@ -934,7 +1150,7 @@
         level: '★ Câu thử thách',
         isChallenge: true,
         maxPoints: 2.0,
-        equationHtml: `${lp()}2${v('x')}${op('+')}1${rp()}${lp()}${v('y')}${op('+')}3${rp()}${op('=')}0<span style="display:block;flex-basis:100%;font-family:'Be Vietnam Pro',Verdana,sans-serif;font-size:0.62em;font-weight:600;color:#D5E2CF;">với y = −5</span>`,
+        equationHtml: `${lp()}2${v('x')}${op('+')}1${rp()}${lp()}${v('y')}${op('+')}3${rp()}${op('=')}0<span style="display:block;flex-basis:100%;font-family:'Be Vietnam Pro',Verdana,sans-serif;font-size:0.66em;font-weight:800;color:#1B5E20;margin-top:10px;letter-spacing:.01em;">với y = −5</span>`,
         shortText: '(2x + 1)(y + 3) = 0 với y = -5',
         ansNum: -1,
         ansDen: 2,
@@ -1070,6 +1286,7 @@
       const ctx = canvas.getContext('2d');
       let drawing = false;
       let mode = 'pen';
+      let penColor = '#111827';
       const savedStrokesByQ = {};
 
       function resizeCanvas() {
@@ -1114,7 +1331,7 @@
           ctx.lineWidth = 22;
         } else {
           ctx.globalCompositeOperation = 'source-over';
-          ctx.strokeStyle = '#E3DE62';
+          ctx.strokeStyle = penColor;
           ctx.lineWidth = 2.8;
         }
         ctx.lineTo(p.x, p.y);
@@ -1137,6 +1354,14 @@
         document.getElementById('tool-pen').classList.toggle('is-active', m === 'pen');
         document.getElementById('tool-eraser').classList.toggle('is-active', m === 'eraser');
       }
+
+      document.querySelectorAll('.color-swatch').forEach((swatch) => {
+        swatch.addEventListener('click', () => {
+          penColor = swatch.dataset.color || '#111827';
+          document.querySelectorAll('.color-swatch').forEach((item) => item.classList.toggle('is-active', item === swatch));
+          setMode('pen');
+        });
+      });
 
       function clear() {
         ctx.globalCompositeOperation = 'source-over';
@@ -1181,6 +1406,7 @@
 
       const inputEl = document.getElementById('answer-input');
       const previewEl = document.getElementById('live-preview');
+      let activeMathInput = inputEl;
       const feedbackEl = document.getElementById('feedback-box');
       const submitBtn = document.getElementById('submit-btn');
       const nextBtn = document.getElementById('next-btn');
@@ -1219,10 +1445,9 @@
           const r = results[idx];
           const isCur = idx === currentIdx;
           const cls = r.solved ? 'step-item is-done' : isCur ? 'step-item is-active' : 'step-item';
-          const icon = r.solved ? '✓' : isCur ? '●' : '🔒';
-          const clickAttr = r.solved ? `onclick="PracticeApp.jumpToSolved(${idx})"` : '';
+          const icon = r.solved ? '✓' : isCur ? '●' : '○';
           return `
-            <div class="${cls}" ${clickAttr}>
+            <div class="${cls}" role="button" tabindex="0" onclick="PracticeApp.jumpToQuestion(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();PracticeApp.jumpToQuestion(${idx})}">
               <span>${icon} Câu ${q.id}</span>
               <span class="step-badge-pts">(${formatVNScore(q.maxPoints)}đ)</span>
             </div>`;
@@ -1256,8 +1481,9 @@
         submitBtn.disabled = r.solved;
         submitBtn.style.display = r.solved ? 'none' : 'inline-block';
 
-        nextBtn.classList.toggle('is-visible', r.solved);
-        nextBtn.textContent = currentIdx === QUESTIONS.length - 1 ? 'Xem tổng kết điểm →' : 'Câu tiếp theo →';
+        nextBtn.classList.add('is-visible');
+        nextBtn.disabled = false;
+        nextBtn.textContent = currentIdx === QUESTIONS.length - 1 ? 'Đang ở câu cuối' : 'Câu tiếp theo →';
 
         if (r.solved) {
           feedbackEl.className = 'feedback-box is-ok';
@@ -1270,6 +1496,8 @@
         renderStepper();
         updateScoreHeader();
         Scratchpad.loadForQuestion(currentIdx);
+        activeStepIndex = 0;
+        renderSteps();
         if (!r.solved) setTimeout(() => inputEl.focus(), 40);
       }
 
@@ -1300,28 +1528,76 @@
         } else {
           SoundFX.wrong();
           feedbackEl.className = 'feedback-box is-err';
-          feedbackEl.innerHTML = `<span>✕</span><span>Chưa chính xác (lần thử ${r.attempts}). Em hãy kiểm tra lại phép tính rồi nhập lại để mở khóa câu tiếp theo nhé!</span>`;
+          feedbackEl.innerHTML = `<span>✕</span><span>Chưa chính xác (lần thử ${r.attempts}). Em có thể tiếp tục thử lại hoặc chuyển sang câu khác; đáp án sẽ không được tiết lộ.</span>`;
           inputEl.focus();
           inputEl.select();
         }
       }
 
+      // Mỗi câu có vùng lưu các bước làm riêng.
+      const stepsByQuestion = QUESTIONS.map(() => ['']);
+      let activeStepIndex = 0;
+
+      function renderSteps() {
+        const list = document.getElementById('steps-list');
+        const steps = stepsByQuestion[currentIdx];
+        if (!steps.length) steps.push('');
+        list.innerHTML = steps.map((value, idx) => `
+          <div class="step-row ${idx === activeStepIndex ? 'is-focused' : ''}">
+            <span class="step-label">Bước ${idx + 1}</span>
+            <input class="step-input" type="text" value="${String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}" data-step-index="${idx}" placeholder="Nhập phép biến đổi..." autocomplete="off">
+            <div class="step-preview">${renderStepPreview(value)}</div>
+            <button type="button" class="btn-remove-step" data-remove-step="${idx}" aria-label="Xóa bước ${idx + 1}" ${steps.length === 1 ? 'disabled' : ''}>×</button>
+          </div>`).join('');
+      }
+
+      function renderStepPreview(value) {
+        if (!value || !value.trim()) return '—';
+        return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+          .replace(/(-?\d+)\s*\/\s*(\d+)/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+      }
+
+      function addStep() {
+        const steps = stepsByQuestion[currentIdx];
+        steps.push('');
+        activeStepIndex = steps.length - 1;
+        renderSteps();
+        const inputs = document.querySelectorAll('#steps-list .step-input');
+        inputs[inputs.length - 1]?.focus();
+      }
+
+      function removeStep(idx) {
+        const steps = stepsByQuestion[currentIdx];
+        if (steps.length <= 1) return;
+        steps.splice(idx, 1);
+        activeStepIndex = Math.max(0, Math.min(activeStepIndex, steps.length - 1));
+        renderSteps();
+      }
+
       function nextQuestion() {
-        if (!results[currentIdx].solved) return;
         Scratchpad.saveForQuestion(currentIdx);
         if (currentIdx < QUESTIONS.length - 1) {
           currentIdx += 1;
           renderQuestion();
         } else {
-          showSummary();
+          feedbackEl.className = 'feedback-box';
+          feedbackEl.innerHTML = '<span>Đây là câu cuối. Em có thể xem lại các câu trên thanh tiến độ hoặc bấm “Nộp bài” để chấm điểm.</span>';
         }
       }
 
-      function jumpToSolved(idx) {
-        if (!results[idx].solved) return;
+      function jumpToQuestion(idx) {
+        if (idx < 0 || idx >= QUESTIONS.length) return;
         Scratchpad.saveForQuestion(currentIdx);
         currentIdx = idx;
         renderQuestion();
+      }
+
+      // Giữ tên hàm cũ để các liên kết nội bộ không bị lỗi.
+      function jumpToSolved(idx) { jumpToQuestion(idx); }
+
+      function submitExam() {
+        Scratchpad.saveForQuestion(currentIdx);
+        showSummary();
       }
 
       function showSummary() {
@@ -1332,33 +1608,57 @@
         const total = getTotalScore();
         const displayScore = formatVNScore(total);
         document.getElementById('final-score-num').textContent = displayScore;
-        document.getElementById('final-score-line').textContent = `TỔNG ĐIỂM: ${total}/10`;
+        document.getElementById('final-score-line').textContent = `TỔNG ĐIỂM: ${displayScore}/10`;
 
         const tbody = document.getElementById('summary-tbody');
         tbody.innerHTML = QUESTIONS.map((q, idx) => {
           const r = results[idx];
+          const status = r.solved
+            ? '<span style="color:#166534;font-weight:800;">✓ Đã làm đúng</span>'
+            : r.attempts > 0
+              ? '<span style="color:#9F1239;font-weight:800;">✕ Chưa đúng</span>'
+              : '<span style="color:#475569;font-weight:800;">Chưa làm</span>';
           return `
             <tr>
-              <td style="font-weight:800; color:#E3DE62;">Câu ${q.id}</td>
+              <td style="font-weight:800;">Câu ${q.id}</td>
               <td style="font-family:Georgia,serif;">${q.shortText}</td>
-              <td style="font-family:Georgia,serif; font-weight:700;">x = ${q.ansDisplayHtml}</td>
+              <td>${status}</td>
               <td>${r.attempts} lần</td>
-              <td style="font-weight:800; color:#4ADE80;">${formatVNScore(r.earnedPoints)} / ${formatVNScore(q.maxPoints)}</td>
+              <td style="font-weight:800;color:#14532D;">${formatVNScore(r.earnedPoints)} / ${formatVNScore(q.maxPoints)}</td>
             </tr>`;
         }).join('');
 
-        SoundFX.complete();
+        const wrongCount = results.filter(r => !r.solved).length;
+        const retryBtn = document.getElementById('retry-wrong-btn');
+        retryBtn.style.display = wrongCount ? 'inline-flex' : 'none';
+        retryBtn.textContent = `Làm lại các câu chưa đúng (${wrongCount})`;
 
-        // Sync score automatically to SPARKLE Practice Room parent iframe
+        SoundFX.complete();
         try {
           if (window.parent && window.parent !== window) {
             window.parent.postMessage({
               type: 'SPARKLE_COMPLETE',
               score: total,
-              summary: `Hoàn thành bài luyện tập Thay giá trị y, tìm x • Điểm đạt: ${total}/10`
+              summary: `Hoàn thành bài luyện tập Thay giá trị y, tìm x • Điểm đạt: ${displayScore}/10`
             }, '*');
           }
         } catch (e) {}
+      }
+
+      function retryIncorrect() {
+        const firstWrong = results.findIndex(r => !r.solved);
+        if (firstWrong < 0) return;
+        document.getElementById('summary-screen').classList.remove('is-visible');
+        document.getElementById('practice-workspace').style.display = 'grid';
+        currentIdx = firstWrong;
+        results.forEach((r, idx) => {
+          if (!r.solved) {
+            r.attempts = 0;
+            r.earnedPoints = 0;
+            r.lastInput = '';
+          }
+        });
+        renderQuestion();
       }
 
       function restart() {
@@ -1368,7 +1668,9 @@
           r.earnedPoints = 0;
           r.lastInput = '';
         });
+        stepsByQuestion.forEach((steps, idx) => { stepsByQuestion[idx] = ['']; });
         currentIdx = 0;
+        activeStepIndex = 0;
         Scratchpad.resetAll();
         document.getElementById('summary-screen').classList.remove('is-visible');
         document.getElementById('practice-workspace').style.display = 'grid';
@@ -1390,24 +1692,68 @@
         }
       });
 
+      document.getElementById('keypad-toggle').addEventListener('click', () => {
+        const keypad = document.getElementById('math-keypad');
+        const willOpen = keypad.hidden;
+        keypad.hidden = !willOpen;
+        document.getElementById('keypad-toggle').setAttribute('aria-expanded', String(willOpen));
+        document.getElementById('keypad-toggle').textContent = willOpen ? '⌨️ Ẩn bàn phím toán học' : '⌨️ Mở bàn phím toán học';
+      });
+
       document.getElementById('math-keypad').addEventListener('click', (e) => {
         const btn = e.target.closest('.key-btn');
         if (!btn || btn.disabled) return;
+        const target = activeMathInput && activeMathInput.isConnected ? activeMathInput : inputEl;
+        const start = target.selectionStart ?? target.value.length;
+        const end = target.selectionEnd ?? target.value.length;
         const action = btn.dataset.action;
         const key = btn.dataset.key;
         if (action === 'backspace') {
-          inputEl.value = inputEl.value.slice(0, -1);
+          if (start !== end) target.value = target.value.slice(0, start) + target.value.slice(end);
+          else if (start > 0) target.value = target.value.slice(0, start - 1) + target.value.slice(end);
         } else if (action === 'clear') {
-          inputEl.value = '';
+          target.value = '';
         } else if (typeof key === 'string') {
-          inputEl.value += key;
+          target.value = target.value.slice(0, start) + key + target.value.slice(end);
+          const nextPos = start + key.length;
+          target.setSelectionRange?.(nextPos, nextPos);
         }
-        renderLivePreview(inputEl.value);
-        inputEl.focus();
+        if (target === inputEl) {
+          results[currentIdx].lastInput = inputEl.value;
+          renderLivePreview(inputEl.value);
+        } else {
+          const row = target.closest('.step-row');
+          if (row) row.querySelector('.step-preview').innerHTML = renderStepPreview(target.value);
+          const idx = Number(target.dataset.stepIndex);
+          stepsByQuestion[currentIdx][idx] = target.value;
+        }
+        target.focus();
       });
 
       renderQuestion();
-      return { checkAnswer, nextQuestion, jumpToSolved, restart, toggleSound };
+      document.getElementById('steps-list').addEventListener('input', (e) => {
+        const field = e.target.closest('.step-input');
+        if (!field) return;
+        const idx = Number(field.dataset.stepIndex);
+        stepsByQuestion[currentIdx][idx] = field.value;
+        activeStepIndex = idx;
+        const row = field.closest('.step-row');
+        row.querySelector('.step-preview').innerHTML = renderStepPreview(field.value);
+        document.querySelectorAll('#steps-list .step-row').forEach((el, i) => el.classList.toggle('is-focused', i === idx));
+      });
+      document.getElementById('steps-list').addEventListener('focusin', (e) => {
+        const field = e.target.closest('.step-input');
+        if (!field) return;
+        activeMathInput = field;
+        activeStepIndex = Number(field.dataset.stepIndex);
+        document.querySelectorAll('#steps-list .step-row').forEach((el, i) => el.classList.toggle('is-focused', i === activeStepIndex));
+      });
+      document.getElementById('steps-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-step]');
+        if (btn) removeStep(Number(btn.dataset.removeStep));
+      });
+
+      return { checkAnswer, nextQuestion, jumpToSolved, jumpToQuestion, addStep, removeStep, submitExam, retryIncorrect, restart, toggleSound };
     })();
   </script>
 </body>
