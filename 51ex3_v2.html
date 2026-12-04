@@ -850,6 +850,43 @@
       from { opacity: 0; transform: translateY(8px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+  
+    /* Bổ sung tiêu chí template Practice Room V2 */
+    .work-steps-card {
+      margin: 16px 0; padding: 16px; border: 1px solid #CBD5E1;
+      border-radius: 16px; background: rgba(255,255,255,.98); color: #0B1215;
+    }
+    .work-steps-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .work-steps-heading strong { font-size:17px; color:#111827; }
+    .btn-add-step, .btn-keypad-toggle, .btn-submit-exam, .btn-retry-wrong {
+      min-height:48px; padding:10px 16px; border-radius:12px; border:1.5px solid #86A98B;
+      background:#F0FDF4; color:#14532D; font:800 14px 'Be Vietnam Pro',sans-serif;
+      cursor:pointer; touch-action:manipulation;
+    }
+    .steps-list { display:grid; gap:10px; margin-top:12px; }
+    .step-row { display:grid; grid-template-columns:78px minmax(0,1fr) 42px; gap:8px; align-items:center; }
+    .step-label { font-weight:800; color:#334155; font-size:13px; }
+    .step-input { width:100%; min-width:0; min-height:48px; border:1.5px solid #CBD5E1; border-radius:10px; padding:10px 12px; font:600 15px 'Be Vietnam Pro',sans-serif; color:#111827; background:white; }
+    .step-input:focus { outline:2px solid #86A98B; border-color:#1B5E20; }
+    .step-preview { grid-column:2 / 3; color:#334155; min-height:20px; font-size:14px; }
+    .btn-remove-step { min-height:42px; border:1px solid #FDA4AF; color:#9F1239; background:#FFF1F2; border-radius:10px; font-size:20px; cursor:pointer; }
+    .work-steps-note { color:#475569; font-size:12px; margin:10px 0 0; }
+    .keypad-toggle-row { display:flex; margin:8px 0; }
+    #math-keypad[hidden] { display:none !important; }
+    #math-keypad:not([hidden]) { margin-top:8px; }
+    .btn-submit-exam { background:#174B2A; color:white; border-color:#174B2A; }
+    .summary-actions { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .btn-retry-wrong { background:#FFF7ED; border-color:#FDBA74; color:#9A3412; }
+    .color-swatch { width:48px; height:48px; min-width:48px; min-height:48px; touch-action:manipulation; }
+    .tool-btn, .key-btn, .btn-primary, .btn-next { min-height:48px; touch-action:manipulation; }
+    @media (max-width:640px) {
+      .step-row { grid-template-columns:1fr 42px; }
+      .step-label { grid-column:1 / -1; }
+      .step-input { grid-column:1; }
+      .step-preview { grid-column:1; }
+      .btn-submit-exam, .btn-next, .btn-primary { width:100%; }
+    }
+
   </style>
 </head>
 <body>
@@ -888,6 +925,15 @@
           <div class="math-expr" id="equation-display"></div>
         </div>
 
+        <section class="work-steps-card" aria-label="Bài làm từng bước">
+          <div class="work-steps-heading">
+            <strong>✏️ Bài làm của em</strong>
+            <button type="button" class="btn-add-step" id="add-step-btn">＋ Thêm bước</button>
+          </div>
+          <div id="steps-list" class="steps-list"></div>
+          <p class="work-steps-note">Em có thể trình bày các bước biến đổi trước khi nhập đáp án.</p>
+        </section>
+
         <div class="answer-row">
           <span class="answer-prefix"><span style="font-style:italic">x</span> =</span>
           <input
@@ -905,8 +951,11 @@
           Nhập <strong>đầy đủ hai nghiệm</strong>, ngăn cách bằng dấu chấm phẩy (;). Chấp nhận số nguyên, phân số (<strong>a/b</strong>) hoặc số thập phân; ví dụ: <strong>3; 4</strong>.
         </div>
 
-        <!-- On-Screen Math Keypad (Tối ưu cảm ứng iPad / Tablet) -->
-        <div class="keypad" id="math-keypad">
+        <!-- Bàn phím toán học chỉ mở khi học sinh yêu cầu -->
+        <div class="keypad-toggle-row">
+          <button type="button" class="btn-keypad-toggle" id="keypad-toggle" aria-expanded="false" aria-controls="math-keypad">⌨️ Mở bàn phím toán học</button>
+        </div>
+        <div class="keypad" id="math-keypad" hidden>
           <button type="button" class="key-btn" data-key="7">7</button>
           <button type="button" class="key-btn" data-key="8">8</button>
           <button type="button" class="key-btn" data-key="9">9</button>
@@ -937,8 +986,11 @@
           <button type="button" class="btn-primary" id="submit-btn" onclick="PracticeApp.checkAnswer()">
             KIỂM TRA ĐÁP ÁN
           </button>
-          <button type="button" class="btn-next" id="next-btn" onclick="PracticeApp.nextQuestion()">
+          <button type="button" class="btn-next is-visible" id="next-btn" onclick="PracticeApp.nextQuestion()">
             Câu tiếp theo →
+          </button>
+          <button type="button" class="btn-submit-exam" id="submit-exam-btn" onclick="PracticeApp.submitExam()">
+            NỘP BÀI &amp; CHẤM ĐIỂM
           </button>
         </div>
       </section>
@@ -983,7 +1035,7 @@
             <tr>
               <th>Câu</th>
               <th>Đề bài</th>
-              <th>Đáp án đúng</th>
+              <th>Trạng thái</th>
               <th>Số lần thử</th>
               <th>Điểm đạt</th>
             </tr>
@@ -992,9 +1044,10 @@
         </table>
       </div>
 
-      <button type="button" class="btn-primary" style="max-width:280px;" onclick="PracticeApp.restart()">
-        Làm lại từ đầu
-      </button>
+      <div class="summary-actions">
+        <button type="button" class="btn-retry-wrong" id="retry-wrong-btn" onclick="PracticeApp.retryIncorrect()">Làm lại các câu chưa đúng</button>
+        <button type="button" class="btn-primary" style="max-width:280px;" onclick="PracticeApp.restart()">Làm lại từ đầu</button>
+      </div>
     </section>
   </div>
 
@@ -1341,6 +1394,8 @@
 
       const inputEl = document.getElementById('answer-input');
       const previewEl = document.getElementById('live-preview');
+      const stepsByQuestion = QUESTIONS.map(() => ['']);
+      let activeMathInput = inputEl;
       const feedbackEl = document.getElementById('feedback-box');
       const submitBtn = document.getElementById('submit-btn');
       const nextBtn = document.getElementById('next-btn');
@@ -1375,10 +1430,9 @@
           const r = results[idx];
           const isCur = idx === currentIdx;
           const cls = r.solved ? 'step-item is-done' : isCur ? 'step-item is-active' : 'step-item';
-          const icon = r.solved ? '✓' : isCur ? '●' : '🔒';
-          const clickAttr = r.solved ? `onclick="PracticeApp.jumpToSolved(${idx})"` : '';
+          const icon = r.solved ? '✓' : isCur ? '●' : '○';
           return `
-            <div class="${cls}" ${clickAttr}>
+            <div class="${cls}" role="button" tabindex="0" onclick="PracticeApp.jumpToQuestion(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();PracticeApp.jumpToQuestion(${idx})}">
               <span>${icon} Câu ${q.id}</span>
               <span class="step-badge-pts">(${formatVNScore(q.maxPoints)}đ)</span>
             </div>`;
@@ -1400,6 +1454,7 @@
 
         document.getElementById('attempt-info').textContent = `Lần thử: ${r.attempts}`;
         document.getElementById('equation-display').innerHTML = q.equationHtml;
+        renderSteps();
 
         inputEl.value = r.lastInput || '';
         inputEl.disabled = r.solved;
@@ -1412,8 +1467,9 @@
         submitBtn.disabled = r.solved;
         submitBtn.style.display = r.solved ? 'none' : 'inline-block';
 
-        nextBtn.classList.toggle('is-visible', r.solved);
-        nextBtn.textContent = currentIdx === QUESTIONS.length - 1 ? 'Xem tổng kết điểm →' : 'Câu tiếp theo →';
+        nextBtn.classList.add('is-visible');
+        nextBtn.disabled = currentIdx === QUESTIONS.length - 1;
+        nextBtn.textContent = currentIdx === QUESTIONS.length - 1 ? 'Đã đến câu cuối' : 'Câu tiếp theo →';
 
         if (r.solved) {
           feedbackEl.className = 'feedback-box is-ok';
@@ -1458,28 +1514,32 @@
         } else {
           SoundFX.wrong();
           feedbackEl.className = 'feedback-box is-err';
-          feedbackEl.innerHTML = `<span>✕</span><span>Chưa chính xác (lần thử ${r.attempts}). Em hãy kiểm tra lại phép tính rồi nhập lại để mở khóa câu tiếp theo nhé!</span>`;
+          feedbackEl.innerHTML = `<span>✕</span><span>Chưa chính xác (lần thử ${r.attempts}). Em có thể thử lại hoặc chuyển sang câu khác. Đáp án sẽ không được tiết lộ.</span>`;
           inputEl.focus();
           inputEl.select();
         }
       }
 
       function nextQuestion() {
-        if (!results[currentIdx].solved) return;
         Scratchpad.saveForQuestion(currentIdx);
         if (currentIdx < QUESTIONS.length - 1) {
           currentIdx += 1;
           renderQuestion();
-        } else {
-          showSummary();
         }
       }
 
-      function jumpToSolved(idx) {
-        if (!results[idx].solved) return;
+      function jumpToQuestion(idx) {
+        if (idx < 0 || idx >= QUESTIONS.length) return;
         Scratchpad.saveForQuestion(currentIdx);
         currentIdx = idx;
         renderQuestion();
+      }
+
+      function jumpToSolved(idx) { jumpToQuestion(idx); }
+
+      function submitExam() {
+        Scratchpad.saveForQuestion(currentIdx);
+        showSummary();
       }
 
       function showSummary() {
@@ -1490,32 +1550,58 @@
         const total = getTotalScore();
         const displayScore = formatVNScore(total);
         document.getElementById('final-score-num').textContent = displayScore;
-        document.getElementById('final-score-line').textContent = `TỔNG ĐIỂM: ${total}/10`;
+        document.getElementById('final-score-line').textContent = `TỔNG ĐIỂM: ${displayScore}/10`;
 
         const tbody = document.getElementById('summary-tbody');
         tbody.innerHTML = QUESTIONS.map((q, idx) => {
           const r = results[idx];
+          const status = r.solved
+            ? '<span style="color:#166534;font-weight:800;">✓ Đã làm đúng</span>'
+            : r.attempts > 0
+              ? '<span style="color:#9F1239;font-weight:800;">✕ Chưa đúng</span>'
+              : '<span style="color:#475569;font-weight:800;">Chưa làm</span>';
           return `
             <tr>
               <td style="font-weight:800; color:#134618;">Câu ${q.id}</td>
               <td style="font-family:'STIX Two Text',Georgia,serif;">${q.shortText}</td>
-              <td style="font-family:'STIX Two Text',Georgia,serif; font-weight:700;">x = ${q.ansDisplayHtml}</td>
+              <td>${status}</td>
               <td>${r.attempts} lần</td>
               <td style="font-weight:800; color:#15803D;">${formatVNScore(r.earnedPoints)} / ${formatVNScore(q.maxPoints)}</td>
             </tr>`;
         }).join('');
 
-        SoundFX.complete();
+        const wrongCount = results.filter(r => !r.solved).length;
+        const retryBtn = document.getElementById('retry-wrong-btn');
+        retryBtn.style.display = wrongCount ? 'inline-flex' : 'none';
+        retryBtn.textContent = `Làm lại các câu chưa đúng (${wrongCount})`;
 
+        SoundFX.complete();
         try {
           if (window.parent && window.parent !== window) {
             window.parent.postMessage({
               type: 'SPARKLE_COMPLETE',
               score: total,
-              summary: `Hoàn thành bài luyện tập Phương trình tích • Điểm đạt: ${total}/10`
+              summary: `Hoàn thành bài luyện tập Phương trình tích • Điểm đạt: ${displayScore}/10`
             }, '*');
           }
         } catch (e) {}
+      }
+
+      function retryIncorrect() {
+        const firstWrong = results.findIndex(r => !r.solved);
+        if (firstWrong < 0) return;
+        document.getElementById('summary-screen').classList.remove('is-visible');
+        document.getElementById('practice-workspace').style.display = 'grid';
+        results.forEach((r) => {
+          if (!r.solved) {
+            r.attempts = 0;
+            r.earnedPoints = 0;
+            r.lastInput = '';
+          }
+        });
+        currentIdx = firstWrong;
+        renderQuestion();
+        setTimeout(() => Scratchpad.resizeCanvas(), 60);
       }
 
       function restart() {
@@ -1525,12 +1611,49 @@
           r.earnedPoints = 0;
           r.lastInput = '';
         });
+        stepsByQuestion.forEach((_, idx) => { stepsByQuestion[idx] = ['']; });
         currentIdx = 0;
         Scratchpad.resetAll();
         document.getElementById('summary-screen').classList.remove('is-visible');
         document.getElementById('practice-workspace').style.display = 'grid';
         renderQuestion();
         setTimeout(() => Scratchpad.resizeCanvas(), 60);
+      }
+
+      function renderStepPreview(value) {
+        if (!value || !value.trim()) return '—';
+        return value.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+          .replace(/(-?\d+)\s*\/\s*(\d+)/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>');
+      }
+
+      function renderSteps() {
+        const list = document.getElementById('steps-list');
+        const steps = stepsByQuestion[currentIdx];
+        list.innerHTML = steps.map((value, idx) => `
+          <div class="step-row">
+            <label class="step-label" for="work-step-${idx}">Bước ${idx + 1}</label>
+            <input id="work-step-${idx}" class="step-input" data-step-index="${idx}" type="text"
+              value="${String(value).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}"
+              placeholder="Nhập phép biến đổi..." autocomplete="off">
+            <button type="button" class="btn-remove-step" data-remove-step="${idx}" aria-label="Xóa bước ${idx + 1}" ${steps.length === 1 ? 'disabled' : ''}>×</button>
+            <div class="step-preview">${renderStepPreview(value)}</div>
+          </div>`).join('');
+      }
+
+      function addStep() {
+        stepsByQuestion[currentIdx].push('');
+        renderSteps();
+        const fields = document.querySelectorAll('#steps-list .step-input');
+        const last = fields[fields.length - 1];
+        activeMathInput = last;
+        last.focus();
+      }
+
+      function removeStep(idx) {
+        const steps = stepsByQuestion[currentIdx];
+        if (steps.length <= 1) return;
+        steps.splice(idx, 1);
+        renderSteps();
       }
 
       function toggleSound() {
@@ -1547,23 +1670,60 @@
         }
       });
 
+      inputEl.addEventListener('focus', () => { activeMathInput = inputEl; });
+      document.getElementById('steps-list').addEventListener('focusin', (e) => {
+        const field = e.target.closest('.step-input');
+        if (field) activeMathInput = field;
+      });
+      document.getElementById('steps-list').addEventListener('input', (e) => {
+        const field = e.target.closest('.step-input');
+        if (!field) return;
+        const idx = Number(field.dataset.stepIndex);
+        stepsByQuestion[currentIdx][idx] = field.value;
+        field.parentElement.querySelector('.step-preview').innerHTML = renderStepPreview(field.value);
+      });
+      document.getElementById('steps-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-remove-step]');
+        if (btn) removeStep(Number(btn.dataset.removeStep));
+      });
+      document.getElementById('add-step-btn').addEventListener('click', addStep);
+      document.getElementById('keypad-toggle').addEventListener('click', () => {
+        const keypad = document.getElementById('math-keypad');
+        const open = keypad.hidden;
+        keypad.hidden = !open;
+        document.getElementById('keypad-toggle').setAttribute('aria-expanded', String(open));
+        document.getElementById('keypad-toggle').textContent = open ? '⌨️ Ẩn bàn phím toán học' : '⌨️ Mở bàn phím toán học';
+      });
       document.getElementById('math-keypad').addEventListener('click', (e) => {
         const btn = e.target.closest('.key-btn');
         if (!btn || btn.disabled) return;
+        const target = activeMathInput && activeMathInput.isConnected ? activeMathInput : inputEl;
+        const startPos = target.selectionStart ?? target.value.length;
+        const endPos = target.selectionEnd ?? target.value.length;
         const action = btn.dataset.action;
         const key = btn.dataset.key;
         if (action === 'backspace') {
-          inputEl.value = inputEl.value.slice(0, -1);
+          target.value = startPos !== endPos
+            ? target.value.slice(0, startPos) + target.value.slice(endPos)
+            : startPos > 0 ? target.value.slice(0, startPos - 1) + target.value.slice(endPos) : target.value;
         } else if (action === 'clear') {
-          inputEl.value = '';
+          target.value = '';
         } else if (typeof key === 'string') {
-          inputEl.value += key;
+          target.value = target.value.slice(0, startPos) + key + target.value.slice(endPos);
+          const pos = startPos + key.length;
+          target.setSelectionRange?.(pos, pos);
         }
-        renderLivePreview(inputEl.value);
+        if (target === inputEl) renderLivePreview(inputEl.value);
+        else {
+          const idx = Number(target.dataset.stepIndex);
+          stepsByQuestion[currentIdx][idx] = target.value;
+          target.parentElement.querySelector('.step-preview').innerHTML = renderStepPreview(target.value);
+        }
+        target.focus();
       });
 
       renderQuestion();
-      return { checkAnswer, nextQuestion, jumpToSolved, restart, toggleSound };
+      return { checkAnswer, nextQuestion, jumpToSolved, jumpToQuestion, addStep, removeStep, submitExam, retryIncorrect, restart, toggleSound };
     })();
   </script>
 </body>
