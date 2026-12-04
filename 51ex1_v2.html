@@ -16,13 +16,9 @@
      * ===================================================================== */
     :root {
       --bg-dark: #08140C;
-      /* Màu gốc cho thanh Header & Stepper Banner */
       --banner-glass-dark: linear-gradient(155deg, rgba(18, 34, 21, 0.80) 0%, rgba(10, 22, 13, 0.90) 100%);
       --banner-text-muted: #D5E2CF;
       --accent-lemon: #E3DE62;
-      --olive-grad-orig: linear-gradient(90deg, #BCC876 0%, #6A8535 55%, #49661F 100%);
-      --olive-grad-orig-hover: linear-gradient(90deg, #CAD684 0%, #78963E 55%, #557526 100%);
-      /* Nền trắng đục & chữ đen to rõ cho toàn bộ vùng làm bài */
       --text-main: #0B1215;
       --text-secondary: #334155;
       --accent-green: #1B5E20;
@@ -36,13 +32,11 @@
       --card-border: rgba(15, 35, 20, 0.15);
       --olive-grad: linear-gradient(135deg, #2E6F30 0%, #1F5123 100%);
       --olive-grad-hover: linear-gradient(135deg, #368038 0%, #246029 100%);
-      /* Trạng thái Đúng / Sai độ tương phản cao trên nền trắng */
       --ok-color: #15803D;
       --ok-bg: #DCFCE7;
       --err-color: #BE123C;
       --err-bg: #FFE4E6;
-      /* Giữ nguyên nền lá dương xỉ SVG nội tuyến */
-      --fern-bg-img: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bgG%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2272%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231D3822%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%230E2013%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23061009%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh1%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220.28%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh2%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220.22%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafL%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234A7A3A%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23284A24%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23142914%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafBright%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2376A84C%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%233B642D%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231B3418%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3Cg%20id%3D%22frond%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-12%20420%2C-4%22%20stroke%3D%22%235A8A40%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafL%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%22-22%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2045%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2045%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%22%20cy%3D%22-26%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%28-36%2095%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%22%20cy%3D%2224%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%2836%2095%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%22-28%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-34%20150%20-28%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%2225%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2834%20150%2025%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%22-26%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%28-32%20205%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%2224%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%2832%20205%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%22-23%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%28-30%20258%20-23%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%2830%20258%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%22-19%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%28-28%20308%20-19%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%2216%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%2828%20308%2016%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%22-14%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-25%20352%20-14%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%2211%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%2825%20352%2011%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%22-8%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20390%20-8%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%226%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20390%206%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cg%20id%3D%22frondBright%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-10%20410%2C-2%22%20stroke%3D%22%2389BA5A%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafBright%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%22-22%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2050%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%2220%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2050%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%22-26%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-35%20105%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2835%20105%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%22-27%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-33%20165%20-27%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2833%20165%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%22-24%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-30%20222%20-24%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%2221%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2830%20222%2021%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%22-20%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%28-28%20275%20-20%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%2217%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%2828%20275%2017%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%22-15%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-24%20325%20-15%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%2212%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%2824%20325%2012%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%22-10%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20368%20-10%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%228%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20368%208%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cfilter%20id%3D%22softBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22/%3E%3C/filter%3E%0A%20%20%20%20%3Cfilter%20id%3D%22midBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%222.5%22/%3E%3C/filter%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22url%28%23bgG%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22220%22%20r%3D%22240%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%221260%22%20cy%3D%22760%22%20r%3D%22300%22%20fill%3D%22url%28%23bokeh2%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22880%22%20cy%3D%22340%22%20r%3D%22260%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Cg%20filter%3D%22url%28%23softBlur%29%22%20opacity%3D%220.65%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-40%2C140%29%20rotate%2822%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281640%2C80%29%20rotate%28148%29%20scale%281.75%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281620%2C880%29%20rotate%28205%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-60%2C860%29%20rotate%28-28%29%20scale%281.7%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28560%2C-30%29%20rotate%2868%29%20scale%281.45%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28980%2C1040%29%20rotate%28-112%29%20scale%281.55%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20filter%3D%22url%28%23midBlur%29%22%20opacity%3D%220.82%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C360%29%20rotate%28-14%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281630%2C380%29%20rotate%28196%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28180%2C980%29%20rotate%28-52%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281320%2C960%29%20rotate%28-132%29%20scale%281.35%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20opacity%3D%220.92%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-20%2C-20%29%20rotate%2836%29%20scale%281.25%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C-10%29%20rotate%28142%29%20scale%281.22%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C1010%29%20rotate%28-38%29%20scale%281.28%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C1010%29%20rotate%28-146%29%20scale%281.25%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22rgba%286%2C16%2C9%2C0.28%29%22/%3E%0A%3C/svg%3E");
+      --fern-bg-img: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201600%201000%22%20preserveAspectRatio%3D%22xMidYMid%20slice%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bgG%22%20cx%3D%2250%25%22%20cy%3D%2245%25%22%20r%3D%2272%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%231D3822%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2255%25%22%20stop-color%3D%22%230E2013%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23061009%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh1%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220.28%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23B9D96C%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3CradialGradient%20id%3D%22bokeh2%22%20cx%3D%2250%25%22%20cy%3D%2250%25%22%20r%3D%2250%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220.22%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%236FA34B%22%20stop-opacity%3D%220%22/%3E%0A%20%20%20%20%3C/radialGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafL%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%234A7A3A%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2260%25%22%20stop-color%3D%22%23284A24%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23142914%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22leafBright%22%20x1%3D%220%25%22%20y1%3D%220%25%22%20x2%3D%22100%25%22%20y2%3D%22100%25%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2376A84C%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%2265%25%22%20stop-color%3D%22%233B642D%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%231B3418%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%20%20%3Cg%20id%3D%22frond%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-12%20420%2C-4%22%20stroke%3D%22%235A8A40%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafL%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%22-22%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2045%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2245%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2045%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%22%20cy%3D%22-26%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%28-36%2095%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2295%20cy%3D%2224%22%20rx%3D%2240%22%20ry%3D%2210%22%20transform%3D%22rotate%2836%2095%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%22-28%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-34%20150%20-28%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22150%22%20cy%3D%2225%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2834%20150%2025%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%22-26%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%28-32%20205%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22205%22%20cy%3D%2224%22%20rx%3D%2238%22%20ry%3D%229.5%22%20transform%3D%22rotate%2832%20205%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%22-23%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%28-30%20258%20-23%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22258%22%20cy%3D%2220%22%20rx%3D%2234%22%20ry%3D%228.5%22%20transform%3D%22rotate%2830%20258%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%22-19%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%28-28%20308%20-19%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22308%22%20cy%3D%2216%22%20rx%3D%2228%22%20ry%3D%227.5%22%20transform%3D%22rotate%2828%20308%2016%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%22-14%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-25%20352%20-14%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22352%22%20cy%3D%2211%22%20rx%3D%2222%22%20ry%3D%226.5%22%20transform%3D%22rotate%2825%20352%2011%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%22-8%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20390%20-8%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22390%22%20cy%3D%226%22%20rx%3D%2215%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20390%206%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cg%20id%3D%22frondBright%22%3E%0A%20%20%20%20%20%20%3Cpath%20d%3D%22M0%2C0%20Q180%2C-10%20410%2C-2%22%20stroke%3D%22%2389BA5A%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22/%3E%0A%20%20%20%20%20%20%3Cg%20fill%3D%22url%28%23leafBright%29%22%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%22-22%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-38%2050%20-22%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%2250%22%20cy%3D%2220%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2838%2050%2020%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%22-26%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-35%20105%20-26%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22105%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2835%20105%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%22-27%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%28-33%20165%20-27%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22165%22%20cy%3D%2224%22%20rx%3D%2242%22%20ry%3D%2210%22%20transform%3D%22rotate%2833%20165%2024%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%22-24%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%28-30%20222%20-24%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22222%22%20cy%3D%2221%22%20rx%3D%2236%22%20ry%3D%229%22%20transform%3D%22rotate%2830%20222%2021%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%22-20%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%28-28%20275%20-20%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22275%22%20cy%3D%2217%22%20rx%3D%2230%22%20ry%3D%228%22%20transform%3D%22rotate%2828%20275%2017%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%22-15%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%28-24%20325%20-15%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22325%22%20cy%3D%2212%22%20rx%3D%2224%22%20ry%3D%226.5%22%20transform%3D%22rotate%2824%20325%2012%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%22-10%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%28-20%20368%20-10%29%22/%3E%0A%20%20%20%20%20%20%20%20%3Cellipse%20cx%3D%22368%22%20cy%3D%228%22%20rx%3D%2217%22%20ry%3D%225%22%20transform%3D%22rotate%2820%20368%208%29%22/%3E%0A%20%20%20%20%20%20%3C/g%3E%0A%20%20%20%20%3C/g%3E%0A%20%20%20%20%3Cfilter%20id%3D%22softBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%227%22/%3E%3C/filter%3E%0A%20%20%20%20%3Cfilter%20id%3D%22midBlur%22%3E%3CfeGaussianBlur%20stdDeviation%3D%222.5%22/%3E%3C/filter%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22url%28%23bgG%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22320%22%20cy%3D%22220%22%20r%3D%22240%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%221260%22%20cy%3D%22760%22%20r%3D%22300%22%20fill%3D%22url%28%23bokeh2%29%22/%3E%0A%20%20%3Ccircle%20cx%3D%22880%22%20cy%3D%22340%22%20r%3D%22260%22%20fill%3D%22url%28%23bokeh1%29%22/%3E%0A%20%20%3Cg%20filter%3D%22url%28%23softBlur%29%22%20opacity%3D%220.65%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-40%2C140%29%20rotate%2822%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281640%2C80%29%20rotate%28148%29%20scale%281.75%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281620%2C880%29%20rotate%28205%29%20scale%281.65%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28-60%2C860%29%20rotate%28-28%29%20scale%281.7%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28560%2C-30%29%20rotate%2868%29%20scale%281.45%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28980%2C1040%29%20rotate%28-112%29%20scale%281.55%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20filter%3D%22url%28%23midBlur%29%22%20opacity%3D%220.82%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C360%29%20rotate%28-14%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281630%2C380%29%20rotate%28196%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%28180%2C980%29%20rotate%28-52%29%20scale%281.35%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frond%22%20transform%3D%22translate%281320%2C960%29%20rotate%28-132%29%20scale%281.35%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Cg%20opacity%3D%220.92%22%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-20%2C-20%29%20rotate%2836%29%20scale%281.25%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C-10%29%20rotate%28142%29%20scale%281.22%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%28-30%2C1010%29%20rotate%28-38%29%20scale%281.28%29%22/%3E%0A%20%20%20%20%3Cuse%20href%3D%22%23frondBright%22%20transform%3D%22translate%281620%2C1010%29%20rotate%28-146%29%20scale%281.25%29%22/%3E%0A%20%20%3C/g%3E%0A%20%20%3Crect%20width%3D%221600%22%20height%3D%221000%22%20fill%3D%22rgba%286%2C16%2C9%2C0.28%29%22/%3E%0A%3C/svg%3E");
     }
 
     * {
@@ -71,7 +65,6 @@
       overflow-x: hidden;
     }
 
-    /* Cố định nền dương xỉ bằng lớp pseudo-element để chạy mượt trên iPad/Safari & Desktop */
     body::before {
       content: "";
       position: fixed;
@@ -98,7 +91,7 @@
     }
 
     /* =====================================================================
-     * TOP HEADER & STEPPER BANNER (GIỮ MÀU KÍNH XANH TỐI GỐC)
+     * TOP HEADER & STEPPER BANNER
      * ===================================================================== */
     .banner-dark {
       background: var(--banner-glass-dark);
@@ -188,7 +181,18 @@
       background: rgba(255, 255, 255, 0.26);
     }
 
-    /* Mastery-Gated Stepper */
+    .btn-submit-top {
+      background: var(--accent-lemon);
+      border-color: var(--accent-lemon);
+      color: #0B1215;
+      font-weight: 800;
+    }
+
+    .btn-submit-top:hover {
+      background: #EFEA76;
+    }
+
+    /* Stepper */
     .stepper {
       padding: 12px 16px;
       display: grid;
@@ -206,15 +210,20 @@
       border-radius: 14px;
       font-size: 13.5px;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      color: rgba(213, 226, 207, 0.72);
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: rgba(213, 226, 207, 0.85);
       transition: all 180ms ease;
       user-select: none;
+      cursor: pointer;
+    }
+
+    .step-item:hover {
+      background: rgba(255, 255, 255, 0.18);
     }
 
     .step-item.is-active {
-      background: rgba(227, 222, 98, 0.22);
+      background: rgba(227, 222, 98, 0.24);
       border-color: var(--accent-lemon);
       color: #FFFFFF;
       box-shadow: 0 0 0 2px rgba(227, 222, 98, 0.28);
@@ -224,21 +233,26 @@
       background: rgba(34, 197, 94, 0.24);
       border-color: rgba(74, 222, 128, 0.70);
       color: #DCFCE7;
-      cursor: pointer;
     }
 
     .step-item.is-done:hover {
       background: rgba(34, 197, 94, 0.36);
     }
 
+    .step-item.is-attempted-wrong {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: rgba(251, 113, 133, 0.65);
+      color: #FFE4E6;
+    }
+
     .step-badge-pts {
       font-size: 11.5px;
-      opacity: 0.88;
+      opacity: 0.9;
       font-weight: 600;
     }
 
     /* =====================================================================
-     * KHUNG NỘI DUNG TRẮNG ĐỤC (CHỮ ĐEN TO RÕ, TƯƠNG PHẢN CAO)
+     * KHUNG NỘI DUNG TRẮNG ĐỤC
      * ===================================================================== */
     .milky-wrapper {
       background: var(--milky-outer);
@@ -249,15 +263,13 @@
       box-shadow: 0 20px 44px -14px rgba(3, 14, 6, 0.52);
     }
 
-    /* Bố cục 2 cột trên Máy tính & iPad ngang; 1 cột gọn trên iPad dọc/Tablet nhỏ */
     .workspace-grid {
       display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
+      grid-template-columns: 1.15fr 0.85fr;
       gap: 16px;
       align-items: stretch;
     }
 
-    /* Problem & Input Card */
     .problem-card {
       padding: 22px 24px 24px;
       display: flex;
@@ -311,9 +323,8 @@
       font-weight: 700;
     }
 
-    /* Khung Đề Bài Nền Trắng Đục, Chữ Đen To Rõ */
     .equation-box {
-      padding: 24px 20px;
+      padding: 22px 20px;
       border-radius: 22px;
       background: var(--milky-card);
       border: 1.5px solid var(--card-border);
@@ -322,7 +333,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .equation-prompt {
@@ -343,16 +354,6 @@
       flex-wrap: wrap;
       gap: 7px;
       line-height: 1.28;
-    }
-
-    .math-subcond {
-      display: block;
-      flex-basis: 100%;
-      font-family: 'Be Vietnam Pro', sans-serif;
-      font-size: 0.60em;
-      font-weight: 700;
-      color: var(--accent-green-dark);
-      margin-top: 6px;
     }
 
     .math-var {
@@ -377,7 +378,7 @@
       align-items: center;
       vertical-align: middle;
       margin: 0 3px;
-      font-size: 0.80em;
+      font-size: 0.82em;
       line-height: 1.12;
     }
 
@@ -397,10 +398,157 @@
     .mixed {
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
     }
 
-    /* Khu vực nhập đáp án */
+    /* =====================================================================
+     * KHỐI CÁC Ô NHẬP BƯỚC LÀM CÓ HIỂN THỊ PHÂN SỐ TRỰC QUAN
+     * ===================================================================== */
+    .steps-panel {
+      background: var(--milky-card);
+      border: 1.5px solid var(--card-border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .steps-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .steps-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--accent-green-dark);
+    }
+
+    .btn-add-step {
+      min-height: 36px;
+      padding: 6px 13px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-green);
+      color: var(--accent-green-dark);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 140ms ease;
+    }
+
+    .btn-add-step:hover:not(:disabled) {
+      background: #D1FAE5;
+    }
+
+    .btn-add-step:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-row {
+      display: grid;
+      grid-template-columns: auto minmax(130px, 1fr) minmax(110px, 0.95fr) auto;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+
+    .step-row.is-focused {
+      border-color: var(--accent-green);
+      background: #F0FDF4;
+      box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.12);
+    }
+
+    .step-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      padding: 0 4px;
+    }
+
+    .step-input {
+      width: 100%;
+      min-height: 42px;
+      padding: 7px 11px;
+      border-radius: 11px;
+      border: 1.5px solid #94A3B8;
+      background: #FFFFFF;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      outline: none;
+    }
+
+    .step-input:focus {
+      border-color: var(--accent-green);
+    }
+
+    .step-input:disabled {
+      background: #F1F5F9;
+      color: #334155;
+    }
+
+    .step-preview {
+      min-height: 42px;
+      padding: 5px 10px;
+      border-radius: 11px;
+      background: #FFFFFF;
+      border: 1px dashed #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-family: 'STIX Two Text', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent-green-dark);
+      overflow-x: auto;
+    }
+
+    .btn-remove-step {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid #FECDD3;
+      background: #FFF1F2;
+      color: var(--err-color);
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-remove-step:hover:not(:disabled) {
+      background: #FFE4E6;
+    }
+
+    .btn-remove-step:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    /* Khu vực nhập đáp án cuối */
     .answer-row {
       display: flex;
       align-items: center;
@@ -410,6 +558,11 @@
       border: 1.5px solid var(--card-border);
       border-radius: 18px;
       padding: 12px 16px;
+    }
+
+    .answer-row.is-focused {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.14);
     }
 
     .answer-prefix {
@@ -454,7 +607,7 @@
     }
 
     .live-preview {
-      min-width: 92px;
+      min-width: 96px;
       min-height: 54px;
       padding: 6px 14px;
       border-radius: 14px;
@@ -471,7 +624,7 @@
     }
 
     .input-format-note {
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-secondary);
       font-weight: 500;
       margin-top: -6px;
@@ -482,21 +635,21 @@
       color: var(--accent-green-dark);
     }
 
-    /* Bàn phím toán học cảm ứng lớn cho iPad / Tablet / Desktop */
+    /* Bàn phím toán học */
     .keypad {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 9px;
+      gap: 8px;
     }
 
     .key-btn {
-      min-height: 54px;
-      padding: 10px 6px;
-      border-radius: 14px;
+      min-height: 48px;
+      padding: 8px 6px;
+      border-radius: 13px;
       background: #FFFFFF;
       border: 1.5px solid #CBD5E1;
       color: var(--text-main);
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       font-family: 'Be Vietnam Pro', sans-serif;
       cursor: pointer;
@@ -525,7 +678,7 @@
       background: var(--err-bg);
       border-color: #FDA4AF;
       color: var(--err-color);
-      font-size: 15px;
+      font-size: 14px;
     }
 
     .key-btn:disabled {
@@ -541,15 +694,15 @@
     }
 
     .btn-primary {
-      flex: 1;
-      min-width: 190px;
-      min-height: 54px;
-      padding: 14px 20px;
+      flex: 1.2;
+      min-width: 170px;
+      min-height: 52px;
+      padding: 13px 18px;
       border-radius: 16px;
       background: var(--olive-grad);
       border: 1.5px solid var(--accent-green-dark);
       color: #FFFFFF;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       letter-spacing: 0.02em;
       cursor: pointer;
@@ -570,28 +723,23 @@
 
     .btn-next {
       flex: 1;
-      min-width: 190px;
-      min-height: 54px;
-      padding: 14px 20px;
+      min-width: 165px;
+      min-height: 52px;
+      padding: 13px 18px;
       border-radius: 16px;
       background: var(--accent-lemon);
       border: 2px solid var(--accent-green-dark);
       color: #0B1215;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
       cursor: pointer;
       font-family: inherit;
       box-shadow: 0 10px 22px -8px rgba(15, 45, 18, 0.30);
       transition: all 160ms ease;
-      display: none;
-    }
-
-    .btn-next.is-visible {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      animation: popIn 240ms ease forwards;
+      gap: 6px;
     }
 
     .btn-next:hover {
@@ -599,12 +747,30 @@
       transform: translateY(-1px);
     }
 
+    .btn-submit-exam {
+      min-height: 52px;
+      padding: 13px 18px;
+      border-radius: 16px;
+      background: #0F172A;
+      border: 1.5px solid #0F172A;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 160ms ease;
+    }
+
+    .btn-submit-exam:hover {
+      background: #1E293B;
+    }
+
     /* Feedback Banner */
     .feedback-box {
       display: none;
       padding: 14px 18px;
       border-radius: 16px;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 700;
       align-items: center;
       gap: 10px;
@@ -627,7 +793,7 @@
     }
 
     /* =====================================================================
-     * BẢNG NHÁP TỰ DO (NỀN GIẤY TRẮNG ĐỤC, HỖ TRỢ RETINA & APPLE PENCIL)
+     * BẢNG NHÁP TỰ DO
      * ===================================================================== */
     .scratch-card {
       padding: 18px 20px 20px;
@@ -658,8 +824,8 @@
     }
 
     .color-swatch {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 999px;
       border: 2.5px solid rgba(15, 35, 20, 0.25);
       cursor: pointer;
@@ -673,13 +839,13 @@
     }
 
     .tool-btn {
-      min-height: 40px;
-      padding: 7px 13px;
+      min-height: 38px;
+      padding: 6px 12px;
       border-radius: 12px;
       background: #FFFFFF;
       border: 1.5px solid rgba(15, 35, 20, 0.22);
       color: var(--text-main);
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
@@ -695,7 +861,7 @@
       position: relative;
       width: 100%;
       flex: 1;
-      min-height: 400px;
+      min-height: 440px;
       border-radius: 18px;
       overflow: hidden;
       background-color: #FCFDFC;
@@ -715,7 +881,7 @@
     }
 
     /* =====================================================================
-     * MÀN HÌNH TỔNG KẾT ĐIỂM (NỀN TRẮNG ĐỤC, CHỮ ĐEN TO RÕ)
+     * MÀN HÌNH TỔNG KẾT ĐIỂM
      * ===================================================================== */
     .summary-card {
       display: none;
@@ -804,10 +970,53 @@
       border-bottom: none;
     }
 
-    /* =====================================================================
-     * RESPONSIVE CHO IPAD DỌC, TABLET & ĐIỆN THOẠI
-     * ===================================================================== */
-    /* iPad dọc & Tablet (<= 960px) */
+    .status-tag-ok {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--ok-bg);
+      color: #14532D;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .status-tag-pending {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--err-bg);
+      color: #881337;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .summary-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .btn-retry-wrong {
+      min-height: 52px;
+      padding: 13px 22px;
+      border-radius: 16px;
+      background: var(--accent-lemon);
+      border: 2px solid var(--accent-green-dark);
+      color: #0B1215;
+      font-size: 15.5px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 150ms ease;
+    }
+
+    .btn-retry-wrong:hover {
+      background: #EFEA76;
+      transform: translateY(-1px);
+    }
+
     @media (max-width: 960px) {
       .workspace-grid {
         grid-template-columns: 1fr;
@@ -820,8 +1029,17 @@
       }
     }
 
-    /* Màn hình nhỏ (<= 600px) */
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
+      .step-row {
+        grid-template-columns: 1fr auto;
+      }
+      .step-label {
+        grid-column: 1 / -1;
+      }
+      .step-preview {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+      }
       .topbar {
         padding: 12px 14px;
       }
@@ -830,7 +1048,7 @@
         padding: 16px 14px 18px;
       }
       .key-btn {
-        min-height: 48px;
+        min-height: 46px;
         font-size: 18px;
       }
       .canvas-wrap {
@@ -854,7 +1072,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header (Màu kính xanh tối gốc) -->
+    <!-- Top Header -->
     <header class="banner-dark topbar">
       <div class="brand-group">
         <span class="pill-room">Practice Room 1</span>
@@ -864,16 +1082,19 @@
         <div class="score-pill" id="live-score-badge">
           Điểm hiện tại: <strong id="score-val">0 / 10</strong>
         </div>
+        <button type="button" class="btn-icon btn-submit-top" id="top-submit-btn" onclick="PracticeApp.submitExam()">
+          📤 Nộp bài
+        </button>
         <button type="button" class="btn-icon" id="sound-toggle-btn" onclick="PracticeApp.toggleSound()">🔊 Âm thanh: Bật</button>
       </div>
     </header>
 
-    <!-- Mastery-Gated Stepper (Màu kính xanh tối gốc) -->
+    <!-- Stepper -->
     <nav class="banner-dark stepper" id="stepper-bar" aria-label="Tiến độ 6 câu hỏi"></nav>
 
     <!-- Active Practice Workspace -->
     <main class="workspace-grid" id="practice-workspace">
-      <!-- Left: Problem Statement + Input + Math Keypad (Nền trắng đục, chữ đen) -->
+      <!-- Left: Problem Statement + Steps + Answer + Keypad -->
       <section class="milky-wrapper problem-card">
         <div class="q-header">
           <div class="q-badges">
@@ -888,7 +1109,19 @@
           <div class="math-expr" id="equation-display"></div>
         </div>
 
-        <div class="answer-row">
+        <!-- Khối các ô nhập thêm bước làm có hiển thị phân số trực quan -->
+        <div class="steps-panel" id="steps-panel">
+          <div class="steps-header">
+            <span class="steps-title">📝 Các bước làm của em (tự động hiển thị phân số)</span>
+            <button type="button" class="btn-add-step" id="add-step-btn" onclick="PracticeApp.addStep()">
+              + Thêm bước làm
+            </button>
+          </div>
+          <div class="steps-list" id="steps-list"></div>
+        </div>
+
+        <!-- Ô nhập đáp án chính -->
+        <div class="answer-row is-focused" id="answer-row">
           <span class="answer-prefix"><span style="font-style:italic">x</span> =</span>
           <input
             id="answer-input"
@@ -897,15 +1130,15 @@
             inputmode="text"
             autocomplete="off"
             spellcheck="false"
-            placeholder="Nhập kết quả (VD: -1, -10/3, 7/3)..."
+            placeholder="Nhập đáp án cuối (VD: -1, -10/3, 7/3)..."
           />
-          <div class="live-preview" id="live-preview" title="Xem trước biểu thức em vừa nhập">—</div>
+          <div class="live-preview" id="live-preview" title="Hiển thị phân số / kết quả em vừa nhập">—</div>
         </div>
         <div class="input-format-note">
-          Chấp nhận số nguyên, phân số (<strong>a/b</strong>), hỗn số (<strong>a b/c</strong>) hoặc số thập phân hữu hạn.
+          Gõ <strong>a/b</strong> (VD: <code>-10/3</code>) hoặc hỗn số <strong>a b/c</strong> (VD: <code>1 1/2</code>) để hiển thị thành phân số trực quan.
         </div>
 
-        <!-- On-Screen Math Keypad (Tối ưu cảm ứng iPad / Tablet) -->
+        <!-- On-Screen Math Keypad -->
         <div class="keypad" id="math-keypad">
           <button type="button" class="key-btn" data-key="7">7</button>
           <button type="button" class="key-btn" data-key="8">8</button>
@@ -922,7 +1155,7 @@
           <button type="button" class="key-btn" data-key="1">1</button>
           <button type="button" class="key-btn" data-key="2">2</button>
           <button type="button" class="key-btn" data-key="3">3</button>
-          <button type="button" class="key-btn key-op" data-key=",">,</button>
+          <button type="button" class="key-btn key-op" data-key="=">=</button>
           <button type="button" class="key-btn key-op" data-key=" " title="Dấu cách cho hỗn số">␣ Cách</button>
 
           <button type="button" class="key-btn" data-key="0" style="grid-column: span 5;">0</button>
@@ -931,7 +1164,7 @@
         <!-- Feedback Banner -->
         <div class="feedback-box" id="feedback-box" role="status" aria-live="polite"></div>
 
-        <!-- Submit & Next Controls -->
+        <!-- Action Controls -->
         <div class="actions-row">
           <button type="button" class="btn-primary" id="submit-btn" onclick="PracticeApp.checkAnswer()">
             KIỂM TRA ĐÁP ÁN
@@ -939,10 +1172,13 @@
           <button type="button" class="btn-next" id="next-btn" onclick="PracticeApp.nextQuestion()">
             Câu tiếp theo →
           </button>
+          <button type="button" class="btn-submit-exam" id="finish-btn" onclick="PracticeApp.submitExam()">
+            Nộp bài &amp; Xem điểm
+          </button>
         </div>
       </section>
 
-      <!-- Right: Retina Scratchpad Workspace (Giấy trắng đục, 4 màu bút) -->
+      <!-- Right: Retina Scratchpad Workspace -->
       <aside class="milky-wrapper scratch-card">
         <div class="scratch-head">
           <span class="scratch-title">✏️ Bảng nháp tự do</span>
@@ -964,16 +1200,16 @@
 
     <!-- Completion Summary Screen -->
     <section class="milky-wrapper summary-card" id="summary-screen">
-      <span class="pill-room">HOÀN TẤT PHIÊN LUYỆN TẬP</span>
-      <h1 class="summary-title">CHÚC MỪNG EM ĐÃ HOÀN THÀNH BÀI LUYỆN TẬP!</h1>
+      <span class="pill-room" id="summary-badge">KẾT QUẢ BÀI LÀM</span>
+      <h1 class="summary-title" id="summary-heading">TỔNG KẾT ĐIỂM LUYỆN TẬP</h1>
 
       <div class="summary-score-circle">
-        <div class="summary-score-num" id="final-score-num">10</div>
+        <div class="summary-score-num" id="final-score-num">0</div>
         <div class="summary-score-max">/ 10 điểm</div>
       </div>
 
       <div id="final-score-line" class="summary-score-line">
-        TỔNG ĐIỂM: 10/10
+        TỔNG ĐIỂM: 0/10
       </div>
 
       <div class="summary-table-wrap">
@@ -982,7 +1218,7 @@
             <tr>
               <th>Câu</th>
               <th>Đề bài</th>
-              <th>Đáp án đúng</th>
+              <th>Trạng thái</th>
               <th>Số lần thử</th>
               <th>Điểm đạt</th>
             </tr>
@@ -991,9 +1227,14 @@
         </table>
       </div>
 
-      <button type="button" class="btn-primary" style="max-width:280px;" onclick="PracticeApp.restart()">
-        Làm lại từ đầu
-      </button>
+      <div class="summary-actions">
+        <button type="button" class="btn-retry-wrong" id="retry-wrong-btn" onclick="PracticeApp.retryIncorrect()">
+          🔁 Làm lại các câu chưa đúng
+        </button>
+        <button type="button" class="btn-primary" style="max-width:240px;" onclick="PracticeApp.restart()">
+          Làm lại từ đầu
+        </button>
+      </div>
     </section>
   </div>
 
@@ -1001,7 +1242,7 @@
     'use strict';
 
     /* =====================================================================
-     * MATH RENDERING HELPERS
+     * MATH & FRACTION RENDERING HELPERS
      * ===================================================================== */
     function f(n, d) {
       return `<span class="frac"><span class="num">${n}</span><span class="den">${d}</span></span>`;
@@ -1013,6 +1254,68 @@
     function op(s) { return `<span class="math-op">${s}</span>`; }
     function lp() { return `<span class="math-paren">(</span>`; }
     function rp() { return `<span class="math-paren">)</span>`; }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    /**
+     * Chuyển đổi chuỗi biểu thức có chứa hỗn số (a b/c) hoặc phân số (a/b)
+     * thành HTML phân số xếp tầng trực quan khi học sinh nhập.
+     */
+    function formatExpressionToFractionHtml(raw) {
+      if (!raw || !raw.trim()) return '—';
+      const cleaned = raw.replace(/[−–—]/g, '-').trim();
+      const tokens = [];
+      // Khớp hỗn số (+/-)?số nguyên + khoảng trắng + tử/mẫu, hoặc phân số (+/-)?tử/mẫu
+      const pattern = /([+-]?\d+\s+\d+\s*\/\s*\d+|[+-]?\d+\s*\/\s*\d+|[+\-*/=()]|[a-zA-Z]+|\d+(?:[.,]\d+)?)/g;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = pattern.exec(cleaned)) !== null) {
+        if (match.index > lastIndex) {
+          tokens.push({ type: 'raw', value: cleaned.slice(lastIndex, match.index) });
+        }
+        const tok = match[0];
+        const mixedMatch = tok.match(/^([+-]?)(\d+)\s+(\d+)\s*\/\s*(\d+)$/);
+        const fracMatch = tok.match(/^([+-]?)(\d+)\s*\/\s*(\d+)$/);
+
+        if (mixedMatch) {
+          const sign = mixedMatch[1] === '-' ? '−' : '';
+          const whole = mixedMatch[2];
+          const num = mixedMatch[3];
+          const den = mixedMatch[4];
+          tokens.push({
+            type: 'html',
+            value: `${sign}${mix(escapeHtml(whole), escapeHtml(num), escapeHtml(den))}`
+          });
+        } else if (fracMatch) {
+          const sign = fracMatch[1] === '-' ? '−' : '';
+          const num = fracMatch[2];
+          const den = fracMatch[3];
+          tokens.push({
+            type: 'html',
+            value: `${sign}${f(escapeHtml(num), escapeHtml(den))}`
+          });
+        } else if (tok === '-') {
+          tokens.push({ type: 'html', value: op('−') });
+        } else if (tok === '*') {
+          tokens.push({ type: 'html', value: op('·') });
+        } else {
+          tokens.push({ type: 'raw', value: tok });
+        }
+        lastIndex = pattern.lastIndex;
+      }
+
+      if (lastIndex < cleaned.length) {
+        tokens.push({ type: 'raw', value: cleaned.slice(lastIndex) });
+      }
+
+      return tokens.map((t) => (t.type === 'html' ? t.value : escapeHtml(t.value))).join('');
+    }
 
     /* =====================================================================
      * 6 PRACTICE QUESTIONS (TOTAL = 10 PTS)
@@ -1026,8 +1329,7 @@
         equationHtml: `${f(11, 12)}${v('x')}${op('+')}${f(3, 4)}${op('=')}${op('−')}${f(1, 6)}`,
         shortText: '11/12 · x + 3/4 = -1/6',
         ansNum: -1,
-        ansDen: 1,
-        ansDisplayHtml: `−1`
+        ansDen: 1
       },
       {
         id: 2,
@@ -1037,8 +1339,7 @@
         equationHtml: `3${op('−')}${lp()}${f(1, 6)}${op('−')}${v('x')}${rp()}${op('·')}${f(2, 3)}${op('=')}${f(2, 3)}`,
         shortText: '3 - (1/6 - x) · 2/3 = 2/3',
         ansNum: -10,
-        ansDen: 3,
-        ansDisplayHtml: `−${f(10, 3)}`
+        ansDen: 3
       },
       {
         id: 3,
@@ -1048,8 +1349,7 @@
         equationHtml: `${f(2, 3)}${v('x')}${op('+')}${f(1, 2)}${op('=')}${f(3, 10)}${op('−')}${f(1, 5)}`,
         shortText: '2/3 · x + 1/2 = 3/10 - 1/5',
         ansNum: -3,
-        ansDen: 5,
-        ansDisplayHtml: `−${f(3, 5)}`
+        ansDen: 5
       },
       {
         id: 4,
@@ -1059,8 +1359,7 @@
         equationHtml: `${lp()}${v('x')}${op('−')}${f(1, 2)}${rp()}${op('·')}${f(3, 4)}${op('=')}${op('−')}${f(3, 8)}`,
         shortText: '(x - 1/2) · 3/4 = -3/8',
         ansNum: 0,
-        ansDen: 1,
-        ansDisplayHtml: `0`
+        ansDen: 1
       },
       {
         id: 5,
@@ -1070,8 +1369,7 @@
         equationHtml: `${lp()}${v('x')}${op('+')}${mix(1, 1, 2)}${rp()}${op('·')}${lp()}${op('−')}${mix(1, 1, 4)}${rp()}${op('=')}${mix(2, 1, 8)}`,
         shortText: '(x + 1 1/2) · (-1 1/4) = 2 1/8',
         ansNum: -16,
-        ansDen: 5,
-        ansDisplayHtml: `−${f(16, 5)}`
+        ansDen: 5
       },
       {
         id: 6,
@@ -1081,13 +1379,12 @@
         equationHtml: `${mix(2, 1, 3)}${op('−')}${mix(1, 1, 2)}${v('x')}${op('=')}${op('−')}${mix(1, 1, 6)}`,
         shortText: '2 1/3 - 1 1/2 · x = -1 1/6',
         ansNum: 7,
-        ansDen: 3,
-        ansDisplayHtml: `${f(7, 3)}`
+        ansDen: 3
       }
     ];
 
     /* =====================================================================
-     * EXACT RATIONAL NUMBER PARSER (INTEGER, FRACTION, MIXED, DECIMAL)
+     * EXACT RATIONAL NUMBER PARSER
      * ===================================================================== */
     function gcd(a, b) {
       a = Math.abs(a);
@@ -1148,14 +1445,6 @@
       return null;
     }
 
-    function formatParsedHtml(parsed) {
-      if (parsed.den === 1) {
-        return parsed.num < 0 ? `−${Math.abs(parsed.num)}` : `${parsed.num}`;
-      }
-      const sign = parsed.num < 0 ? '−' : '';
-      return `${sign}${f(Math.abs(parsed.num), parsed.den)}`;
-    }
-
     function formatVNScore(val) {
       const rounded = Math.round(val * 100) / 100;
       return String(rounded).replace('.', ',');
@@ -1212,7 +1501,7 @@
     })();
 
     /* =====================================================================
-     * RETINA SCRATCHPAD CANVAS (TỐI ƯU APPLE PENCIL, TABLET & DESKTOP)
+     * RETINA SCRATCHPAD CANVAS
      * ===================================================================== */
     const Scratchpad = (() => {
       const canvas = document.getElementById('scratch-canvas');
@@ -1333,22 +1622,30 @@
     })();
 
     /* =====================================================================
-     * PRACTICE ROOM APP CONTROLLER (MASTERY-GATED + 10-POINT SCORING)
+     * PRACTICE ROOM APP CONTROLLER
      * ===================================================================== */
     const PracticeApp = (() => {
+      const MAX_STEPS = 6;
       let currentIdx = 0;
+      let activeTarget = { type: 'answer', stepIdx: -1 };
+
       const results = QUESTIONS.map(() => ({
         solved: false,
         attempts: 0,
         earnedPoints: 0,
-        lastInput: ''
+        lastInput: '',
+        lastWasWrong: false,
+        steps: ['']
       }));
 
       const inputEl = document.getElementById('answer-input');
+      const answerRowEl = document.getElementById('answer-row');
       const previewEl = document.getElementById('live-preview');
       const feedbackEl = document.getElementById('feedback-box');
       const submitBtn = document.getElementById('submit-btn');
       const nextBtn = document.getElementById('next-btn');
+      const stepsListEl = document.getElementById('steps-list');
+      const addStepBtn = document.getElementById('add-step-btn');
 
       function computePointsForAttempt(maxPoints, attempts) {
         const factor = attempts <= 1 ? 1.0 : attempts === 2 ? 0.8 : attempts === 3 ? 0.6 : 0.4;
@@ -1361,16 +1658,99 @@
       }
 
       function renderLivePreview(val) {
-        const parsed = parseRationalInput(val);
-        if (!val.trim()) {
+        if (!val || !val.trim()) {
           previewEl.innerHTML = '—';
           return;
         }
-        if (!parsed) {
-          previewEl.innerHTML = '<span style="font-size:13px; color:#BE123C; font-family:Be Vietnam Pro,sans-serif;">Sai định dạng</span>';
-          return;
+        previewEl.innerHTML = formatExpressionToFractionHtml(val);
+      }
+
+      function renderSteps() {
+        const r = results[currentIdx];
+        if (!r.steps.length) r.steps.push('');
+        addStepBtn.disabled = r.solved || r.steps.length >= MAX_STEPS;
+
+        stepsListEl.innerHTML = r.steps.map((st, idx) => {
+          const isFocused = activeTarget.type === 'step' && activeTarget.stepIdx === idx;
+          const previewHtml = formatExpressionToFractionHtml(st);
+          const removeDisabled = r.solved || r.steps.length <= 1;
+          return `
+            <div class="step-row ${isFocused ? 'is-focused' : ''}" data-step-idx="${idx}">
+              <span class="step-label">Bước ${idx + 1}:</span>
+              <input
+                type="text"
+                class="step-input"
+                data-step-idx="${idx}"
+                value="${escapeHtml(st)}"
+                placeholder="VD: 11/12 · x = -1/6 - 3/4"
+                ${r.solved ? 'disabled' : ''}
+              />
+              <div class="step-preview" title="Hiển thị phân số của bước ${idx + 1}">${previewHtml}</div>
+              <button
+                type="button"
+                class="btn-remove-step"
+                title="Xóa bước này"
+                onclick="PracticeApp.removeStep(${idx})"
+                ${removeDisabled ? 'disabled' : ''}
+              >×</button>
+            </div>`;
+        }).join('');
+
+        stepsListEl.querySelectorAll('.step-input').forEach((inp) => {
+          const sIdx = parseInt(inp.dataset.stepIdx, 10);
+          inp.addEventListener('focus', () => setActiveTarget('step', sIdx));
+          inp.addEventListener('input', () => {
+            results[currentIdx].steps[sIdx] = inp.value;
+            const row = inp.closest('.step-row');
+            const prevBox = row?.querySelector('.step-preview');
+            if (prevBox) prevBox.innerHTML = formatExpressionToFractionHtml(inp.value);
+          });
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              if (sIdx < r.steps.length - 1) {
+                const nextInp = stepsListEl.querySelector(`.step-input[data-step-idx="${sIdx + 1}"]`);
+                nextInp?.focus();
+              } else {
+                inputEl.focus();
+              }
+            }
+          });
+        });
+      }
+
+      function setActiveTarget(type, stepIdx = -1) {
+        activeTarget = { type, stepIdx };
+        answerRowEl.classList.toggle('is-focused', type === 'answer');
+        stepsListEl.querySelectorAll('.step-row').forEach((row) => {
+          const idx = parseInt(row.dataset.stepIdx, 10);
+          row.classList.toggle('is-focused', type === 'step' && idx === stepIdx);
+        });
+      }
+
+      function addStep() {
+        const r = results[currentIdx];
+        if (r.solved || r.steps.length >= MAX_STEPS) return;
+        r.steps.push('');
+        const newIdx = r.steps.length - 1;
+        activeTarget = { type: 'step', stepIdx: newIdx };
+        renderSteps();
+        const targetInp = stepsListEl.querySelector(`.step-input[data-step-idx="${newIdx}"]`);
+        targetInp?.focus();
+      }
+
+      function removeStep(stepIdx) {
+        const r = results[currentIdx];
+        if (r.solved || r.steps.length <= 1) return;
+        r.steps.splice(stepIdx, 1);
+        if (activeTarget.type === 'step') {
+          if (activeTarget.stepIdx === stepIdx) {
+            setActiveTarget('answer', -1);
+          } else if (activeTarget.stepIdx > stepIdx) {
+            activeTarget.stepIdx -= 1;
+          }
         }
-        previewEl.innerHTML = formatParsedHtml(parsed);
+        renderSteps();
       }
 
       function renderStepper() {
@@ -1378,11 +1758,21 @@
         bar.innerHTML = QUESTIONS.map((q, idx) => {
           const r = results[idx];
           const isCur = idx === currentIdx;
-          const cls = r.solved ? 'step-item is-done' : isCur ? 'step-item is-active' : 'step-item';
-          const icon = r.solved ? '✓' : isCur ? '●' : '🔒';
-          const clickAttr = r.solved ? `onclick="PracticeApp.jumpToSolved(${idx})"` : '';
+          let cls = 'step-item';
+          let icon = '•';
+          if (r.solved) {
+            cls += ' is-done';
+            icon = '✓';
+          } else if (isCur) {
+            cls += ' is-active';
+            icon = '●';
+          } else if (r.lastWasWrong) {
+            cls += ' is-attempted-wrong';
+            icon = '!';
+          }
+
           return `
-            <div class="${cls}" ${clickAttr}>
+            <div class="${cls}" onclick="PracticeApp.jumpToQuestion(${idx})">
               <span>${icon} Câu ${q.id}</span>
               <span class="step-badge-pts">(${formatVNScore(q.maxPoints)}đ)</span>
             </div>`;
@@ -1405,6 +1795,9 @@
         document.getElementById('attempt-info').textContent = `Lần thử: ${r.attempts}`;
         document.getElementById('equation-display').innerHTML = q.equationHtml;
 
+        setActiveTarget('answer', -1);
+        renderSteps();
+
         inputEl.value = r.lastInput || '';
         inputEl.disabled = r.solved;
         renderLivePreview(inputEl.value);
@@ -1416,12 +1809,14 @@
         submitBtn.disabled = r.solved;
         submitBtn.style.display = r.solved ? 'none' : 'inline-block';
 
-        nextBtn.classList.toggle('is-visible', r.solved);
-        nextBtn.textContent = currentIdx === QUESTIONS.length - 1 ? 'Xem tổng kết điểm →' : 'Câu tiếp theo →';
+        nextBtn.textContent = currentIdx === QUESTIONS.length - 1 ? 'Sang câu 1 / Tổng kết →' : 'Câu tiếp theo →';
 
         if (r.solved) {
           feedbackEl.className = 'feedback-box is-ok';
           feedbackEl.innerHTML = `<span>✓</span><span>Chính xác! Em đạt <strong>+${formatVNScore(r.earnedPoints)} / ${formatVNScore(q.maxPoints)} điểm</strong> ở câu này.</span>`;
+        } else if (r.lastWasWrong) {
+          feedbackEl.className = 'feedback-box is-err';
+          feedbackEl.innerHTML = `<span>✕</span><span>Đáp án ở lần thử trước chưa chính xác. Em có thể kiểm tra lại hoặc bấm <strong>Câu tiếp theo →</strong> để làm câu khác.</span>`;
         } else {
           feedbackEl.className = 'feedback-box';
           feedbackEl.innerHTML = '';
@@ -1442,7 +1837,7 @@
         if (!parsed) {
           SoundFX.wrong();
           feedbackEl.className = 'feedback-box is-err';
-          feedbackEl.innerHTML = `<span>✕</span><span>Vui lòng nhập đáp án đúng định dạng (VD: -1, -10/3, 7/3 hoặc -3 1/5).</span>`;
+          feedbackEl.innerHTML = `<span>✕</span><span>Vui lòng nhập đáp án đúng định dạng (VD: -1, -10/3, 7/3 hoặc 1 1/2).</span>`;
           inputEl.focus();
           return;
         }
@@ -1453,56 +1848,79 @@
 
         if (parsed.num === q.ansNum && parsed.den === q.ansDen) {
           r.solved = true;
+          r.lastWasWrong = false;
           r.earnedPoints = computePointsForAttempt(q.maxPoints, r.attempts);
           SoundFX.correct();
           renderQuestion();
         } else {
+          r.lastWasWrong = true;
           SoundFX.wrong();
+          // Tuyệt đối không hiển thị đáp án đúng khi chưa làm đúng
           feedbackEl.className = 'feedback-box is-err';
-          feedbackEl.innerHTML = `<span>✕</span><span>Chưa chính xác (lần thử ${r.attempts}). Em hãy kiểm tra lại phép tính rồi nhập lại để mở khóa câu tiếp theo nhé!</span>`;
+          feedbackEl.innerHTML = `<span>✕</span><span>Chưa chính xác (lần thử ${r.attempts}). Em hãy xem lại các bước làm rồi thử lại, hoặc bấm <strong>Câu tiếp theo →</strong> nhé!</span>`;
           inputEl.focus();
           inputEl.select();
+          renderStepper();
         }
       }
 
+      /**
+       * Cho phép chuyển sang câu tiếp theo kể cả khi câu hiện tại chưa có đáp án đúng.
+       */
       function nextQuestion() {
-        if (!results[currentIdx].solved) return;
         Scratchpad.saveForQuestion(currentIdx);
         if (currentIdx < QUESTIONS.length - 1) {
           currentIdx += 1;
           renderQuestion();
         } else {
-          showSummary();
+          currentIdx = 0;
+          renderQuestion();
         }
       }
 
-      function jumpToSolved(idx) {
-        if (!results[idx].solved) return;
+      function jumpToQuestion(idx) {
+        if (idx < 0 || idx >= QUESTIONS.length || idx === currentIdx) return;
         Scratchpad.saveForQuestion(currentIdx);
         currentIdx = idx;
         renderQuestion();
       }
 
-      function showSummary() {
+      function submitExam() {
+        Scratchpad.saveForQuestion(currentIdx);
         document.getElementById('practice-workspace').style.display = 'none';
         const summaryEl = document.getElementById('summary-screen');
         summaryEl.classList.add('is-visible');
 
         const total = getTotalScore();
         const displayScore = formatVNScore(total);
-        document.getElementById('final-score-num').textContent = displayScore;
-        document.getElementById('final-score-line').textContent = `TỔNG ĐIỂM: ${total}/10`;
+        const allSolved = results.every((r) => r.solved);
+        const hasWrong = results.some((r) => !r.solved);
 
+        document.getElementById('summary-badge').textContent = allSolved ? 'HOÀN TẤT XUẤT SẮC' : 'ĐÃ NỘP BÀI LUYỆN TẬP';
+        document.getElementById('summary-heading').textContent = allSolved
+          ? 'CHÚC MỪNG EM ĐÃ GIẢI ĐÚNG TẤT CẢ CÁC CÂU!'
+          : 'BẢNG TỔNG KẾT ĐIỂM CỦA EM';
+
+        document.getElementById('final-score-num').textContent = displayScore;
+        document.getElementById('final-score-line').textContent = `TỔNG ĐIỂM: ${displayScore}/10`;
+
+        const retryBtn = document.getElementById('retry-wrong-btn');
+        retryBtn.style.display = hasWrong ? 'inline-flex' : 'none';
+
+        // Tuyệt đối không lộ đáp án đúng cho các câu chưa làm đúng
         const tbody = document.getElementById('summary-tbody');
         tbody.innerHTML = QUESTIONS.map((q, idx) => {
           const r = results[idx];
+          const statusHtml = r.solved
+            ? `<span class="status-tag-ok">✓ Đã đúng</span>`
+            : `<span class="status-tag-pending">Chưa đúng</span>`;
           return `
             <tr>
               <td style="font-weight:800; color:#134618;">Câu ${q.id}</td>
               <td style="font-family:'STIX Two Text',Georgia,serif;">${q.shortText}</td>
-              <td style="font-family:'STIX Two Text',Georgia,serif; font-weight:700;">x = ${q.ansDisplayHtml}</td>
+              <td>${statusHtml}</td>
               <td>${r.attempts} lần</td>
-              <td style="font-weight:800; color:#15803D;">${formatVNScore(r.earnedPoints)} / ${formatVNScore(q.maxPoints)}</td>
+              <td style="font-weight:800; color:${r.solved ? '#15803D' : '#881337'};">${formatVNScore(r.earnedPoints)} / ${formatVNScore(q.maxPoints)}</td>
             </tr>`;
         }).join('');
 
@@ -1513,10 +1931,24 @@
             window.parent.postMessage({
               type: 'SPARKLE_COMPLETE',
               score: total,
-              summary: `Hoàn thành Practice Room 1 (6 câu Tìm x) • Điểm đạt: ${total}/10`
+              summary: `Nộp bài Practice Room 1 (6 câu Tìm x) • Điểm đạt: ${total}/10`
             }, '*');
           }
         } catch (e) {}
+      }
+
+      function retryIncorrect() {
+        const firstWrongIdx = results.findIndex((r) => !r.solved);
+        if (firstWrongIdx === -1) return;
+
+        document.getElementById('summary-screen').classList.remove('is-visible');
+        document.getElementById('practice-workspace').style.display = 'grid';
+        currentIdx = firstWrongIdx;
+        renderQuestion();
+        setTimeout(() => {
+          Scratchpad.resizeCanvas();
+          inputEl.focus();
+        }, 60);
       }
 
       function restart() {
@@ -1525,6 +1957,8 @@
           r.attempts = 0;
           r.earnedPoints = 0;
           r.lastInput = '';
+          r.lastWasWrong = false;
+          r.steps = [''];
         });
         currentIdx = 0;
         Scratchpad.resetAll();
@@ -1539,32 +1973,63 @@
         document.getElementById('sound-toggle-btn').textContent = on ? '🔊 Âm thanh: Bật' : '🔇 Âm thanh: Tắt';
       }
 
+      inputEl.addEventListener('focus', () => setActiveTarget('answer', -1));
       inputEl.addEventListener('input', () => renderLivePreview(inputEl.value));
       inputEl.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
-          if (results[currentIdx].solved) nextQuestion();
-          else checkAnswer();
+          if (!results[currentIdx].solved) checkAnswer();
         }
       });
 
       document.getElementById('math-keypad').addEventListener('click', (e) => {
         const btn = e.target.closest('.key-btn');
         if (!btn || btn.disabled) return;
+
         const action = btn.dataset.action;
         const key = btn.dataset.key;
-        if (action === 'backspace') {
-          inputEl.value = inputEl.value.slice(0, -1);
-        } else if (action === 'clear') {
-          inputEl.value = '';
-        } else if (typeof key === 'string') {
-          inputEl.value += key;
+        const r = results[currentIdx];
+
+        if (activeTarget.type === 'step' && activeTarget.stepIdx >= 0 && activeTarget.stepIdx < r.steps.length) {
+          const sIdx = activeTarget.stepIdx;
+          let curVal = r.steps[sIdx] || '';
+          if (action === 'backspace') curVal = curVal.slice(0, -1);
+          else if (action === 'clear') curVal = '';
+          else if (typeof key === 'string') curVal += key;
+          r.steps[sIdx] = curVal;
+
+          const stepInp = stepsListEl.querySelector(`.step-input[data-step-idx="${sIdx}"]`);
+          const prevBox = stepInp?.closest('.step-row')?.querySelector('.step-preview');
+          if (stepInp) {
+            stepInp.value = curVal;
+            stepInp.focus();
+          }
+          if (prevBox) prevBox.innerHTML = formatExpressionToFractionHtml(curVal);
+        } else {
+          if (action === 'backspace') {
+            inputEl.value = inputEl.value.slice(0, -1);
+          } else if (action === 'clear') {
+            inputEl.value = '';
+          } else if (typeof key === 'string') {
+            inputEl.value += key;
+          }
+          renderLivePreview(inputEl.value);
+          inputEl.focus();
         }
-        renderLivePreview(inputEl.value);
       });
 
       renderQuestion();
-      return { checkAnswer, nextQuestion, jumpToSolved, restart, toggleSound };
+      return {
+        checkAnswer,
+        nextQuestion,
+        jumpToQuestion,
+        addStep,
+        removeStep,
+        submitExam,
+        retryIncorrect,
+        restart,
+        toggleSound
+      };
     })();
   </script>
 </body>
